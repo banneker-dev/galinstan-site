@@ -453,11 +453,11 @@ class RegionFunnels(unittest.TestCase):
         self.assertNotIn(page_copy.text("il-meta-title"), self._page("/us-banks/intraday-liquidity"))
 
     def test_the_us_landing_is_the_28_nov_copy(self):
-        """Spot's Hormozi copy, approved 2026-11-28: the pilot sentence as the headline, the illustration labelled once,
+        """Spot's Hormozi copy, approved 2026-11-28: the pilot sentence as the headline, the illustration with no label (Antwain, 2026-11-28),
         the Treasury Suite linked from its own sentence, Federal linked from the footer, and the US paper, not the EU's."""
         page = self._page("/us-banks")
         self.assertIn(f"<h1>{page_copy.text('h-us-h1')}</h1>", page)
-        self.assertEqual(page.count("Illustration, not a client result."), 1)
+        self.assertNotIn("Illustration, not a client result.", page)  # removed: Antwain, 2026-11-28
         self.assertRegex(page, r'See <a href="/us-banks/treasury-suite"[^>]*>the Treasury Suite</a>\.')  # labels: ask 187
         self.assertRegex(page, r'<p class="foot-link"><a href="/federal"[^>]*>Galinstan Federal</a></p>')
         self.assertNotIn(build.BRIEF_PATH, page)  # the EU brief is DORA-framed

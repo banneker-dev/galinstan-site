@@ -106,7 +106,7 @@ def fetch(url: str, accept: str = "text/html,application/xhtml+xml") -> str:
 # have passed. It was caught on a preview deploy, which is the argument for running one.
 EXPECTED = {
     "/eu-banks": ("h-eu-3", "Our first EU build is interest rate risk in the banking book"),
-    "/us-banks": ("h-us-4", "Illustration, not a client result."),
+    "/us-banks": ("h-us-4", "Take a bank holding $4.2 billion"),
     "/us-banks/intraday-liquidity": ("h-il-h1", "Know what your liquidity could earn, before the day ends."),
     "/us-banks/audit-evidence": ("h-ae-h1", "Hand the examiners a self-service pack that meets all of their needs."),
     "/us-banks/deployment": ("h-dep-h1", "The pilot runs where you choose."),
