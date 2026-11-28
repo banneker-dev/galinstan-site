@@ -306,7 +306,7 @@ PAGES = {
     "/eu-banks/intraday-liquidity": ("il", "nav-1"),
     "/eu-banks/audit-evidence": ("ae", "nav-2"),
     "/eu-banks/deployment": ("dep", "nav-3"),
-}
+}  # the EU funnel's nav, in order; each page is rendered from `EU_FEATURES` since 2026-11-28
 
 
 # Two funnels (Cowork's ask 202, 2026-10-30), each with its own landing, feature pages and deployment page, and each
@@ -351,6 +351,13 @@ LANDINGS = {
     FEDERAL: _spec("fed", "t-fed", (("aud-us", US_TRACK), ("link-ts", TS), ("link-aim", AIM))),
 }
 US_NAV = {path: spec["nav"] for path, spec in US_PAGES.items() if spec["nav"]}
+EIL, EAE, EDEP = "/eu-banks/intraday-liquidity", "/eu-banks/audit-evidence", "/eu-banks/deployment"
+# The EU feature pages' 28 Nov copy (CODY_ASK_WEBSITE_EU_FEATURE_PAGES_2026-11-28.md), with the links it asks for.
+EU_FEATURES = {
+    EIL: _spec("eil", "t-eil", (("aud-eu", EU_TRACK), ("nav-2", EAE)), nav="nav-1"),
+    EAE: _spec("eae", "t-eae", (("nav-1", EIL), ("aud-eu", EU_TRACK)), nav="nav-2"),
+    EDEP: _spec("edep", "t-edep", (("aud-eu", EU_TRACK), ("nav-1", EIL)), nav="nav-3"),
+}
 EU_NAV = {path: nav_id for path, (_, nav_id) in PAGES.items()}
 
 # The addresses the EU pages had until 2026-10-30. Pages serves a permanent redirect from each (`render_redirects`).
@@ -581,30 +588,6 @@ def _head(title: str, canonical: str, description: str | None = None, robots: st
   </head>"""
 
 
-def render_stage_2(path: str) -> str:
-    prefix, _ = PAGES[path]
-    t = page_copy.text
-    bodies = [i.id for i in page_copy.LINES if re.fullmatch(rf"{prefix}-body-\d+", i.id)]
-    body = "\n".join(f"      <p>{_markup(t(k))}</p>" for k in bodies)
-    return f"""{_head(t(f"{prefix}-meta-title"), path, t(f"{prefix}-meta-description"))}
-  {_body(path)}
-{_bar(path)}
-    <main>
-      <h1>{_markup(t(f"{prefix}-h1"))}</h1>
-      <div class="prose">
-      <p class="sub">{_markup(t(f"{prefix}-sub"))}</p>
-{body}
-      </div>
-      <div class="prose">
-      <p class="cta">{_mail_link("cta-demo-target", f"{prefix}-cta", _demo_attrs(path, "body"))}</p>
-      </div>
-{_brief_link(path)}{_footer()}
-    </main>
-{REGION_SCRIPT}  </body>
-</html>
-"""
-
-
 def _linked(line_id: str, inline: tuple | None) -> str:
     """A paragraph, with the one phrase its copy names as a link made one (the landing's "See the Treasury Suite")."""
     rendered = _markup(page_copy.text(line_id))
@@ -624,7 +607,7 @@ def _links(links: tuple) -> str:
 
 
 def spec_of(path: str) -> dict:
-    return LANDINGS.get(path) or US_PAGES[path]
+    return LANDINGS.get(path) or US_PAGES.get(path) or EU_FEATURES[path]
 
 
 def render_page(path: str) -> str:
@@ -923,7 +906,7 @@ def _content_date(render) -> str | None:
 # against this map by `tools/guards.py`, so the three cannot drift apart again.
 SITEMAP = {
     **{path: (lambda p=path: render_page(p)) for path in (US_TRACK, *US_PAGES, EU_TRACK)},
-    **{path: (lambda p=path: render_stage_2(p)) for path in PAGES},
+    **{path: (lambda p=path: render_page(p)) for path in EU_FEATURES},
     FEDERAL: lambda: render_page(FEDERAL),
     "/privacy": lambda: render_privacy(),
     BRIEF_PATH: lambda: render_brief_source(),
@@ -954,7 +937,7 @@ def render_sitemap() -> str:
 ALLOWLIST = {
     "_redirects": render_redirects,
     **{f"{path[1:]}.html": (lambda p=path: render_page(p)) for path in (US_TRACK, *US_PAGES, EU_TRACK, FEDERAL)},
-    **{f"{path[1:]}.html": (lambda p=path: render_stage_2(p)) for path in PAGES},
+    **{f"{path[1:]}.html": (lambda p=path: render_page(p)) for path in EU_FEATURES},
     "privacy.html": render_privacy,
     "404.html": render_404,
     "robots.txt": render_robots,

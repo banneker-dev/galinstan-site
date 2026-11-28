@@ -2,6 +2,16 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.2] — the EU feature pages, footer A, and the examiners' headline
+
+### Changed
+- **The three EU feature pages carry Spot's approved copy, verbatim** (`CODY_ASK_WEBSITE_EU_FEATURE_PAGES_2026-11-28.md`;
+  Antwain, 2026-11-28), on the same renderer as the other eleven pages, with plain titles and the links the copy asks for.
+- **Footer A on every page with the footer:** "Find the yield your liquidity is leaving behind." (Antwain, 2026-11-28,
+  `CODY_SYNC_UPDATE_6_2026-11-28.md`).
+- **The audit evidence headline, US and EU:** "Hand the examiners a self-service pack that meets all of their needs."
+  (Antwain, 2026-11-28, `CODY_SYNC_UPDATE_7_2026-11-28.md`).
+
 ## [site-2026.11.1] — the 28 November copy: eleven pages, and Galinstan Federal
 
 ### Changed
