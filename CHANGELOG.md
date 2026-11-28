@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.4] — the illustration label removed
+
+### Changed
+- **"Illustration, not a client result." is removed from the US landing's $4.2 billion paragraph** (Antwain,
+  2026-11-28: "remove the disclaimer you added"). The paragraph is otherwise as approved. The live check now reads
+  the paragraph's first words.
+
 ## [site-2026.11.3] — labels for the audience links and every link between pages
 
 ### Added
