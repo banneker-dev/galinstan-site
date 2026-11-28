@@ -221,9 +221,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
         <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
         <nav class="aud">
-          <a href="/us-banks" aria-current="true">US banks</a>
-          <a href="/eu-banks">EU banks</a>
-          <a href="/federal">Federal</a>
+          <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks/deposit-pricing">US banks</a>
+          <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks/deposit-pricing">EU banks</a>
+          <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/us-banks/deposit-pricing">Federal</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -247,8 +247,8 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/deposit-pricing">Request a demo</a></p>
       </div>
       <div class="cards">
-        <a class="card" href="/us-banks/treasury-suite">Treasury Suite</a>
-        <a class="card" href="/us-banks/interest-rate-risk">Interest rate risk</a>
+        <a class="card" href="/us-banks/treasury-suite" data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" data-source-page="/us-banks/deposit-pricing" data-placement="page-link">Treasury Suite</a>
+        <a class="card" href="/us-banks/interest-rate-risk" data-asset="to-us-interest-rate-risk" data-event="page_link_click" data-destination-page="/us-banks/interest-rate-risk" data-source-page="/us-banks/deposit-pricing" data-placement="page-link">Interest rate risk</a>
       </div>
       <footer>
         <p>Find the yield your liquidity is leaving behind.</p>

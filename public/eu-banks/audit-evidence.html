@@ -221,9 +221,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
         <p class="wordmark"><a href="/eu-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
         <nav class="aud">
-          <a href="/us-banks">US banks</a>
-          <a href="/eu-banks" aria-current="true">EU banks</a>
-          <a href="/federal">Federal</a>
+          <a href="/us-banks" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/eu-banks/audit-evidence">US banks</a>
+          <a href="/eu-banks" aria-current="true" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/eu-banks/audit-evidence">EU banks</a>
+          <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/eu-banks/audit-evidence">Federal</a>
         </nav>
         <nav>
           <a href="/eu-banks/intraday-liquidity">Intraday liquidity</a>
@@ -248,8 +248,8 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/eu-banks/audit-evidence">Request a demo</a></p>
       </div>
       <div class="cards">
-        <a class="card" href="/eu-banks/intraday-liquidity">Intraday liquidity</a>
-        <a class="card" href="/eu-banks">EU banks</a>
+        <a class="card" href="/eu-banks/intraday-liquidity" data-asset="to-eu-intraday-liquidity" data-event="page_link_click" data-destination-page="/eu-banks/intraday-liquidity" data-source-page="/eu-banks/audit-evidence" data-placement="page-link">Intraday liquidity</a>
+        <a class="card" href="/eu-banks" data-asset="to-eu-track" data-event="page_link_click" data-destination-page="/eu-banks" data-source-page="/eu-banks/audit-evidence" data-placement="page-link">EU banks</a>
       </div>
       <a class="brief reveal" href="/galinstan-brief.pdf">How Galinstan works: product brief (PDF)</a>
       <footer>

@@ -417,6 +417,21 @@ def _demo_attrs(path: str, where: str) -> str:
     return asset_attrs(f"demo-request-{where}", "demo_request_click", landing_page=path)
 
 
+# Ask 187 (Cowork's Round 274): the audience links in the header, and every link a page's copy or cards carry to another
+# page, so a click into Federal or from a landing into a use page is an event and not only the next page view. One label
+# per destination, named from the destination's own page label; `placement` says which kind of link it was.
+AUDIENCES = (("aud-us", US_TRACK, "us"), ("aud-eu", EU_TRACK, "eu"), ("aud-fed", FEDERAL, "federal"))
+
+
+def _audience_attrs(key: str, path: str, current: str) -> str:
+    return asset_attrs(f"audience-{key}", "audience_click", destination_page=path, source_page=current)
+
+
+def _to_attrs(path: str, current: str, placement: str) -> str:
+    return asset_attrs(f"to-{PAGE_LABELS[path][0]}", "page_link_click", destination_page=path, source_page=current,
+                       placement=placement)
+
+
 def _region_change(current: str | None) -> str:
     """The one cross-region element on a page: a small link to the other funnel's landing page. A plain link, so it
     works with scripts off; with them on, the click also stores the choice for the root (`REGION_SCRIPT`)."""
@@ -469,9 +484,9 @@ def _audiences(current: str | None) -> str:
     """US banks, EU banks, Federal: the three audiences, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI)."""
     here = {"us": US_TRACK, "eu": EU_TRACK}.get(region_of(current), current)
     links = []
-    for nav_id, path in (("aud-us", US_TRACK), ("aud-eu", EU_TRACK), ("aud-fed", FEDERAL)):
+    for nav_id, path, key in AUDIENCES:
         mark = ' aria-current="true"' if path == here else ""
-        links.append(f'<a href="{path}"{mark}>{_markup(page_copy.text(nav_id))}</a>')
+        links.append(f'<a href="{path}"{mark}{_audience_attrs(key, path, current or "/")}>{_markup(page_copy.text(nav_id))}</a>')
     return '        <nav class="aud">\n          ' + "\n          ".join(links) + "\n        </nav>\n"
 
 
@@ -506,12 +521,12 @@ def _bar(current: str | None) -> str:
 TICKS = '      <div class="ticks" aria-hidden="true"></div>\n'
 
 
-def _cards(pages: dict[str, str]) -> str:
+def _cards(pages: dict[str, str], current: str) -> str:
     """A funnel's pages as cards on its landing page. Titles only: they are the nav
     labels, and a line of description under each would be new copy."""
     t = page_copy.text
     cards = "\n".join(
-        f'        <a class="card reveal" href="{path}">{_markup(t(nav_id))}</a>'
+        f'        <a class="card reveal" href="{path}"{_to_attrs(path, current, "landing-card")}>{_markup(t(nav_id))}</a>'
         for path, nav_id in pages.items()
     )
     return f'      <div class="cards">\n{cards}\n      </div>\n'
@@ -588,21 +603,22 @@ def _head(title: str, canonical: str, description: str | None = None, robots: st
   </head>"""
 
 
-def _linked(line_id: str, inline: tuple | None) -> str:
+def _linked(line_id: str, inline: tuple | None, current: str) -> str:
     """A paragraph, with the one phrase its copy names as a link made one (the landing's "See the Treasury Suite")."""
     rendered = _markup(page_copy.text(line_id))
     if inline and inline[0] == line_id:
         _, phrase, path = inline
         at = rendered.rindex(phrase)
-        rendered = f'{rendered[:at]}<a href="{path}">{phrase}</a>{rendered[at + len(phrase):]}'
+        rendered = f'{rendered[:at]}<a href="{path}"{_to_attrs(path, current, "inline")}>{phrase}</a>{rendered[at + len(phrase):]}'
     return f"      <p>{rendered}</p>"
 
 
-def _links(links: tuple) -> str:
+def _links(links: tuple, current: str) -> str:
     """The links a page's copy asks for, each named by its label: a row, as the cards are, with no sentence."""
     if not links:
         return ""
-    items = "\n".join(f'        <a class="card" href="{path}">{_markup(page_copy.text(nav_id))}</a>' for nav_id, path in links)
+    items = "\n".join(f'        <a class="card" href="{path}"{_to_attrs(path, current, "page-link")}>{_markup(page_copy.text(nav_id))}</a>'
+                      for nav_id, path in links)
     return f'      <div class="cards">\n{items}\n      </div>\n'
 
 
@@ -614,14 +630,14 @@ def render_page(path: str) -> str:
     """One of the eleven 28 Nov pages: its headline, its paragraphs as approved, the demo request, and its links."""
     spec = spec_of(path)
     t = page_copy.text
-    body = "\n".join(_linked(k, spec.get("inline")) for k in spec["body"])
+    body = "\n".join(_linked(k, spec.get("inline"), path) for k in spec["body"])
     landing = path in (US_TRACK, EU_TRACK)
     extra = (HREFLANG + render_structured_data(spec["description"])) if landing else ""
-    cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV)) if landing else ""
+    cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV, path)) if landing else ""
     foot = ""
     if spec.get("footer_link"):
         nav_id, target = spec["footer_link"]
-        foot = f'      <p class="foot-link"><a href="{target}">{_markup(t(nav_id))}</a></p>\n'
+        foot = f'      <p class="foot-link"><a href="{target}"{_to_attrs(target, path, "footer")}>{_markup(t(nav_id))}</a></p>\n'
     return f"""{_head(t(spec["title"]), path, t(spec["description"]), extra=extra)}
   {_body(path)}
 {_bar(path)}
@@ -631,7 +647,7 @@ def render_page(path: str) -> str:
 {body}
       <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
       </div>
-{_links(spec["links"])}{cards}{_brief_link(path)}{foot}{_footer()}
+{_links(spec["links"], path)}{cards}{_brief_link(path)}{foot}{_footer()}
     </main>
 {REGION_SCRIPT}  </body>
 </html>

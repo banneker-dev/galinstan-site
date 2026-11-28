@@ -58,6 +58,28 @@ every other `data-*` parameter on the element, `-` read as `_`.
 
 `demo_request_click` is the one to mark as the key event.
 
+**Audience and page links (ask 187, Cowork's Round 274).** Every link from one page to another carries a label, except
+the funnel's own nav, the wordmark, the brief and the footer's privacy link, which the page view already tells apart.
+
+| Label | Event | Parameters | Where |
+|---|---|---|---|
+| `audience-us`, `audience-eu`, `audience-federal` | `audience_click` | `destination_page=<its landing>`, `source_page=<this page's path>` | the three audience entries in every page's header |
+| `to-<destination's page label>` | `page_link_click` | `destination_page=<its path>`, `source_page=<this page's path>`, `placement` | every card, inline link and footer link to another page |
+
+`to-` is followed by the destination's label from the Pages table, so the "Galinstan Federal" link is `to-federal` and
+every Treasury Suite link is `to-us-treasury-suite`. `placement` is one fixed word:
+
+| Value | Where |
+|---|---|
+| `landing-card` | the feature cards on a landing page |
+| `page-link` | the row of links a page's copy asks for, below the demo request |
+| `inline` | a phrase in a paragraph, the US landing's "the Treasury Suite" |
+| `footer` | the US landing's "Galinstan Federal" |
+
+If the Zaraz form again takes no event parameters, one event name per label keeps the destination:
+`audience_click_us`, `audience_click_eu`, `audience_click_federal`, and `page_link_click` read with GA's
+`page_location` for the source, as `region_switch` is today.
+
 **What the tags send (Cowork's Round 264).** The Zaraz action form takes no event parameters, so the live tags differ from
 the table above: the region change is two event names, `region_switch_to_eu` and `region_switch_to_us`, and
 `demo_request_click` carries no `asset` or `landing_page`. The landing page and `region_source` arrive in GA's
