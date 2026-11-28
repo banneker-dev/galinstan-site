@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>How Galinstan Is Deployed: No Egress, Your Hardware, Escrow And Exit</title>
-    <meta name="description" content="What an institution installs, what it must buy, what leaves the perimeter, how an offline instance is upgraded, and what happens at exit.">
+    <title>Galinstan Deployment For EU Banks</title>
+    <meta name="description" content="Your data stays where you put it. The pilot runs where you choose.">
     <link rel="canonical" href="https://galinstan.ai/eu-banks/deployment">
     <meta name="robots" content="index, follow">
     <style>
@@ -236,22 +236,25 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       </div>
     </header>
     <main>
-      <h1>The questions a diligence reviewer asks first, answered on the page rather than in the third meeting.</h1>
+      <h1>Your data stays where you put it. The pilot runs where you choose.</h1>
       <div class="prose">
-      <p class="sub">Galinstan is built as software you install and run inside your own perimeter. There is no tenancy and no console on our side.</p>
-      <p><strong>What leaves.</strong> Nothing, by design. The software never connects to the internet: not for licensing, not for telemetry, not for model weights, not for updates. It is built to run on a machine with no route to the internet, and it has nothing to reach if it is given one.</p>
-      <p><strong>What you buy.</strong> Galinstan is built to run on hardware you already know how to procure.</p>
-      <p><strong>What we are to your register.</strong> We license Galinstan annually with support, patches and calibration. None of your data reaches us, and no part of the analysis depends on us being reachable.</p>
-      <p><strong>Upgrades.</strong> Every version is cut as a signed release: an offline bundle with a checksum for every file and a software bill of materials. It installs with no package index and no network, and the instance never reaches out for it.</p>
-      <p><strong>Escrow and exit.</strong> Every release is built to be deposited: source, bundle and checksums as one versioned artefact. We agree escrow and exit terms in the contract rather than pointing at a policy page.</p>
-      <p><strong>Who does what.</strong> We follow a shared responsibility model, as cloud providers do. We are responsible for the correctness of the evidence: the regulatory parameters read from the primary text, the calculations, the reconciliations to what you report, and the signed software that produces them, each with evidence your reviewer can re-perform. You are responsible for the perimeter it runs in, the data you give it, and the decisions and submissions you make on it. Calibration and updates are shared: we supply them, and you approve and install them. Together, the two complete the steps each regulation asks for.</p>
-      </div>
-      <div class="prose">
+      <p>Where it runs. Galinstan installs in your own cloud account, on your own servers, or as a hosted tenant, and runs offline on bank hardware if that is the choice you make in the pilot. Deployment shape is a pilot input, not a default, and the reason for the choice is recorded. Your data stays in your environment, in the EU and EEA under GDPR, unless the deployment you choose states otherwise in the data processing agreement.</p>
+      <p>What it reads. The files your teams already produce. A pilot starts from those extracts, on your data, in 90 days, against success criteria we agree before it starts.</p>
+      <p>What leaves. Nothing leaves unless the deployment you choose requires it. In the EU, DORA may make offline a real option for a bank, and that is the bank choice to make in the pilot, with the reason recorded. The software never connects to the internet for licensing, telemetry, model weights, or updates unless the deployment you choose requires a connection for that purpose.</p>
+      <p>What you buy. Galinstan is built to run on hardware you already know how to procure, or in the cloud account you already run, as a pilot choice.</p>
+      <p>What we are to your register. We license Galinstan annually with support, patches, and calibration. None of your data reaches us unless the deployment you choose requires it, and no part of the analysis depends on us being reachable. We are a third party provider under DORA, with the register entry, the data processing agreement, and the exit terms agreed in the contract.</p>
+      <p>Upgrades. Every version is cut as a signed release: a bundle with a checksum for every file and a software bill of materials. It installs with no package index and no network where the deployment is offline.</p>
+      <p>Escrow and exit. Every release is built to be deposited: source, bundle, and checksums as one versioned artefact. We agree escrow and exit terms in the contract, not by pointing at a policy page.</p>
+      <p>Who does what. We follow a shared responsibility model, as cloud providers do. We are responsible for the correctness of the evidence: the regulatory parameters read from the primary text, the calculations, the reconciliations to what you report, and the signed software that produces them, each with evidence your reviewer can repeat. You are responsible for the perimeter it runs in, the data you give it, and the decisions and submissions you make on it. Calibration and updates are shared: we supply them, and you approve and install them. Together, the two complete the steps each regulation asks for.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/eu-banks/deployment">Request a demo</a></p>
+      </div>
+      <div class="cards">
+        <a class="card" href="/eu-banks">EU banks</a>
+        <a class="card" href="/eu-banks/intraday-liquidity">Intraday liquidity</a>
       </div>
       <a class="brief reveal" href="/galinstan-brief.pdf">How Galinstan works: product brief (PDF)</a>
       <footer>
-        <p>Galinstan is built to run inside your perimeter and produce evidence.</p>
+        <p>Find the yield your liquidity is leaving behind.</p>
         <p>Galinstan is a product of Banneker.</p>
         <p><a href="mailto:partners@banneker.net?subject=Galinstan%20enquiry%20via%20galinstan.ai">partners@banneker.net</a></p>
         <p><a href="/privacy">Privacy</a></p>
