@@ -2,6 +2,22 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.1] — the 28 November copy: eleven pages, and Galinstan Federal
+
+### Changed
+- **Eleven pages carry Spot's Hormozi copy, verbatim** (`CODY_ASK_WEBSITE_HORMOZI_2026-11-28.md`; Antwain, 2026-11-28,
+  "Approve Hormozi website copy, send to Cody"): the US and EU landings, the three US feature pages, and six new pages.
+  The approved pilot sentence is the landings' headline and appears on the seven pages the ask names. The $4.2 billion
+  paragraph is labelled "Illustration, not a client result." The EU feature pages keep their copy.
+- **The AI measurement page names a title, not a person** (Antwain, 2026-11-28: "I want a sentence with a job title, not
+  a name"): "Our Trustworthy AI Advisor leads validation, independent of the team that builds the product."
+- **Every page lists the three audiences, US banks, EU banks, Federal, in that order**; the region switcher stays.
+- **Titles** for the eleven pages are plain labels; the EU landing's no longer leads with "Air-Gapped".
+
+### Added
+- `/federal`, `/us-banks/treasury-suite`, `/us-banks/interest-rate-risk`, `/us-banks/deposit-pricing`,
+  `/us-banks/ai-measurement`, `/us-banks/regulatory-reporting`, each with its measurement label and its live check.
+
 ## [site-2026.10.10] — the privacy page's analytics and cookies paragraph
 
 ### Changed

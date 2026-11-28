@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://galinstan.ai/us-banks</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://galinstan.ai/us-banks/intraday-liquidity</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://galinstan.ai/us-banks/audit-evidence</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://galinstan.ai/us-banks/deployment</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://galinstan.ai/eu-banks</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/intraday-liquidity</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/audit-evidence</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/deployment</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/treasury-suite</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/interest-rate-risk</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/deposit-pricing</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/ai-measurement</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/us-banks/regulatory-reporting</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://galinstan.ai/eu-banks</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://galinstan.ai/eu-banks/intraday-liquidity</loc><lastmod>2026-09-28</lastmod></url>
   <url><loc>https://galinstan.ai/eu-banks/audit-evidence</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://galinstan.ai/eu-banks/deployment</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://galinstan.ai/federal</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://galinstan.ai/privacy</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://galinstan.ai/galinstan-brief.pdf</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://galinstan.ai/galinstan-us-brief.pdf</loc><lastmod>2026-10-30</lastmod></url>

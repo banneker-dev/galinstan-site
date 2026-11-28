@@ -105,11 +105,17 @@ def fetch(url: str, accept: str = "text/html,application/xhtml+xml") -> str:
 # the front page's headline on every URL — so /privacy.html failed a check it could never
 # have passed. It was caught on a preview deploy, which is the argument for running one.
 EXPECTED = {
-    "/eu-banks": ("headline", "runs inside your perimeter, not ours"),
-    "/us-banks": ("home-h1", "stays above the requirement, all day"),
-    "/us-banks/intraday-liquidity": ("us-il-body-5", "behind FR 2052a and Call Report"),
-    "/us-banks/audit-evidence": ("us-ae-body-4", "a model validator can re-perform it"),
-    "/us-banks/deployment": ("us-dep-where", "in your own cloud account"),
+    "/eu-banks": ("h-eu-3", "Our first EU build is interest rate risk in the banking book"),
+    "/us-banks": ("h-us-4", "Illustration, not a client result."),
+    "/us-banks/intraday-liquidity": ("h-il-h1", "Know what your liquidity could earn, before the day ends."),
+    "/us-banks/audit-evidence": ("h-ae-h1", "Hand the examiner a pack that repeats, figure by figure."),
+    "/us-banks/deployment": ("h-dep-h1", "The pilot runs where you choose."),
+    "/us-banks/treasury-suite": ("h-ts-h1", "One ALCO bundle. One set of positions."),
+    "/us-banks/interest-rate-risk": ("h-irr-h1", "See NII and EVE together, under the same shocks"),
+    "/us-banks/deposit-pricing": ("h-dp-h1", "Price deposits by their full cost"),
+    "/us-banks/ai-measurement": ("h-aim-5", "Our Trustworthy AI Advisor leads validation"),
+    "/us-banks/regulatory-reporting": ("h-rr-h1", "One set of positions. Every schedule. No manual rebuild."),
+    "/federal": ("h-fed-4", "We are working toward FedRAMP Class C, 322 controls"),
     "/eu-banks/intraday-liquidity": ("il-h1", "are two different problems"),
     "/eu-banks/audit-evidence": ("ae-h1", "never leaves the institution that produced it"),
     "/eu-banks/deployment": ("dep-body-1", "for licensing, not for telemetry"),

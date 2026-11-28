@@ -57,15 +57,15 @@ class BuildTests(unittest.TestCase):
         """The other direction: the date has to move when the copy's approval moves,
         or the test above would pass just as well on a constant."""
         before = re.findall(r"<lastmod>([^<]+)</lastmod>", build.render_sitemap())
-        headline = page_copy.BY_ID["headline"]
-        page_copy.BY_ID["headline"] = dataclasses.replace(headline, approved_on="2027-01-01")
+        headline = page_copy.BY_ID["h-eu-h1"]
+        page_copy.BY_ID["h-eu-h1"] = dataclasses.replace(headline, approved_on="2027-01-01")
         try:
             sitemap = build.render_sitemap()
             after = re.findall(r"<lastmod>([^<]+)</lastmod>", sitemap)
         finally:
-            page_copy.BY_ID["headline"] = headline
+            page_copy.BY_ID["h-eu-h1"] = headline
         self.assertNotEqual(before, after)
-        # The approved headline is the EU track's since 2026-10-30, when the home page moved there.
+        # The EU track's headline is its 28 Nov 2026 one (Spot's Hormozi copy).
         track = re.search(rf"<loc>{build.SITE_URL}{build.EU_TRACK}</loc><lastmod>([^<]+)</lastmod>", sitemap)
         self.assertEqual(track.group(1), "2027-01-01", "the EU track ignored its own copy")
 
@@ -76,7 +76,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(actual, set(build.ALLOWLIST))
 
     def test_the_approved_headline_ships_verbatim(self):
-        headline = page_copy.line("headline")
+        headline = page_copy.line("h-eu-h1")
         self.assertEqual(headline.status, page_copy.APPROVED)
         self.assertIn(
             headline.text.replace("&", "&amp;"),
@@ -106,35 +106,6 @@ class BuildTests(unittest.TestCase):
         body = (ROOT / "public" / "us-banks.html").read_text("utf-8")
         self.assertIn("banneker.net", body)
         self.assertNotIn('href="https://banneker.net', body)
-
-
-class RoleBlock(unittest.TestCase):
-    """Cowork's ask 77: each role line ends with a page name, rendered as a link to that page."""
-
-    def test_each_line_links_to_the_page_it_names(self):
-        page = (ROOT / "public" / "eu-banks.html").read_text(encoding="utf-8")
-        for line_id, path in (
-            ("roles-treasury", "/eu-banks/intraday-liquidity"),
-            ("roles-dora", "/eu-banks/deployment"),
-            ("roles-security", "/eu-banks/deployment"),
-            ("roles-audit", "/eu-banks/audit-evidence"),
-        ):
-            label = page_copy.text(line_id).rsplit(". ", 1)[1]
-            self.assertIn(f'<a href="{path}">{label}</a></li>', page, line_id)
-
-    def test_it_sits_between_body_2_and_body_3(self):
-        page = (ROOT / "public" / "eu-banks.html").read_text(encoding="utf-8")
-        at = [page.index(build._markup(page_copy.text(k))) for k in ("body-2", "roles-h2", "body-3")]
-        self.assertEqual(at, sorted(at))
-
-    def test_a_line_without_a_page_name_fails_the_build(self):
-        original = page_copy.BY_ID["roles-dora"]
-        page_copy.BY_ID["roles-dora"] = dataclasses.replace(original, text="**DORA.** No page named here.")
-        try:
-            with self.assertRaises(ValueError):
-                build._roles()
-        finally:
-            page_copy.BY_ID["roles-dora"] = original
 
 
 class GuardsPassOnTheRealBuild(unittest.TestCase):
@@ -299,7 +270,7 @@ class DeclaredAddresses(unittest.TestCase):
         self.assertTrue(any("canonical" in f for f in failures), failures)
 
     def test_a_link_to_the_redirecting_form_is_caught(self):
-        page = build.render_us_track().replace('href="/privacy"', 'href="/privacy.html"')
+        page = build.render_page(build.US_TRACK).replace('href="/privacy"', 'href="/privacy.html"')
         failures = guards.declared_addresses_agree(pages=[("index.html", page)])
         self.assertTrue(any("redirects" in f for f in failures), failures)
 
@@ -439,7 +410,8 @@ class RegionFunnels(unittest.TestCase):
         self.assertFalse((ROOT / "public" / "index.html").exists())
         self.assertNotIn("/", build.SITEMAP)
 
-    def test_a_funnel_links_to_itself_and_once_to_the_other_landing(self):
+    def test_a_funnel_links_to_itself_and_to_the_other_landing_twice(self):
+        """The switcher and, since 28 Nov 2026, the audience entries (US banks, EU banks, Federal) on every page."""
         for path in build.PAGE_LABELS:
             region = build.region_of(path)
             if region is None:
@@ -447,7 +419,7 @@ class RegionFunnels(unittest.TestCase):
             other = "eu" if region == "us" else "us"
             across = {link for link in self._links(path) if build.region_of(link) == other}
             self.assertEqual(across, {f"/{other}-banks"}, path)
-            self.assertEqual(self._page(path).count(f'href="/{other}-banks"'), 1, path)
+            self.assertEqual(self._page(path).count(f'href="/{other}-banks"'), 2, path)
 
     def test_the_root_sends_a_stored_choice_first_and_otherwise_by_country(self):
         source = (ROOT / "functions" / "index.js").read_text(encoding="utf-8")
@@ -480,17 +452,22 @@ class RegionFunnels(unittest.TestCase):
                 self.assertNotIn(build._markup(page_copy.text(line_id)), page, path)
         self.assertNotIn(page_copy.text("il-meta-title"), self._page("/us-banks/intraday-liquidity"))
 
-    def test_the_us_landing_has_the_committee_section_and_no_brief(self):
+    def test_the_us_landing_is_the_28_nov_copy(self):
+        """Spot's Hormozi copy, approved 2026-11-28: the pilot sentence as the headline, the illustration labelled once,
+        the Treasury Suite linked from its own sentence, Federal linked from the footer, and the US paper, not the EU's."""
         page = self._page("/us-banks")
-        self.assertIn(page_copy.text("roles-h2"), page)
-        for line_id, path in (("us-roles-treasury", "/us-banks/intraday-liquidity"), ("us-roles-model", "/us-banks/audit-evidence"),
-                              ("us-roles-security", "/us-banks/deployment")):
-            label = page_copy.text(line_id).rsplit(". ", 1)[1]
-            self.assertIn(f'<a href="{path}">{label}</a></li>', page)
+        self.assertIn(f"<h1>{page_copy.text('h-us-h1')}</h1>", page)
+        self.assertEqual(page.count("Illustration, not a client result."), 1)
+        self.assertIn('See <a href="/us-banks/treasury-suite">the Treasury Suite</a>.', page)
+        self.assertIn('<p class="foot-link"><a href="/federal">Galinstan Federal</a></p>', page)
         self.assertNotIn(build.BRIEF_PATH, page)  # the EU brief is DORA-framed
         self.assertIn(f'href="{build.US_BRIEF_PATH}"', page)
-        self.assertEqual(page.count(build._markup(page_copy.text("home-body-2"))), 1)
-        self.assertEqual(page.count(build._markup(page_copy.text("us-il-figure"))), 1)
+
+    def test_every_page_lists_the_three_audiences_in_order(self):
+        for path in build.PAGE_LABELS:
+            nav = re.search(r'<nav class="aud">(.*?)</nav>', self._page(path), re.S).group(1)
+            self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/federal"], path)
+            self.assertIn('class="change"', self._page(path)) if build.region_of(path) else None
 
     def test_the_us_brief_is_its_own_paper_with_no_dora_in_it(self):
         self.assertEqual(guards.us_brief_matches_its_source(), [])
@@ -668,7 +645,7 @@ class StructuredData(unittest.TestCase):
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1)
         data = json.loads(block)
         self.assertEqual(data["name"], page_copy.text("wordmark"))
-        self.assertEqual(data["description"], page_copy.text("meta-description"))
+        self.assertEqual(data["description"], page_copy.text("h-eu-desc"))
         self.assertEqual(data["publisher"]["name"], page_copy.text("ld-publisher"))
         self.assertEqual(data["url"], f"{build.SITE_URL}/")
 

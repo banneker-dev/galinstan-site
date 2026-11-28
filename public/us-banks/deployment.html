@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>How Galinstan Is Deployed For US Banks: Your Environment, Escrow And Exit</title>
-    <meta name="description" content="Deployed where you choose.">
+    <title>Galinstan Deployment For US Banks</title>
+    <meta name="description" content="Your data stays where you put it. The pilot runs where you choose.">
     <link rel="canonical" href="https://galinstan.ai/us-banks/deployment">
     <meta name="robots" content="index, follow">
     <style>
@@ -220,6 +220,11 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <div class="bar-in">
         <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
+        <nav class="aud">
+          <a href="/us-banks" aria-current="true">US banks</a>
+          <a href="/eu-banks">EU banks</a>
+          <a href="/federal">Federal</a>
+        </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
           <a href="/us-banks/audit-evidence">Audit evidence</a>
@@ -231,16 +236,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       </div>
     </header>
     <main>
-      <h1>Deployed where you choose.</h1>
+      <h1>Your data stays where you put it. The pilot runs where you choose.</h1>
       <div class="prose">
-      <p><strong>Where it runs.</strong> Galinstan installs in your own cloud account or on your own servers, and runs air-gapped if your policy requires it. Your data stays in your environment.</p>
-      <p><strong>What it reads.</strong> The files your teams already produce. A pilot starts from those extracts.</p>
-      <p><strong>What we are to your register.</strong> We license Galinstan annually with support, patches and calibration. None of your data reaches us, and no part of the analysis depends on us being reachable.</p>
-      <p><strong>Upgrades.</strong> Every version is cut as a signed release: an offline bundle with a checksum for every file and a software bill of materials.</p>
-      <p><strong>Escrow and exit.</strong> Every release is built to be deposited: source, bundle and checksums as one versioned artefact. We agree escrow and exit terms in the contract rather than pointing at a policy page.</p>
-      <p><strong>Who does what.</strong> We follow a shared responsibility model, as cloud providers do. We are responsible for the correctness of the evidence: the regulatory parameters read from the primary text, the calculations, the reconciliations to what you report, and the signed software that produces them, each with evidence your reviewer can re-perform. You are responsible for the perimeter it runs in, the data you give it, and the decisions and submissions you make on it. Calibration and updates are shared: we supply them, and you approve and install them. Together, the two complete the steps each regulation asks for.</p>
-      </div>
-      <div class="prose">
+      <p>Where it runs. Galinstan installs in your own cloud account, on your own servers, or as a hosted tenant, and runs offline on bank hardware if that is the choice you make in the pilot. Deployment shape is a pilot input, not a default, and the reason for the choice is recorded. Your data stays in your environment.</p>
+      <p>What it reads. The files your teams already produce. A pilot starts from those extracts, on your data, in 90 days, against success criteria we agree before it starts.</p>
+      <p>What we are to your register. We license Galinstan annually with support, patches, and calibration. None of your data reaches us unless the deployment you choose requires it, and no part of the analysis depends on us being reachable.</p>
+      <p>Upgrades. Every version is cut as a signed release: a bundle with a checksum for every file and a software bill of materials.</p>
+      <p>Escrow and exit. Every release is built to be deposited: source, bundle, and checksums as one versioned artefact. We agree escrow and exit terms in the contract, not by pointing at a policy page.</p>
+      <p>Who does what. We follow a shared responsibility model, as cloud providers do. We are responsible for the correctness of the evidence: the regulatory parameters read from the primary text, the calculations, the reconciliations to what you report, and the signed software that produces them, each with evidence your reviewer can repeat. You are responsible for the perimeter it runs in, the data you give it, and the decisions and submissions you make on it. Calibration and updates are shared: we supply them, and you approve and install them. Together, the two complete the steps each regulation asks for.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/deployment">Request a demo</a></p>
       </div>
       <a class="brief reveal" href="/galinstan-us-brief.pdf">How Galinstan works: US product brief (PDF)</a>
