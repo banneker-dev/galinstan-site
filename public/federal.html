@@ -221,9 +221,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
         <p class="wordmark"><a href="/"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
         <nav class="aud">
-          <a href="/us-banks">US banks</a>
-          <a href="/eu-banks">EU banks</a>
-          <a href="/federal" aria-current="true">Federal</a>
+          <a href="/us-banks" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/federal">US banks</a>
+          <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/federal">EU banks</a>
+          <a href="/federal" aria-current="true" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/federal">Federal</a>
         </nav>
 
         </div>
@@ -241,9 +241,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/federal">Request a demo</a></p>
       </div>
       <div class="cards">
-        <a class="card" href="/us-banks">US banks</a>
-        <a class="card" href="/us-banks/treasury-suite">Treasury Suite</a>
-        <a class="card" href="/us-banks/ai-measurement">AI measurement</a>
+        <a class="card" href="/us-banks" data-asset="to-us-track" data-event="page_link_click" data-destination-page="/us-banks" data-source-page="/federal" data-placement="page-link">US banks</a>
+        <a class="card" href="/us-banks/treasury-suite" data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" data-source-page="/federal" data-placement="page-link">Treasury Suite</a>
+        <a class="card" href="/us-banks/ai-measurement" data-asset="to-us-ai-measurement" data-event="page_link_click" data-destination-page="/us-banks/ai-measurement" data-source-page="/federal" data-placement="page-link">AI measurement</a>
       </div>
       <footer>
         <p>Find the yield your liquidity is leaving behind.</p>

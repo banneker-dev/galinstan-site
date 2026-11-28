@@ -225,9 +225,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
         <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
         <nav class="aud">
-          <a href="/us-banks" aria-current="true">US banks</a>
-          <a href="/eu-banks">EU banks</a>
-          <a href="/federal">Federal</a>
+          <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks">US banks</a>
+          <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks">EU banks</a>
+          <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/us-banks">Federal</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -250,19 +250,19 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p>We show the trade off in one calculation. Assets held in lots, haircuts and caps interacting, encumbrance removing collateral from the buffer. That is a combinatorial problem, not a report, and Galinstan is built to solve it as one, with the method, the parameters, and the source rule text recorded beside the result.</p>
       <p>Illustration, not a client result. Take a bank holding $4.2 billion of high quality liquid assets against $3.0 billion of net cash outflows: a ratio of 140 percent against a 100 percent minimum. Some of that $1.2 billion of headroom is deliberate. If a third of it is not, $400 million sits in assets the requirement did not call for, and at a 1.5 percent yield gap that costs $6 million a year. Your pilot measures your number, on your book. We promise no number in advance.</p>
       <p>We build for the committee that buys it. Treasury and ALM, which assets to hold, which to release, and what the surplus is costing. Liquidity risk management, how the position holds up intraday and under stress, and how it reconciles to what the bank reports. Model risk management, a deterministic calculation a validator can repeat, with the method, parameters, and source rule text recorded beside the result. Third party risk management, what the software connects to, what leaves the perimeter, and what happens at exit, in the terms of the interagency guidance on third party relationships. CISO and infrastructure, every version installs from a signed release with a software bill of materials. Internal and external audit, control testing and gap analysis evidence, with each finding citing where it came from.</p>
-      <p>The Treasury Suite gathers the bundle: liquidity, interest rate risk, and deposit pricing, from the same positions, with the same evidence. See <a href="/us-banks/treasury-suite">the Treasury Suite</a>.</p>
+      <p>The Treasury Suite gathers the bundle: liquidity, interest rate risk, and deposit pricing, from the same positions, with the same evidence. See <a href="/us-banks/treasury-suite" data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" data-source-page="/us-banks" data-placement="inline">the Treasury Suite</a>.</p>
       <p>Deployment is a pilot input, not a default. Offline on bank hardware, the bank own cloud, or a hosted tenant, each a choice the buyer makes in the pilot, with the reason recorded. No data leaves the institution unless the buyer chooses a deployment that requires it, and no part of the analysis depends on us being reachable.</p>
       <p>We want to hear from treasurers, heads of ALM, and liquidity risk and model risk officers about how this work gets done today, and what it costs. If that is your remit, write to us.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks">Request a demo</a></p>
       </div>
       <div class="ticks" aria-hidden="true"></div>
       <div class="cards">
-        <a class="card reveal" href="/us-banks/intraday-liquidity">Intraday liquidity</a>
-        <a class="card reveal" href="/us-banks/audit-evidence">Audit evidence</a>
-        <a class="card reveal" href="/us-banks/deployment">Deployment</a>
+        <a class="card reveal" href="/us-banks/intraday-liquidity" data-asset="to-us-intraday-liquidity" data-event="page_link_click" data-destination-page="/us-banks/intraday-liquidity" data-source-page="/us-banks" data-placement="landing-card">Intraday liquidity</a>
+        <a class="card reveal" href="/us-banks/audit-evidence" data-asset="to-us-audit-evidence" data-event="page_link_click" data-destination-page="/us-banks/audit-evidence" data-source-page="/us-banks" data-placement="landing-card">Audit evidence</a>
+        <a class="card reveal" href="/us-banks/deployment" data-asset="to-us-deployment" data-event="page_link_click" data-destination-page="/us-banks/deployment" data-source-page="/us-banks" data-placement="landing-card">Deployment</a>
       </div>
       <a class="brief reveal" href="/galinstan-us-brief.pdf">How Galinstan works: US product brief (PDF)</a>
-      <p class="foot-link"><a href="/federal">Galinstan Federal</a></p>
+      <p class="foot-link"><a href="/federal" data-asset="to-federal" data-event="page_link_click" data-destination-page="/federal" data-source-page="/us-banks" data-placement="footer">Galinstan Federal</a></p>
       <footer>
         <p>Find the yield your liquidity is leaving behind.</p>
         <p>Galinstan is a product of Banneker.</p>

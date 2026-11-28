@@ -458,8 +458,8 @@ class RegionFunnels(unittest.TestCase):
         page = self._page("/us-banks")
         self.assertIn(f"<h1>{page_copy.text('h-us-h1')}</h1>", page)
         self.assertEqual(page.count("Illustration, not a client result."), 1)
-        self.assertIn('See <a href="/us-banks/treasury-suite">the Treasury Suite</a>.', page)
-        self.assertIn('<p class="foot-link"><a href="/federal">Galinstan Federal</a></p>', page)
+        self.assertRegex(page, r'See <a href="/us-banks/treasury-suite"[^>]*>the Treasury Suite</a>\.')  # labels: ask 187
+        self.assertRegex(page, r'<p class="foot-link"><a href="/federal"[^>]*>Galinstan Federal</a></p>')
         self.assertNotIn(build.BRIEF_PATH, page)  # the EU brief is DORA-framed
         self.assertIn(f'href="{build.US_BRIEF_PATH}"', page)
 
@@ -683,10 +683,34 @@ class AssetLabels(unittest.TestCase):
         for path in build.PAGE_LABELS:
             self.assertIn("data-region-source", self._page(path))
 
+    def test_every_audience_and_page_link_is_labelled(self):
+        """Ask 187: no link from one page of the site to another goes unlabelled, except the funnel's own nav, the
+        wordmark, the brief and the footer's privacy link, which the page view already tells apart."""
+        for path in build.PAGE_LABELS:
+            page = self._page(path)
+            for key, target in (("us", "/us-banks"), ("eu", "/eu-banks"), ("federal", "/federal")):
+                self.assertEqual(page.count(f'data-asset="audience-{key}" data-event="audience_click" '
+                                            f'data-destination-page="{target}" data-source-page="{path}"'), 1, (path, key))
+            for card in re.findall(r'<a class="card[^"]*" href="([^"]+)"([^>]*)>', page):
+                self.assertIn(f'data-asset="to-{build.PAGE_LABELS[card[0]][0]}" data-event="page_link_click"', card[1], (path, card[0]))
+            for m in re.finditer(r'<p class="foot-link"><a href="([^"]+)"([^>]*)>', page):
+                self.assertIn('data-placement="footer"', m.group(2), path)
+        us = self._page("/us-banks")
+        self.assertIn('data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" '
+                      'data-source-page="/us-banks" data-placement="inline"', us)
+        self.assertIn('data-asset="to-federal" data-event="page_link_click" data-destination-page="/federal" '
+                      'data-source-page="/us-banks" data-placement="footer"', us)
+
+    def test_placement_is_a_fixed_word(self):
+        values = set()
+        for path in build.PAGE_LABELS:
+            values |= set(re.findall(r'data-placement="([^"]*)"', self._page(path)))
+        self.assertEqual(values, {"landing-card", "inline", "page-link", "footer"})
+
     def test_parameters_name_addresses_and_tracks_only(self):
         values = set()
         for path in build.PAGE_LABELS:
-            values |= set(re.findall(r'data-(?:destination-track|source-page|landing-page)="([^"]*)"', self._page(path)))
+            values |= set(re.findall(r'data-(?:destination-track|destination-page|source-page|landing-page)="([^"]*)"', self._page(path)))
         allowed = set(build.PAGE_LABELS) | {"us", "eu"}
         self.assertTrue(values)
         self.assertLessEqual(values, allowed)

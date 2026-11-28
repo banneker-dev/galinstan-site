@@ -2,6 +2,15 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.3] — labels for the audience links and every link between pages
+
+### Added
+- **Measurement labels for ask 187** (Cowork's Round 274; Antwain, 2026-11-28, "proceed with Google Analytics
+  updates"): the three audience entries carry `audience-us`, `audience-eu`, `audience-federal` with `audience_click`;
+  every card, inline link and footer link to another page carries `to-<destination's label>` with `page_link_click`,
+  `destination_page`, `source_page` and `placement`. Inert attributes: nothing sends, stores or fetches. Table in
+  `docs/ANALYTICS_LABELS.md`. No copy changed.
+
 ## [site-2026.11.2] — the EU feature pages, footer A, and the examiners' headline
 
 ### Changed
