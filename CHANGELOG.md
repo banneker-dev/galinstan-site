@@ -2,6 +2,15 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.5] — the remaining disclaimers removed
+
+### Changed
+- **Removed, with nothing in their place** (Antwain, 2026-11-28; `CODY_SYNC_UPDATE_10`, `11` and `12`): "labelled not
+  yet calibrated" from the AI measurement page; ", in development" from the deposit pricing, interest rate risk,
+  regulatory reporting and EU intraday liquidity pages; "We hold no FedRAMP authorization today, and no agency has
+  granted an ATO." and "We do not claim a prime award, and we do not name a prime partner on this page." from /federal.
+  A test now fails if any removed disclaimer returns on any page.
+
 ## [site-2026.11.4] — the illustration label removed
 
 ### Changed
