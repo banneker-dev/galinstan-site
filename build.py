@@ -314,21 +314,43 @@ PAGES = {
 # words is the EU page's approved line, not a copy of it. Each idea appears on one page per funnel.
 US_TRACK = "/us-banks"
 EU_TRACK = "/eu-banks"
+FEDERAL = "/federal"
+TS, IRR, DP, AIM, RR = ("/us-banks/treasury-suite", "/us-banks/interest-rate-risk", "/us-banks/deposit-pricing",
+                        "/us-banks/ai-measurement", "/us-banks/regulatory-reporting")
+IL, AE, DEP = "/us-banks/intraday-liquidity", "/us-banks/audit-evidence", "/us-banks/deployment"
+
+
+def _paras(key: str) -> tuple[str, ...]:
+    """A page's paragraphs in the register's order: `h-<key>-1`, `h-<key>-2`, and on."""
+    return tuple(sorted((i.id for i in page_copy.LINES if re.fullmatch(rf"h-{key}-\d+", i.id)),
+                        key=lambda i: int(i.rsplit("-", 1)[1])))
+
+
+# The 28 Nov 2026 pages (Spot's Hormozi copy, approved by Antwain; CODY_ASK_WEBSITE_HORMOZI_2026-11-28.md): each
+# names its headline, its paragraphs in order, the links its copy asks for (each a label and an address), and, where
+# the copy gives none, the headline as its description, as the US landing's description was until now.
+def _spec(key: str, title: str, links: tuple = (), nav: str | None = None, **extra) -> dict:
+    desc = f"h-{key}-desc" if f"h-{key}-desc" in page_copy.BY_ID else f"h-{key}-h1"
+    return {"key": key, "title": title, "h1": f"h-{key}-h1", "description": desc, "body": _paras(key), "links": links,
+            "nav": nav, **extra}
+
+
 US_PAGES = {
-    "/us-banks/intraday-liquidity": {
-        "nav": "nav-1", "title": "us-il-meta-title", "description": "il-meta-description", "h1": "il-h1",
-        "sub": "il-sub", "cta": "il-cta", "body": ("il-body-2", "us-il-body-5"),
-    },
-    "/us-banks/audit-evidence": {
-        "nav": "nav-2", "title": "ae-meta-title", "description": "ae-meta-description", "h1": "ae-h1",
-        "sub": "ae-sub", "cta": "ae-cta", "body": ("ae-body-2", "us-ae-body-3", "us-ae-body-4"),
-    },
-    "/us-banks/deployment": {
-        "nav": "nav-3", "title": "us-dep-meta-title", "description": "us-dep-h1", "h1": "us-dep-h1", "cta": "dep-cta",
-        "body": ("us-dep-where", "us-dep-reads", "dep-body-3", "us-dep-upgrades", "dep-body-5", "dep-body-6"),
-    },
+    IL: _spec("il", "t-il", (("aud-us", US_TRACK), ("link-ts", TS)), nav="nav-1"),
+    AE: _spec("ae", "t-ae", (("link-rr", RR), ("link-fed", FEDERAL)), nav="nav-2"),
+    DEP: _spec("dep", "t-dep", nav="nav-3"),
+    TS: _spec("ts", "t-ts", (("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
+    IRR: _spec("irr", "t-irr", (("link-ts", TS), ("link-dp", DP))),
+    DP: _spec("dp", "t-dp", (("link-ts", TS), ("link-irr", IRR))),
+    AIM: _spec("aim", "t-aim", (("link-fed", FEDERAL), ("link-ts", TS))),
+    RR: _spec("rr", "t-rr", (("link-ts", TS), ("nav-2", AE))),
 }
-US_NAV = {path: spec["nav"] for path, spec in US_PAGES.items()}
+LANDINGS = {
+    US_TRACK: _spec("us", "us-meta-title", inline=("h-us-6", "the Treasury Suite", TS), footer_link=("link-fed", FEDERAL)),
+    EU_TRACK: _spec("eu", "t-eu"),
+    FEDERAL: _spec("fed", "t-fed", (("aud-us", US_TRACK), ("link-ts", TS), ("link-aim", AIM))),
+}
+US_NAV = {path: spec["nav"] for path, spec in US_PAGES.items() if spec["nav"]}
 EU_NAV = {path: nav_id for path, (_, nav_id) in PAGES.items()}
 
 # The addresses the EU pages had until 2026-10-30. Pages serves a permanent redirect from each (`render_redirects`).
@@ -360,6 +382,12 @@ PAGE_LABELS = {
     "/eu-banks/audit-evidence": ("eu-audit-evidence", "eu"),
     "/eu-banks/deployment": ("eu-deployment", "eu"),
     "/privacy": ("privacy", "shared"),
+    "/federal": ("federal", "shared"),  # in neither funnel, like /privacy
+    "/us-banks/treasury-suite": ("us-treasury-suite", "us"),
+    "/us-banks/interest-rate-risk": ("us-interest-rate-risk", "us"),
+    "/us-banks/deposit-pricing": ("us-deposit-pricing", "us"),
+    "/us-banks/ai-measurement": ("us-ai-measurement", "us"),
+    "/us-banks/regulatory-reporting": ("us-regulatory-reporting", "us"),
 }
 
 
@@ -430,6 +458,16 @@ def _nav(current: str | None, pages: dict[str, str]) -> str:
     return "        <nav>\n          " + "\n          ".join(links) + "\n        </nav>\n"
 
 
+def _audiences(current: str | None) -> str:
+    """US banks, EU banks, Federal: the three audiences, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI)."""
+    here = {"us": US_TRACK, "eu": EU_TRACK}.get(region_of(current), current)
+    links = []
+    for nav_id, path in (("aud-us", US_TRACK), ("aud-eu", EU_TRACK), ("aud-fed", FEDERAL)):
+        mark = ' aria-current="true"' if path == here else ""
+        links.append(f'<a href="{path}"{mark}>{_markup(page_copy.text(nav_id))}</a>')
+    return '        <nav class="aud">\n          ' + "\n          ".join(links) + "\n        </nav>\n"
+
+
 def _wordmark() -> str:
     """The demo's masthead: the product name, then its product line in the accent. The ringed
     G before it is drawn by the stylesheet and hidden from screen readers (Antwain, 2026-10-22)."""
@@ -449,7 +487,7 @@ def _bar(current: str | None) -> str:
       <div class="bar-in">
         <p class="wordmark"><a href="{home}">{_wordmark()}</a></p>
         <div class="mid">
-{_nav(current, pages)}{_region_change(current)}
+{_audiences(current)}{_nav(current, pages)}{_region_change(current)}
         </div>
         <a class="pill" href="{demo}"{_demo_attrs(current or "/", "header")}>{_markup(page_copy.text("cta-demo"))}</a>
       </div>
@@ -470,30 +508,6 @@ def _cards(pages: dict[str, str]) -> str:
         for path, nav_id in pages.items()
     )
     return f'      <div class="cards">\n{cards}\n      </div>\n'
-
-
-def _roles(lines: tuple[str, ...] = ("roles-treasury", "roles-dora", "roles-security", "roles-audit"),
-           pages: dict[str, str] | None = None) -> str:
-    """The role block on the home page: one line for each seat on the buying committee.
-
-    Each approved line ends with the name of the page that carries its argument, and that
-    name is a nav label, so it renders as a link to the page and nothing is invented. A line
-    that does not end with a nav label fails the build rather than shipping without its link.
-    """
-    t = page_copy.text
-    by_label = {t(nav_id): path for path, nav_id in (pages or EU_NAV).items()}
-    items = []
-    for line_id in lines:
-        raw = t(line_id)
-        label = next((lab for lab in by_label if raw.endswith(" " + lab)), None)
-        if label is None:
-            raise ValueError(f"{line_id} does not end with a page name")
-        lead = raw[: -len(label)].rstrip()
-        items.append(f'        <li>{_markup(lead)} <a href="{by_label[label]}">{_markup(label)}</a></li>')
-    return (
-        f'      <h2>{_markup(t("roles-h2"))}</h2>\n'
-        '      <ul class="roles">\n' + "\n".join(items) + "\n      </ul>\n"
-    )
 
 
 # The hero image, served from this site rather than an image host: it is two files in
@@ -591,23 +605,50 @@ def render_stage_2(path: str) -> str:
 """
 
 
-def render_us_page(path: str) -> str:
-    spec = US_PAGES[path]
+def _linked(line_id: str, inline: tuple | None) -> str:
+    """A paragraph, with the one phrase its copy names as a link made one (the landing's "See the Treasury Suite")."""
+    rendered = _markup(page_copy.text(line_id))
+    if inline and inline[0] == line_id:
+        _, phrase, path = inline
+        at = rendered.rindex(phrase)
+        rendered = f'{rendered[:at]}<a href="{path}">{phrase}</a>{rendered[at + len(phrase):]}'
+    return f"      <p>{rendered}</p>"
+
+
+def _links(links: tuple) -> str:
+    """The links a page's copy asks for, each named by its label: a row, as the cards are, with no sentence."""
+    if not links:
+        return ""
+    items = "\n".join(f'        <a class="card" href="{path}">{_markup(page_copy.text(nav_id))}</a>' for nav_id, path in links)
+    return f'      <div class="cards">\n{items}\n      </div>\n'
+
+
+def spec_of(path: str) -> dict:
+    return LANDINGS.get(path) or US_PAGES[path]
+
+
+def render_page(path: str) -> str:
+    """One of the eleven 28 Nov pages: its headline, its paragraphs as approved, the demo request, and its links."""
+    spec = spec_of(path)
     t = page_copy.text
-    sub = f'      <p class="sub">{_markup(t(spec["sub"]))}</p>\n' if "sub" in spec else ""
-    body = "\n".join(f"      <p>{_markup(t(k))}</p>" for k in spec["body"])
-    return f"""{_head(t(spec["title"]), path, t(spec["description"]))}
+    body = "\n".join(_linked(k, spec.get("inline")) for k in spec["body"])
+    landing = path in (US_TRACK, EU_TRACK)
+    extra = (HREFLANG + render_structured_data(spec["description"])) if landing else ""
+    cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV)) if landing else ""
+    foot = ""
+    if spec.get("footer_link"):
+        nav_id, target = spec["footer_link"]
+        foot = f'      <p class="foot-link"><a href="{target}">{_markup(t(nav_id))}</a></p>\n'
+    return f"""{_head(t(spec["title"]), path, t(spec["description"]), extra=extra)}
   {_body(path)}
 {_bar(path)}
     <main>
       <h1>{_markup(t(spec["h1"]))}</h1>
-      <div class="prose">
-{sub}{body}
+{HERO_IMG if landing else ""}      <div class="prose">
+{body}
+      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
       </div>
-      <div class="prose">
-      <p class="cta">{_mail_link("cta-demo-target", spec["cta"], _demo_attrs(path, "body"))}</p>
-      </div>
-{_brief_link(path)}{_footer()}
+{_links(spec["links"])}{cards}{_brief_link(path)}{foot}{_footer()}
     </main>
 {REGION_SCRIPT}  </body>
 </html>
@@ -620,54 +661,6 @@ HREFLANG = f"""
     <link rel="alternate" hreflang="en-US" href="{SITE_URL}{US_TRACK}">
     <link rel="alternate" hreflang="en" href="{SITE_URL}{EU_TRACK}">
     <link rel="alternate" hreflang="x-default" href="{SITE_URL}/">"""
-
-
-US_ROLES = ("us-roles-treasury", "us-roles-liquidity", "us-roles-model", "us-roles-third-party", "us-roles-security",
-            "us-roles-audit")
-
-
-def render_us_track() -> str:
-    """The US landing: the lead that stood at the root until 2026-10-30, the surplus example, and its pages."""
-    t = page_copy.text
-    body = "\n".join(f"      <p>{_markup(t(k))}</p>" for k in ("us-lead-1", "us-lead-2", "home-body-1", "home-body-2",
-                                                                  "us-il-figure"))
-    body += "\n" + _roles(US_ROLES, US_NAV) + f"      <p>{_markup(t('us-roles-close'))}</p>"
-    extra = HREFLANG + render_structured_data("home-meta-description")
-    return f"""{_head(t("us-meta-title"), US_TRACK, t("home-meta-description"), extra=extra)}
-  {_body(US_TRACK)}
-{_bar(US_TRACK)}
-    <main>
-      <h1>{_markup(t("home-h1"))}</h1>
-{HERO_IMG}      <div class="prose">
-{body}
-      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(US_TRACK, "body"))}</p>
-      </div>
-{TICKS}{_cards(US_NAV)}{_brief_link(US_TRACK)}{_footer()}
-    </main>
-{REGION_SCRIPT}  </body>
-</html>
-"""
-
-
-def render_eu_track() -> str:
-    """The EU landing: the home page as it stood until 2026-10-30, minus what its feature pages say."""
-    t = page_copy.text
-    body = "\n".join(f"      <p>{_markup(t(k))}</p>" for k in ("body-1", "body-2"))
-    body += "\n" + _roles() + f"      <p>{_markup(t('body-3'))}</p>"
-    return f"""{_head(t("meta-title"), EU_TRACK, t("meta-description"), extra=HREFLANG + render_structured_data())}
-  {_body(EU_TRACK)}
-{_bar(EU_TRACK)}
-    <main>
-      <h1>{_markup(t("headline"))}</h1>
-{HERO_IMG}      <div class="prose">
-{body}
-      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(EU_TRACK, "body"))}</p>
-      </div>
-{TICKS}{_cards(EU_NAV)}{_brief_link(EU_TRACK)}{_footer()}
-    </main>
-{REGION_SCRIPT}  </body>
-</html>
-"""
 
 
 def render_privacy() -> str:
@@ -929,10 +922,9 @@ def _content_date(render) -> str | None:
 # page that was indexed had never been declared. Canonicals and internal links are checked
 # against this map by `tools/guards.py`, so the three cannot drift apart again.
 SITEMAP = {
-    US_TRACK: lambda: render_us_track(),
-    **{path: (lambda p=path: render_us_page(p)) for path in US_PAGES},
-    EU_TRACK: lambda: render_eu_track(),
+    **{path: (lambda p=path: render_page(p)) for path in (US_TRACK, *US_PAGES, EU_TRACK)},
     **{path: (lambda p=path: render_stage_2(p)) for path in PAGES},
+    FEDERAL: lambda: render_page(FEDERAL),
     "/privacy": lambda: render_privacy(),
     BRIEF_PATH: lambda: render_brief_source(),
     US_BRIEF_PATH: lambda: render_brief_source("usbrief"),
@@ -961,9 +953,7 @@ def render_sitemap() -> str:
 # The allowlist. A file reaches galinstan.ai if and only if it is named here.
 ALLOWLIST = {
     "_redirects": render_redirects,
-    f"{US_TRACK[1:]}.html": render_us_track,
-    **{f"{path[1:]}.html": (lambda p=path: render_us_page(p)) for path in US_PAGES},
-    f"{EU_TRACK[1:]}.html": render_eu_track,
+    **{f"{path[1:]}.html": (lambda p=path: render_page(p)) for path in (US_TRACK, *US_PAGES, EU_TRACK, FEDERAL)},
     **{f"{path[1:]}.html": (lambda p=path: render_stage_2(p)) for path in PAGES},
     "privacy.html": render_privacy,
     "404.html": render_404,

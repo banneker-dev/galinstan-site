@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Galinstan For US Banks</title>
-    <meta name="description" content="Hold the most efficient position that stays above the requirement, all day.">
+    <meta name="description" content="Find the yield your liquidity is leaving behind, in 90 days, on your own data.">
     <link rel="canonical" href="https://galinstan.ai/us-banks">
     <meta name="robots" content="index, follow">
     <link rel="alternate" hreflang="en-US" href="https://galinstan.ai/us-banks">
     <link rel="alternate" hreflang="en" href="https://galinstan.ai/eu-banks">
     <link rel="alternate" hreflang="x-default" href="https://galinstan.ai/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Galinstan","url":"https://galinstan.ai/","description":"Hold the most efficient position that stays above the requirement, all day.","applicationCategory":"BusinessApplication","publisher":{"@type":"Organization","name":"Banneker","url":"https://banneker.net"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Galinstan","url":"https://galinstan.ai/","description":"Find the yield your liquidity is leaving behind, in 90 days, on your own data.","applicationCategory":"BusinessApplication","publisher":{"@type":"Organization","name":"Banneker","url":"https://banneker.net"}}</script>
     <style>
 @font-face {
   font-family: "Source Serif 4"; font-weight: 600; font-style: normal; font-display: swap;
@@ -224,6 +224,11 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <div class="bar-in">
         <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
         <div class="mid">
+        <nav class="aud">
+          <a href="/us-banks" aria-current="true">US banks</a>
+          <a href="/eu-banks">EU banks</a>
+          <a href="/federal">Federal</a>
+        </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
           <a href="/us-banks/audit-evidence">Audit evidence</a>
@@ -235,25 +240,18 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       </div>
     </header>
     <main>
-      <h1>Hold the most efficient position that stays above the requirement, all day.</h1>
+      <h1>Find the yield your liquidity is leaving behind, in 90 days, on your own data.</h1>
       <figure class="art">
         <img src="/hero-2000.webp" srcset="/hero-800.jpg 800w, /hero-2000.webp 2000w" sizes="(max-width: 44rem) 175vw, (max-width: 67rem) 100vw, 64rem" width="2000" height="857" alt="" fetchpriority="high">
       </figure>
       <div class="prose">
-      <p>Galinstan is built for treasury and resilience teams at US banks subject to a liquidity coverage requirement, including institutions in scope of the Federal Reserve's LCR rule, Regulation WW. It is built to do two things inside your own hardware boundary: find the most efficient way to hold a regulatory liquidity position, and produce audit evidence that can be relied on.</p>
-      <p>By design, no data leaves the institution, there is no cloud service to depend on, and the software works completely offline.</p>
-      <p>Intraday tools show the position. Galinstan is built to choose it, beside the systems a bank already runs: which assets to hold, which to release, and what the surplus is costing. That is a combinatorial problem rather than a report (assets held in lots, haircuts and caps interacting, encumbrance removing collateral from the buffer), and Galinstan is built to solve it as one.</p>
-      <p>The surplus is worth measuring before it is defended. Headroom above the requirement is not all deliberate: part of it is high-quality liquid assets the requirement did not call for.</p>
-      <p>Take a bank holding $4.2 billion of high-quality liquid assets against $3.0 billion of net cash outflows: a ratio of 140% against a 100% minimum. Some of that $1.2 billion of headroom is deliberate. If a third of it is not, $400 million sits in assets the requirement did not call for, and at a 1.5% yield gap that costs $6 million a year.</p>
-      <h2>Built for the committee that buys it.</h2>
-      <ul class="roles">
-        <li><strong>Treasury and ALM.</strong> Which assets to hold against the requirement, which to release, and what the surplus is costing. <a href="/us-banks/intraday-liquidity">Intraday liquidity</a></li>
-        <li><strong>Liquidity risk management.</strong> How the position holds up intraday and under stress, and how it reconciles to what the bank reports. <a href="/us-banks/intraday-liquidity">Intraday liquidity</a></li>
-        <li><strong>Model risk management.</strong> A deterministic calculation a validator can re-perform, with the method, parameters, and source rule text recorded beside the result rather than described afterwards. <a href="/us-banks/audit-evidence">Audit evidence</a></li>
-        <li><strong>Third-party risk management.</strong> What the software connects to, what leaves the perimeter, and what happens at exit, in the terms of the interagency guidance on third-party relationships. <a href="/us-banks/deployment">Deployment</a></li>
-        <li><strong>CISO and infrastructure.</strong> Every version installs from a signed offline bundle with a software bill of materials, and never connects to the internet. <a href="/us-banks/deployment">Deployment</a></li>
-        <li><strong>Internal and external audit.</strong> Control testing and gap analysis evidence, built to be produced inside the institution, with each finding citing where it came from. <a href="/us-banks/audit-evidence">Audit evidence</a></li>
-      </ul>
+      <p>We find the yield your liquidity is leaving behind. Galinstan is built for treasury and resilience teams at US banks subject to a liquidity coverage requirement, including institutions in scope of the Federal Reserve LCR rule, Regulation WW. We choose the position, not only report it: which assets to hold, which to release, and what the surplus is costing.</p>
+      <p>We prove it on your data, in 90 days. A pilot runs beside your current process, on your own positions, against success criteria we agree before it starts. The bar is set before day one, and the pilot converts only if the bar is met.</p>
+      <p>We show the trade off in one calculation. Assets held in lots, haircuts and caps interacting, encumbrance removing collateral from the buffer. That is a combinatorial problem, not a report, and Galinstan is built to solve it as one, with the method, the parameters, and the source rule text recorded beside the result.</p>
+      <p>Illustration, not a client result. Take a bank holding $4.2 billion of high quality liquid assets against $3.0 billion of net cash outflows: a ratio of 140 percent against a 100 percent minimum. Some of that $1.2 billion of headroom is deliberate. If a third of it is not, $400 million sits in assets the requirement did not call for, and at a 1.5 percent yield gap that costs $6 million a year. Your pilot measures your number, on your book. We promise no number in advance.</p>
+      <p>We build for the committee that buys it. Treasury and ALM, which assets to hold, which to release, and what the surplus is costing. Liquidity risk management, how the position holds up intraday and under stress, and how it reconciles to what the bank reports. Model risk management, a deterministic calculation a validator can repeat, with the method, parameters, and source rule text recorded beside the result. Third party risk management, what the software connects to, what leaves the perimeter, and what happens at exit, in the terms of the interagency guidance on third party relationships. CISO and infrastructure, every version installs from a signed release with a software bill of materials. Internal and external audit, control testing and gap analysis evidence, with each finding citing where it came from.</p>
+      <p>The Treasury Suite gathers the bundle: liquidity, interest rate risk, and deposit pricing, from the same positions, with the same evidence. See <a href="/us-banks/treasury-suite">the Treasury Suite</a>.</p>
+      <p>Deployment is a pilot input, not a default. Offline on bank hardware, the bank own cloud, or a hosted tenant, each a choice the buyer makes in the pilot, with the reason recorded. No data leaves the institution unless the buyer chooses a deployment that requires it, and no part of the analysis depends on us being reachable.</p>
       <p>We want to hear from treasurers, heads of ALM, and liquidity risk and model risk officers about how this work gets done today, and what it costs. If that is your remit, write to us.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks">Request a demo</a></p>
       </div>
@@ -264,6 +262,7 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
         <a class="card reveal" href="/us-banks/deployment">Deployment</a>
       </div>
       <a class="brief reveal" href="/galinstan-us-brief.pdf">How Galinstan works: US product brief (PDF)</a>
+      <p class="foot-link"><a href="/federal">Galinstan Federal</a></p>
       <footer>
         <p>Galinstan is built to run inside your perimeter and produce evidence.</p>
         <p>Galinstan is a product of Banneker.</p>

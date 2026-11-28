@@ -25,6 +25,12 @@ neither funnel and has no `data-region-served`.
 | `eu-audit-evidence` | `eu` | https://galinstan.ai/eu-banks/audit-evidence |
 | `eu-deployment` | `eu` | https://galinstan.ai/eu-banks/deployment |
 | `privacy` | none | https://galinstan.ai/privacy |
+| `federal` | none | https://galinstan.ai/federal |
+| `us-treasury-suite` | `us` | https://galinstan.ai/us-banks/treasury-suite |
+| `us-interest-rate-risk` | `us` | https://galinstan.ai/us-banks/interest-rate-risk |
+| `us-deposit-pricing` | `us` | https://galinstan.ai/us-banks/deposit-pricing |
+| `us-ai-measurement` | `us` | https://galinstan.ai/us-banks/ai-measurement |
+| `us-regulatory-reporting` | `us` | https://galinstan.ai/us-banks/regulatory-reporting |
 
 **`region_source`, on the first page of a visit only.** The page sets `data-region-source` on `<body>` when it loads, so a
 tag reads it after that:
