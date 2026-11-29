@@ -643,11 +643,53 @@ class StructuredData(unittest.TestCase):
 
         page = (ROOT / "public" / "eu-banks.html").read_text(encoding="utf-8")
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1)
-        data = json.loads(block)
-        self.assertEqual(data["name"], page_copy.text("wordmark"))
-        self.assertEqual(data["description"], page_copy.text("h-eu-desc"))
-        self.assertEqual(data["publisher"]["name"], page_copy.text("ld-publisher"))
-        self.assertEqual(data["url"], f"{build.SITE_URL}/")
+        graph = {node["@type"]: node for node in json.loads(block)["@graph"]}
+        app, org = graph["SoftwareApplication"], graph["Organization"]
+        self.assertEqual(app["name"], page_copy.text("wordmark"))
+        self.assertEqual(app["description"], page_copy.text("h-eu-desc"))
+        self.assertEqual(org["name"], page_copy.text("ld-publisher"))
+        self.assertEqual(app["publisher"], {"@id": org["@id"]})
+        self.assertEqual(app["url"], f"{build.SITE_URL}/")
+
+
+class SocialAndStructuredDataOnEveryPage(unittest.TestCase):
+    """6a (approved order, 28 Nov 2026): Open Graph tags and the Organization and SoftwareApplication structured data
+    on every page the sitemap declares, from strings already in the register and no new one."""
+
+    @staticmethod
+    def _built() -> dict[str, str]:
+        out = {}
+        for path in build.SITEMAP:
+            if path in build.BRIEF_PATHS:
+                continue
+            out[path] = (ROOT / "public" / f"{path[1:]}.html").read_text(encoding="utf-8")
+        return out
+
+    def test_every_page_carries_open_graph_from_its_own_title_and_description(self):
+        import html as _html
+
+        for path, page in self._built().items():
+            meta = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">', page))
+            title = _html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
+            self.assertEqual(_html.unescape(meta["og:title"]), title, path)
+            self.assertEqual(meta["og:url"], f"{build.SITE_URL}{path}", path)
+            self.assertEqual(meta["og:image"], f"{build.SITE_URL}{build.OG_IMAGE[0]}", path)
+            self.assertEqual(meta["twitter:card"], "summary_large_image", path)
+            desc = re.search(r'<meta name="description" content="([^"]*)">', page)
+            if desc:
+                self.assertEqual(meta["og:description"], desc.group(1), path)
+
+    def test_every_page_carries_the_organization_and_the_software(self):
+        import json
+
+        for path, page in self._built().items():
+            block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertIsNotNone(block, path)
+            types = sorted(node["@type"] for node in json.loads(block.group(1))["@graph"])
+            self.assertEqual(types, ["Organization", "SoftwareApplication"], path)
+
+    def test_the_card_image_is_a_file_the_site_publishes(self):
+        self.assertIn(build.OG_IMAGE[0][1:], build.ALLOWLIST)
 
 
 class RemovedDisclaimers(unittest.TestCase):

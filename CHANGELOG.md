@@ -2,6 +2,16 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.7] — Open Graph and structured data on every page
+
+### Added
+- **Open Graph and summary card tags on every page the sitemap declares** (item 6a of Antwain's approved order,
+  28 Nov 2026): the page's own approved title and meta description, the wordmark, its canonical address and the hero
+  image the site already serves. No new string.
+- **The Organization and SoftwareApplication structured data on every page**, not only the two landings: one graph,
+  Banneker as its own node and Galinstan pointing at it, each page's approved description. The sitemap already declared
+  /federal and the EU feature pages; submitting it in Search Console is an account step, not a build.
+
 ## [site-2026.11.6] — plain language
 
 ### Changed
