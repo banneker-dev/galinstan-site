@@ -575,17 +575,40 @@ def render_structured_data(description: str = "meta-description") -> str:
     `tools/guards.py` permits inside this block and nowhere else.
     """
     t = page_copy.text
+    # 6a (approved order, 28 Nov 2026): on every page, the Organization as a node of its own and the
+    # SoftwareApplication pointing at it, so a crawler reading any page learns both, not only on the landings.
+    publisher = {"@type": "Organization", "@id": "https://banneker.net/#organization", "name": t("ld-publisher"),
+                 "url": "https://banneker.net"}
     data = {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": t("wordmark"),
-        "url": f"{SITE_URL}/",
-        "description": t(description),
-        "applicationCategory": "BusinessApplication",
-        "publisher": {"@type": "Organization", "name": t("ld-publisher"), "url": "https://banneker.net"},
+        "@graph": [
+            publisher,
+            {"@type": "SoftwareApplication", "@id": f"{SITE_URL}/#software", "name": t("wordmark"),
+             "url": f"{SITE_URL}/", "description": t(description), "applicationCategory": "BusinessApplication",
+             "publisher": {"@id": publisher["@id"]}},
+        ],
     }
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'\n    <script type="application/ld+json">{body}</script>'
+
+
+# 6a: Open Graph and the summary card, so a shared link shows the page's own title and description. Every value is
+# the page's approved title and meta description, the wordmark, its canonical address and the hero image already
+# served: no new string. Nothing here is fetched by the page; a crawler that unfurls a link reads them.
+OG_IMAGE = ("/hero-800.jpg", 800, 343)
+
+
+def render_social(title: str, canonical: str, description: str | None) -> str:
+    image, width, height = OG_IMAGE
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", page_copy.text("wordmark")),
+            ("property", "og:title", title), ("property", "og:url", f"{SITE_URL}{canonical}"),
+            ("property", "og:image", f"{SITE_URL}{image}"),
+            ("property", "og:image:width", str(width)), ("property", "og:image:height", str(height)),
+            ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title)]
+    if description:
+        tags[3:3] = [("property", "og:description", description)]
+        tags.append(("name", "twitter:description", description))
+    return "".join(f'\n    <meta {kind}="{key}" content="{html.escape(value, quote=True)}">' for kind, key, value in tags)
 
 
 def _head(title: str, canonical: str, description: str | None = None, robots: str = "index, follow", extra: str = "") -> str:
@@ -632,7 +655,8 @@ def render_page(path: str) -> str:
     t = page_copy.text
     body = "\n".join(_linked(k, spec.get("inline"), path) for k in spec["body"])
     landing = path in (US_TRACK, EU_TRACK)
-    extra = (HREFLANG + render_structured_data(spec["description"])) if landing else ""
+    extra = ((HREFLANG if landing else "") + render_social(t(spec["title"]), path, t(spec["description"]))
+             + render_structured_data(spec["description"]))
     cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV, path)) if landing else ""
     foot = ""
     if spec.get("footer_link"):
@@ -664,7 +688,8 @@ HREFLANG = f"""
 
 def render_privacy() -> str:
     t = page_copy.text
-    return f"""{_head(t("privacy-meta-title"), "/privacy")}
+    extra = render_social(t("privacy-meta-title"), "/privacy", None) + render_structured_data()
+    return f"""{_head(t("privacy-meta-title"), "/privacy", extra=extra)}
   {_body("/privacy")}
 {_bar("/privacy")}
     <main>
