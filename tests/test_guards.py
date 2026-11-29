@@ -654,6 +654,15 @@ class RemovedDisclaimers(unittest.TestCase):
     """Antwain, 2026-11-28 (`CODY_SYNC_UPDATE_10` to `12`, and his word on the illustration label): each removed with
     nothing in its place. None may come back on any page."""
 
+    # Plain language, Antwain 2026-11-28 (`CODY_SYNC_UPDATE_13`): the words a reader does not use, off every page.
+    PLAIN = ("deterministic", "backtested", "stochastic", "falsification", "quantization", "We keep the firewall")
+
+    def test_no_page_uses_the_replaced_words(self):
+        for page in (ROOT / "public").rglob("*.html"):
+            text = page.read_text(encoding="utf-8").lower()
+            for word in self.PLAIN:
+                self.assertNotIn(word.lower(), text, f"{page.name}: {word}")
+
     REMOVED = ("Illustration, not a client result", "not yet calibrated", ", in development",
                "We hold no FedRAMP authorization", "no agency has granted an ATO", "We do not claim a prime award",
                "we do not name a prime partner")
