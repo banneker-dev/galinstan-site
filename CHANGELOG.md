@@ -2,6 +2,16 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.6] — plain language
+
+### Changed
+- **Eight replacements, verbatim** (Antwain, 2026-11-28, `CODY_SYNC_UPDATE_13`): "deterministic" becomes "rules-based"
+  or "follows the rule" on /federal (headline and first paragraph), the US landing, the Treasury Suite page and both
+  audit evidence pages; the Federal headline reads "Evidence a supervisor can repeat"; "We keep the firewall" becomes
+  "We keep the two separate"; "versioned" and "backtested" on the interest rate risk and Treasury Suite pages become
+  "each version recorded" and "tested against the bank own history". A test now fails if any page uses
+  "deterministic", "backtested", "stochastic", "falsification" or "quantization".
+
 ## [site-2026.11.5] — the remaining disclaimers removed
 
 ### Changed
