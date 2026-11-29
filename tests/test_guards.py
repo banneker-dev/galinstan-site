@@ -758,7 +758,8 @@ class AssetLabels(unittest.TestCase):
                 self.assertEqual(page.count(f'data-asset="audience-{key}" data-event="audience_click" '
                                             f'data-destination-page="{target}" data-source-page="{path}"'), 1, (path, key))
             for card in re.findall(r'<a class="card[^"]*" href="([^"]+)"([^>]*)>', page):
-                self.assertIn(f'data-asset="to-{build.PAGE_LABELS[card[0]][0]}" data-event="page_link_click"', card[1], (path, card[0]))
+                label = build.PAGE_LABELS[card[0]][0] if card[0] in build.PAGE_LABELS else build.DEMO_LABELS[card[0]]
+                self.assertIn(f'data-asset="to-{label}" data-event="page_link_click"', card[1], (path, card[0]))
             for m in re.finditer(r'<p class="foot-link"><a href="([^"]+)"([^>]*)>', page):
                 self.assertIn('data-placement="footer"', m.group(2), path)
         us = self._page("/us-banks")
@@ -777,6 +778,18 @@ class AssetLabels(unittest.TestCase):
         values = set()
         for path in build.PAGE_LABELS:
             values |= set(re.findall(r'data-(?:destination-track|destination-page|source-page|landing-page)="([^"]*)"', self._page(path)))
-        allowed = set(build.PAGE_LABELS) | {"us", "eu"}
+        allowed = set(build.PAGE_LABELS) | set(build.DEMO_LABELS) | {"us", "eu"}
         self.assertTrue(values)
         self.assertLessEqual(values, allowed)
+
+class DemoPages(unittest.TestCase):
+    def test_the_ai_scoreboard_is_served_and_linked_as_meet_our_ai(self):
+        self.assertIn("demo/ai-scoreboard.html", build.ALLOWLIST)
+        for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement"):
+            self.assertIn('href="/demo/ai-scoreboard"', build.render_page(path))
+        self.assertIn("Meet our AI", build.render_page("/us-banks/treasury-suite"))
+
+    def test_a_demo_page_that_fetches_or_runs_anything_fails(self):
+        for bad in ('<img src="x.png">', "<script>1</script>", "background:url(x)", "https://x.test"):
+            self.assertTrue(guards.demo_pages_fetch_nothing([("demo/x.html", bad)]), bad)
+        self.assertEqual(guards.demo_pages_fetch_nothing([("demo/x.html", "<main><svg></svg></main>")]), [])

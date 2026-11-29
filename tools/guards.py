@@ -39,7 +39,11 @@ _EXTERNAL_PATTERNS = [
 
 # Every page the build publishes, taken from the allowlist so a page added there cannot be
 # missed here.
-_HTML = tuple(name for name in build.ALLOWLIST if name.endswith(".html"))
+# The demo pages under `/demo` are the product's own pages, written by the product repository and checked there against
+# its copy register (`tools/publish_check.py`, D158). They are not marketing pages: they carry no site header, analytics
+# label, social tags or sitemap entry, so the marketing guards do not read them. `demo_pages_fetch_nothing` does.
+_DEMO = tuple(name for name in build.ALLOWLIST if name.startswith("demo/") and name.endswith(".html"))
+_HTML = tuple(name for name in build.ALLOWLIST if name.endswith(".html") and name not in _DEMO)
 
 
 def _pages() -> list[tuple[str, str]]:
@@ -480,6 +484,16 @@ def no_method_terms(pages=None, record: pathlib.Path = METHOD_RECORD) -> list[st
     return failures
 
 
+_FETCHING = re.compile(r"https?://|<script|<link\b|<img\b|<iframe|@import|url\(", re.I)
+
+
+def demo_pages_fetch_nothing(pages=None) -> list[str]:
+    """Rule 3 for `/demo`: nothing at all is fetched at page load, no exception, and no script runs."""
+    if pages is None:
+        pages = [(n, (PUBLIC / n).read_text(encoding="utf-8")) for n in _DEMO if (PUBLIC / n).exists()]
+    return [f"{name}: {m.group(0)!r}" for name, text in pages for m in _FETCHING.finditer(text)]
+
+
 ALWAYS = {
     "no external references": no_external_references,
     "no dashes as punctuation": no_dashes_as_punctuation,
@@ -492,6 +506,7 @@ ALWAYS = {
     "US brief matches its source": us_brief_matches_its_source,
     "no struck statements": no_struck_statements,
     "no method terms": no_method_terms,
+    "demo pages fetch nothing": demo_pages_fetch_nothing,
 }
 
 PRODUCTION_ONLY = {"publication gate": publication_gate}

@@ -318,6 +318,11 @@ FEDERAL = "/federal"
 TS, IRR, DP, AIM, RR = ("/us-banks/treasury-suite", "/us-banks/interest-rate-risk", "/us-banks/deposit-pricing",
                         "/us-banks/ai-measurement", "/us-banks/regulatory-reporting")
 IL, AE, DEP = "/us-banks/intraday-liquidity", "/us-banks/audit-evidence", "/us-banks/deployment"
+# The AI Scoreboard (D196 in the product; Spot's ask of 29 Nov 2026, CODY_ASK_SCOREBOARD_PER_AI_RADIO_FOCUS): the product's
+# own page, written by `tools/scoreboard_suite.py` in the product repository and carried here as `assets/ai-scoreboard.html`.
+# It is served under `/demo`, so it carries the product's rule: nothing fetched, no exception. Reached from the Treasury
+# Suite hub and the AI measurement page, labelled Meet our AI.
+SCOREBOARD = "/demo/ai-scoreboard"
 
 
 def _paras(key: str) -> tuple[str, ...]:
@@ -339,10 +344,10 @@ US_PAGES = {
     IL: _spec("il", "t-il", (("aud-us", US_TRACK), ("link-ts", TS)), nav="nav-1"),
     AE: _spec("ae", "t-ae", (("link-rr", RR), ("link-fed", FEDERAL)), nav="nav-2"),
     DEP: _spec("dep", "t-dep", nav="nav-3"),
-    TS: _spec("ts", "t-ts", (("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
+    TS: _spec("ts", "t-ts", (("link-meet-ai", SCOREBOARD), ("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
     IRR: _spec("irr", "t-irr", (("link-ts", TS), ("link-dp", DP))),
     DP: _spec("dp", "t-dp", (("link-ts", TS), ("link-irr", IRR))),
-    AIM: _spec("aim", "t-aim", (("link-fed", FEDERAL), ("link-ts", TS))),
+    AIM: _spec("aim", "t-aim", (("link-meet-ai", SCOREBOARD), ("link-fed", FEDERAL), ("link-ts", TS))),
     RR: _spec("rr", "t-rr", (("link-ts", TS), ("nav-2", AE))),
 }
 LANDINGS = {
@@ -427,8 +432,14 @@ def _audience_attrs(key: str, path: str, current: str) -> str:
     return asset_attrs(f"audience-{key}", "audience_click", destination_page=path, source_page=current)
 
 
+# The demo pages a marketing page links to. They are the product's pages, not this site's: they carry the product's
+# rule and no label of their own, so the link names them here.
+DEMO_LABELS = {SCOREBOARD: "ai-scoreboard"}
+
+
 def _to_attrs(path: str, current: str, placement: str) -> str:
-    return asset_attrs(f"to-{PAGE_LABELS[path][0]}", "page_link_click", destination_page=path, source_page=current,
+    label = PAGE_LABELS[path][0] if path in PAGE_LABELS else DEMO_LABELS[path]
+    return asset_attrs(f"to-{label}", "page_link_click", destination_page=path, source_page=current,
                        placement=placement)
 
 
@@ -974,9 +985,17 @@ def render_sitemap() -> str:
     )
 
 
+# Cloudflare injects its analytics beacon into HTML at the edge unless the response says `no-transform`. Demo paths
+# carry the product's rule, nothing fetched and no exception, so every response under `/demo` says it.
+# `tools/verify_live.py` checks the served page, since this file is a request to the edge and not a proof.
+def render_headers() -> str:
+    return "/demo/*\n  Cache-Control: no-transform\n"
+
+
 # The allowlist. A file reaches galinstan.ai if and only if it is named here.
 ALLOWLIST = {
     "_redirects": render_redirects,
+    "_headers": render_headers,
     **{f"{path[1:]}.html": (lambda p=path: render_page(p)) for path in (US_TRACK, *US_PAGES, EU_TRACK, FEDERAL)},
     **{f"{path[1:]}.html": (lambda p=path: render_page(p)) for path in EU_FEATURES},
     "privacy.html": render_privacy,
@@ -987,6 +1006,7 @@ ALLOWLIST = {
     "galinstan-us-brief.pdf": render_us_brief_pdf,
     **{name: (lambda n=name: (ASSETS / n).read_bytes()) for name in HERO},
     **{name: (lambda n=name: (FONTS_DIR / n).read_bytes()) for name in FONTS},
+    f"{SCOREBOARD[1:]}.html": lambda: (ASSETS / "ai-scoreboard.html").read_bytes(),
 }
 
 

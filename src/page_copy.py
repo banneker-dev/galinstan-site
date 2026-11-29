@@ -580,6 +580,7 @@ HORMOZI += [
     Line(id="link-irr", status=LABEL, text="Interest rate risk", note=_LAB),
     Line(id="link-dp", status=LABEL, text="Deposit pricing", note=_LAB),
     Line(id="link-aim", status=LABEL, text="AI measurement", note=_LAB),
+    Line(id="link-meet-ai", status=LABEL, text="Meet our AI", note=_LAB + " The label Antwain approved through Spot, 29 Nov 2026."),
     Line(id="link-rr", status=LABEL, text="Regulatory reporting", note=_LAB),
     Line(id="link-fed", status=LABEL, text="Galinstan Federal", note=_LAB),
     Line(id="t-eu", status=LABEL, text="Galinstan For EU And EEA Banks", note=_LAB + " Replaces the Air-Gapped title, as the US title reads."),

@@ -293,6 +293,19 @@ def verify_routing(origin: str) -> list[str]:
     return failures
 
 
+def verify_demo(origin: str) -> list[str]:
+    """The demo pages, served under `/demo`: present, and nothing fetched, the beacon included (rule 3)."""
+    failures = []
+    for path in build.DEMO_LABELS:
+        url = origin + path
+        body = fetch(url)
+        failures += guards.live_response_has_only_permitted_fetches(url, body)
+        failures += [f"{url}: {f}" for f in guards.demo_pages_fetch_nothing([(path, body)])]
+        if "<h1>AI Scoreboard</h1>" not in body:
+            failures.append(f"{url}: the AI Scoreboard title is not in the body")
+    return failures
+
+
 def main() -> int:
     # An origin alone verifies every declared address; the deploy passes the origin, so a
     # page added to the sitemap is verified without anyone editing the workflow.
@@ -325,6 +338,17 @@ def main() -> int:
 
         parts = urlparse(urls[0])
         origin = f"{parts.scheme}://{parts.netloc}"
+        try:
+            demo = verify_demo(origin)
+        except Exception as exc:  # a fetch that does not complete is a failed release
+            demo = [f"{type(exc).__name__}: {exc}"]
+        if demo:
+            failed += 1
+            print("FAIL  demo pages")
+            for f in demo:
+                print(f"        {f}")
+        else:
+            print("ok    demo pages: served, nothing fetched")
         try:
             policy = verify_crawler_policy(origin)
         except Exception as exc:  # a fetch that does not complete is a failed release
