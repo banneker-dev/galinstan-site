@@ -2,6 +2,33 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.12] — the AI Scoreboard public at /scoreboard
+
+### Added
+- **The AI Scoreboard as a public page** (Spot's `CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO_2026-11-30.md`, approved by
+  Antwain; built on his "build and publish", 30 Nov 2026): /scoreboard, FAYE on load, and one address per AI with
+  results, /scoreboard/faye to /scoreboard/clara, each opening on its AI, with its own title, description, canonical,
+  social tags and BreadcrumbList. Each focus links its use page and the Treasury Suite hub. SASHA has no results, so no
+  address (Antwain, 29 Nov 2026). Still the product's page: nothing fetched, no script, `no-transform` at the edge.
+- **Meet our AI** as the fourth header entry on every page, after US banks, EU banks and Federal.
+- **An AI card on each Phase 1 use page**, below the headline: intraday liquidity and deposit pricing to FAYE, interest
+  rate risk to COLE, regulatory reporting to DANA, AI measurement to GRACE with "See the measurement in practice" and
+  the Scoreboard. Purpose line and link only: no figure, per Spot's correction of 30 Nov 2026.
+- **"See how our AI performs"** at the foot of the intraday liquidity, audit evidence and deployment pages, US and EU.
+- **Questions** on AI measurement and deposit pricing, each answered by the page's own approved paragraph; FAQPage
+  structured data on AI measurement.
+
+### Changed
+- **Titles verbatim from the ask**: the US landing, Treasury Suite, deposit pricing, interest rate risk, regulatory
+  reporting and AI measurement take their headlines as titles.
+- The Federal page links "enterprise AI model management" to the Scoreboard. /demo/ai-scoreboard answers 301 to
+  /scoreboard.
+
+### Held
+- The home proof strip and any FAYE figure (Spot's correction: the formula baseline is closer on the Scoreboard's own
+  run). The FAYE focus title and the Scoreboard title from the ask, which name a static model and a cloud model the page
+  does not show; labels stand in until Spot revises them.
+
 ## [site-2026.11.7] — Open Graph and structured data on every page
 
 ### Added

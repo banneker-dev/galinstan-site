@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Galinstan Deposit Pricing And Funding Mix For US Banks</title>
+    <title>Price deposits by their full cost, and keep the yield the difference buys.</title>
     <meta name="description" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <link rel="canonical" href="https://galinstan.ai/us-banks/deposit-pricing">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Galinstan">
-    <meta property="og:title" content="Galinstan Deposit Pricing And Funding Mix For US Banks">
+    <meta property="og:title" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <meta property="og:description" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <meta property="og:url" content="https://galinstan.ai/us-banks/deposit-pricing">
     <meta property="og:image" content="https://galinstan.ai/hero-800.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="343">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Galinstan Deposit Pricing And Funding Mix For US Banks">
+    <meta name="twitter:title" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <meta name="twitter:description" content="Price deposits by their full cost, and keep the yield the difference buys.">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Price deposits by their full cost, and keep the yield the difference buys.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Price deposits by their full cost, and keep the yield the difference buys.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"US banks","item":"https://galinstan.ai/us-banks"},{"@type":"ListItem","position":2,"name":"Treasury Suite","item":"https://galinstan.ai/us-banks/treasury-suite"},{"@type":"ListItem","position":3,"name":"Price deposits by their full cost, and keep the yield the difference buys.","item":"https://galinstan.ai/us-banks/deposit-pricing"}]}]}</script>
     <style>
 @font-face {
   font-family: "Source Serif 4"; font-weight: 600; font-style: normal; font-display: swap;
@@ -201,6 +201,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   transition: transform 0.2s ease;
 }
 .brief:hover::after { transform: translateY(2px); }
+.proof {
+  max-width: var(--measure); margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--hair); border-left: 3px solid var(--teal2);
+}
+.proof p { margin: 0 0 0.75rem; }
+.proof p:last-child { margin: 0; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -236,6 +245,7 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
           <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks/deposit-pricing">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks/deposit-pricing">EU banks</a>
           <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/us-banks/deposit-pricing">Federal</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/deposit-pricing">Meet our AI</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -249,6 +259,10 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
     </header>
     <main>
       <h1>Price deposits by their full cost, and keep the yield the difference buys.</h1>
+      <aside class="proof">
+        <p>FAYE projects deposit beta and retention by segment, and recommends funding allocation and deposit pricing so the bank pays less for the funding it keeps.</p>
+        <p class="proof-links"><a href="/scoreboard/faye" data-asset="to-scoreboard-faye" data-event="page_link_click" data-destination-page="/scoreboard/faye" data-source-page="/us-banks/deposit-pricing" data-placement="proof-card">FAYE on the AI Scoreboard</a></p>
+      </aside>
       <div class="prose">
       <p>Find the yield your liquidity is leaving behind, in 90 days, on your own data. Deposit pricing is the direct profit and loss use in the Treasury Suite, and it starts from the same deposit data as liquidity.</p>
       <p>We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.</p>
@@ -256,11 +270,19 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p>We use the same deposit data as the liquidity calculation, so the funding mix and the liquidity position cannot drift apart.</p>
       <p>We leave the rate decision with the bank. We show the cost of each choice. We do not set the rate.</p>
       <p>Pilot proof is measured, not promised: funding cost on the same test period against the bank own baseline, retention and runoff observed.</p>
+      <h2>Questions</h2>
+      <h3>Who sets the rate?</h3>
+      <p>We leave the rate decision with the bank. We show the cost of each choice. We do not set the rate.</p>
+      <h3>What does full cost include?</h3>
+      <p>We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.</p>
+      <h3>What proof does the pilot measure?</h3>
+      <p>Pilot proof is measured, not promised: funding cost on the same test period against the bank own baseline, retention and runoff observed.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/deposit-pricing">Request a demo</a></p>
       </div>
       <div class="cards">
         <a class="card" href="/us-banks/treasury-suite" data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" data-source-page="/us-banks/deposit-pricing" data-placement="page-link">Treasury Suite</a>
         <a class="card" href="/us-banks/interest-rate-risk" data-asset="to-us-interest-rate-risk" data-event="page_link_click" data-destination-page="/us-banks/interest-rate-risk" data-source-page="/us-banks/deposit-pricing" data-placement="page-link">Interest rate risk</a>
+        <a class="card" href="/us-banks/regulatory-reporting" data-asset="to-us-regulatory-reporting" data-event="page_link_click" data-destination-page="/us-banks/regulatory-reporting" data-source-page="/us-banks/deposit-pricing" data-placement="page-link">Regulatory reporting</a>
       </div>
       <footer>
         <p>Find the yield your liquidity is leaving behind.</p>

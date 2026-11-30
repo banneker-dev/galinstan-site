@@ -198,6 +198,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   transition: transform 0.2s ease;
 }
 .brief:hover::after { transform: translateY(2px); }
+.proof {
+  max-width: var(--measure); margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--hair); border-left: 3px solid var(--teal2);
+}
+.proof p { margin: 0 0 0.75rem; }
+.proof p:last-child { margin: 0; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -233,6 +242,7 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
           <a href="/us-banks" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/privacy">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/privacy">EU banks</a>
           <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/privacy">Federal</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/privacy">Meet our AI</a>
         </nav>
 
         </div>

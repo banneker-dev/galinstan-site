@@ -463,10 +463,11 @@ class RegionFunnels(unittest.TestCase):
         self.assertNotIn(build.BRIEF_PATH, page)  # the EU brief is DORA-framed
         self.assertIn(f'href="{build.US_BRIEF_PATH}"', page)
 
-    def test_every_page_lists_the_three_audiences_in_order(self):
+    def test_every_page_lists_the_four_header_entries_in_order(self):
+        # Meet our AI is the fourth (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO_2026-11-30.md, Task 3).
         for path in build.PAGE_LABELS:
             nav = re.search(r'<nav class="aud">(.*?)</nav>', self._page(path), re.S).group(1)
-            self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/federal"], path)
+            self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/federal", "/scoreboard"], path)
             self.assertIn('class="change"', self._page(path)) if build.region_of(path) else None
 
     def test_the_us_brief_is_its_own_paper_with_no_dora_in_it(self):
@@ -531,7 +532,7 @@ class LiveVerifierExpectations(unittest.TestCase):
         and the verifier now refuses redirects, so a filename here would name a URL that
         cannot be verified.
         """
-        covered = set(self.verify_live.EXPECTED) | self.verify_live.BINARY
+        covered = set(self.verify_live.EXPECTED) | self.verify_live.BINARY | set(build.DEMO_LABELS)
         self.assertTrue(
             set(build.SITEMAP) <= covered,
             f"no expectation for {set(build.SITEMAP) - covered}",
@@ -686,7 +687,10 @@ class SocialAndStructuredDataOnEveryPage(unittest.TestCase):
             block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
             self.assertIsNotNone(block, path)
             types = sorted(node["@type"] for node in json.loads(block.group(1))["@graph"])
-            self.assertEqual(types, ["Organization", "SoftwareApplication"], path)
+            # Task 7 of the 30 Nov ask: BreadcrumbList on the hub and its spokes, FAQPage on AI measurement.
+            self.assertLessEqual({"Organization", "SoftwareApplication"}, set(types), path)
+            self.assertLessEqual(set(types), {"Organization", "SoftwareApplication", "BreadcrumbList", "FAQPage"}, path)
+            self.assertEqual(len(types), len(set(types)), path)
 
     def test_the_card_image_is_a_file_the_site_publishes(self):
         self.assertIn(build.OG_IMAGE[0][1:], build.ALLOWLIST)
@@ -724,7 +728,7 @@ class AssetLabels(unittest.TestCase):
         return (ROOT / "public" / f"{path[1:]}.html").read_text(encoding="utf-8")
 
     def test_every_declared_page_carries_its_own_label(self):
-        pages = [p for p in build.SITEMAP if p not in build.BRIEF_PATHS]
+        pages = [p for p in build.SITEMAP if p not in build.BRIEF_PATHS and p not in build.DEMO_LABELS]
         self.assertEqual(set(pages), set(build.PAGE_LABELS))
         labels = [asset for asset, _ in build.PAGE_LABELS.values()]
         self.assertEqual(len(labels), len(set(labels)))
@@ -772,7 +776,7 @@ class AssetLabels(unittest.TestCase):
         values = set()
         for path in build.PAGE_LABELS:
             values |= set(re.findall(r'data-placement="([^"]*)"', self._page(path)))
-        self.assertEqual(values, {"landing-card", "inline", "page-link", "footer"})
+        self.assertEqual(values, {"landing-card", "inline", "page-link", "footer", "proof-card"})
 
     def test_parameters_name_addresses_and_tracks_only(self):
         values = set()
@@ -784,10 +788,49 @@ class AssetLabels(unittest.TestCase):
 
 class DemoPages(unittest.TestCase):
     def test_the_ai_scoreboard_is_served_and_linked_as_meet_our_ai(self):
-        self.assertIn("demo/ai-scoreboard.html", build.ALLOWLIST)
-        for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement"):
-            self.assertIn('href="/demo/ai-scoreboard"', build.render_page(path))
+        self.assertIn("scoreboard.html", build.ALLOWLIST)
+        self.assertNotIn("demo/ai-scoreboard.html", build.ALLOWLIST)
+        self.assertIn("/demo/ai-scoreboard /scoreboard 301", build.render_redirects())
+        for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement", "/federal"):
+            self.assertIn('href="/scoreboard"', build.render_page(path))
         self.assertIn("Meet our AI", build.render_page("/us-banks/treasury-suite"))
+
+    def test_one_address_per_ai_with_results_each_open_on_its_ai(self):
+        ais = build.scoreboard_ais()
+        self.assertEqual(ais[0], "faye")
+        self.assertNotIn("sasha", ais)  # no results, so not on the page and no address (Antwain, 29 Nov 2026)
+        for ai in ais:
+            self.assertIn(f"scoreboard/{ai}.html", build.ALLOWLIST)
+            self.assertIn(f"/scoreboard/{ai}", build.SITEMAP)
+            page = build.render_scoreboard(ai)
+            self.assertEqual(page.count(" checked>"), 1)
+            self.assertIn(f'id="ai-{ai}" value="{ai}" checked>', page)
+            self.assertIn(f'<link rel="canonical" href="https://galinstan.ai/scoreboard/{ai}">', page)
+            self.assertIn(page_copy.text(f"sb-purpose-{ai}"), page)
+        self.assertEqual(guards.scoreboard_pages(), [])
+        self.assertEqual(guards.demo_pages_fetch_nothing(), [])
+
+    def test_each_scoreboard_focus_links_its_use_page_and_the_hub(self):
+        page = build.render_scoreboard()
+        for ai in build.scoreboard_ais():
+            panel = page.split(f'id="p-{ai}"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(f'href="{build.TS}"', panel, ai)
+            if ai in build.SB_USE:
+                self.assertIn(f'href="{build.SB_USE[ai][1]}"', panel, ai)
+
+    def test_use_pages_carry_their_ai_card_and_no_figure(self):
+        for path, ai in ((build.IL, "faye"), (build.IRR, "cole"), (build.DP, "faye"), (build.RR, "dana"), (build.AIM, "grace")):
+            page = build.render_page(path)
+            card = page.split('<aside class="proof">', 1)[1].split("</aside>", 1)[0]
+            self.assertIn(f'href="/scoreboard/{ai}"', card)
+            self.assertIn(page_copy.text(f"sb-purpose-{ai}"), card)
+            self.assertNotRegex(card, r"\d+(?:\.\d+)?\s*(?:bp|basis points)")
+            self.assertLess(page.index("</h1>"), page.index('<aside class="proof">'), path)
+            self.assertLess(page.index('<aside class="proof">'), page.index('<div class="prose">'), path)
+        # The correction of 30 Nov 2026: the D180 figure is on no page.
+        for path in build.SITEMAP:
+            if path not in build.BRIEF_PATHS:
+                self.assertNotIn("2 to 31", build.SITEMAP[path](), path)
 
     def test_a_demo_page_that_fetches_or_runs_anything_fails(self):
         for bad in ('<img src="x.png">', "<script>1</script>", "background:url(x)", "https://x.test"):

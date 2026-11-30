@@ -39,10 +39,12 @@ _EXTERNAL_PATTERNS = [
 
 # Every page the build publishes, taken from the allowlist so a page added there cannot be
 # missed here.
-# The demo pages under `/demo` are the product's own pages, written by the product repository and checked there against
-# its copy register (`tools/publish_check.py`, D158). They are not marketing pages: they carry no site header, analytics
-# label, social tags or sitemap entry, so the marketing guards do not read them. `demo_pages_fetch_nothing` does.
-_DEMO = tuple(name for name in build.ALLOWLIST if name.startswith("demo/") and name.endswith(".html"))
+# The demo pages, and since 30 Nov 2026 the public AI Scoreboard, are the product's own pages, written by the product
+# repository and checked there against its copy register (`tools/publish_check.py`, D158). The marketing prose guards do
+# not read them; `demo_pages_fetch_nothing` and `scoreboard_pages` do. What this site adds to the Scoreboard (its head,
+# its header and its links) comes from the register and is checked there.
+_DEMO = tuple(name for name in build.ALLOWLIST if name.endswith(".html")
+              and (name.startswith("demo/") or name == "scoreboard.html" or name.startswith("scoreboard/")))
 _HTML = tuple(name for name in build.ALLOWLIST if name.endswith(".html") and name not in _DEMO)
 
 
@@ -224,7 +226,7 @@ PERMITTED_BEACON_HOSTS = {"static.cloudflareinsights.com"}
 # Paths that host the demo instance carry the product's rule, not the marketing rule:
 # nothing at all, no exception. Nothing is served under it yet; the rule is written before
 # the path exists so it is not decided in a hurry later.
-AIR_GAPPED_PATH_PREFIXES = ("/demo",)
+AIR_GAPPED_PATH_PREFIXES = ("/demo", "/scoreboard")
 
 
 def live_response_has_only_permitted_fetches(url: str, body: str) -> list[str]:
@@ -487,11 +489,37 @@ def no_method_terms(pages=None, record: pathlib.Path = METHOD_RECORD) -> list[st
 _FETCHING = re.compile(r"https?://|<script|<link\b|<img\b|<iframe|@import|url\(", re.I)
 
 
+# What a public Scoreboard page declares without fetching: its JSON-LD (checked by `_split_structured_data`), its
+# canonical, and the social tags' own-host addresses, which a crawler reads and a browser does not open.
+_DECLARED = re.compile(r'<link rel="canonical" href="https://' + re.escape(OWN_HOST) + r'[^"]*">'
+                       r'|content="https://' + re.escape(OWN_HOST) + r'[^"]*"')
+
+
 def demo_pages_fetch_nothing(pages=None) -> list[str]:
-    """Rule 3 for `/demo`: nothing at all is fetched at page load, no exception, and no script runs."""
+    """Rule 3 for `/demo` and `/scoreboard`: nothing at all is fetched at page load, no exception, and no script runs."""
     if pages is None:
         pages = [(n, (PUBLIC / n).read_text(encoding="utf-8")) for n in _DEMO if (PUBLIC / n).exists()]
-    return [f"{name}: {m.group(0)!r}" for name, text in pages for m in _FETCHING.finditer(text)]
+    failures = []
+    for name, text in pages:
+        text, stray = _split_structured_data(text)
+        failures += [f"{name}: structured data names {host}" for host in stray]
+        failures += [f"{name}: {m.group(0)!r}" for m in _FETCHING.finditer(_DECLARED.sub("", text))]
+    return failures
+
+
+def scoreboard_pages(pages=None) -> list[str]:
+    """Each public Scoreboard address: its own title, description and canonical, and the radio group checked on its AI."""
+    failures = []
+    for path in [p for p in build.SITEMAP if p == build.SCOREBOARD or p.startswith(build.SCOREBOARD + "/")]:
+        name = f"{path[1:]}.html"
+        text = dict(pages)[name] if pages is not None else (PUBLIC / name).read_text(encoding="utf-8")
+        for needle in ("<title>", 'name="description"', f'rel="canonical" href="{build.SITE_URL}{path}"', "viewport"):
+            if needle not in text:
+                failures.append(f"{name}: missing {needle}")
+        ai = path.rsplit("/", 1)[1] if path != build.SCOREBOARD else "faye"
+        if text.count(" checked>") != 1 or f'id="ai-{ai}" value="{ai}" checked>' not in text:
+            failures.append(f"{name}: does not open on {ai.upper()}")
+    return failures
 
 
 ALWAYS = {
@@ -507,6 +535,7 @@ ALWAYS = {
     "no struck statements": no_struck_statements,
     "no method terms": no_method_terms,
     "demo pages fetch nothing": demo_pages_fetch_nothing,
+    "scoreboard pages": scoreboard_pages,
 }
 
 PRODUCTION_ONLY = {"publication gate": publication_gate}

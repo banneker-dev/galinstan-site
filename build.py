@@ -233,6 +233,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   transition: transform 0.2s ease;
 }
 .brief:hover::after { transform: translateY(2px); }
+.proof {
+  max-width: var(--measure); margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--hair); border-left: 3px solid var(--teal2);
+}
+.proof p { margin: 0 0 0.75rem; }
+.proof p:last-child { margin: 0; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -320,9 +329,11 @@ TS, IRR, DP, AIM, RR = ("/us-banks/treasury-suite", "/us-banks/interest-rate-ris
 IL, AE, DEP = "/us-banks/intraday-liquidity", "/us-banks/audit-evidence", "/us-banks/deployment"
 # The AI Scoreboard (D196 in the product; Spot's ask of 29 Nov 2026, CODY_ASK_SCOREBOARD_PER_AI_RADIO_FOCUS): the product's
 # own page, written by `tools/scoreboard_suite.py` in the product repository and carried here as `assets/ai-scoreboard.html`.
-# It is served under `/demo`, so it carries the product's rule: nothing fetched, no exception. Reached from the Treasury
-# Suite hub and the AI measurement page, labelled Meet our AI.
-SCOREBOARD = "/demo/ai-scoreboard"
+# Public since 30 Nov 2026 (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO): served at /scoreboard and at one address per AI that
+# has results, each the same page focused on that AI, and reached from every page's header as Meet our AI. It keeps the
+# product's rule: nothing fetched, no exception, no script (`render_headers`, `guards.scoreboard_pages_fetch_nothing`).
+SCOREBOARD = "/scoreboard"
+SCOREBOARD_ASSET = ROOT / "assets" / "ai-scoreboard.html"
 
 
 def _paras(key: str) -> tuple[str, ...]:
@@ -340,28 +351,37 @@ def _spec(key: str, title: str, links: tuple = (), nav: str | None = None, **ext
             "nav": nav, **extra}
 
 
+# 30 Nov 2026 (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO): the titles Task 7 gives verbatim are each page's own headline, so
+# those pages take the headline as their title. `card` names the AI whose Scoreboard focus the page links to (Task 5),
+# `questions` the page's three questions, each answered by one of its own approved paragraphs (Task 7), and
+# `footer_link` the proof link beside the page's links (Task 6).
+_PROOF = ("sb-see-our-ai", SCOREBOARD)
 US_PAGES = {
-    IL: _spec("il", "t-il", (("aud-us", US_TRACK), ("link-ts", TS)), nav="nav-1"),
-    AE: _spec("ae", "t-ae", (("link-rr", RR), ("link-fed", FEDERAL)), nav="nav-2"),
-    DEP: _spec("dep", "t-dep", nav="nav-3"),
-    TS: _spec("ts", "t-ts", (("link-meet-ai", SCOREBOARD), ("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
-    IRR: _spec("irr", "t-irr", (("link-ts", TS), ("link-dp", DP))),
-    DP: _spec("dp", "t-dp", (("link-ts", TS), ("link-irr", IRR))),
-    AIM: _spec("aim", "t-aim", (("link-meet-ai", SCOREBOARD), ("link-fed", FEDERAL), ("link-ts", TS))),
-    RR: _spec("rr", "t-rr", (("link-ts", TS), ("nav-2", AE))),
+    IL: _spec("il", "t-il", (("aud-us", US_TRACK), ("link-ts", TS), ("link-irr", IRR)), nav="nav-1", card="faye",
+              footer_link=_PROOF),
+    AE: _spec("ae", "t-ae", (("link-rr", RR), ("link-fed", FEDERAL)), nav="nav-2", footer_link=_PROOF),
+    DEP: _spec("dep", "t-dep", nav="nav-3", footer_link=_PROOF),
+    TS: _spec("ts", "h-ts-h1", (("link-meet-ai", SCOREBOARD), ("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
+    IRR: _spec("irr", "h-irr-h1", (("link-ts", TS), ("link-dp", DP)), card="cole"),
+    DP: _spec("dp", "h-dp-h1", (("link-ts", TS), ("link-irr", IRR), ("link-rr", RR)), card="faye",
+              questions=(("q-dp-1", "h-dp-5"), ("q-dp-2", "h-dp-2"), ("q-dp-3", "h-dp-6"))),
+    AIM: _spec("aim", "h-aim-h1", (("link-meet-ai", SCOREBOARD), ("link-fed", FEDERAL), ("link-ts", TS)), card="grace",
+               questions=(("q-aim-1", "h-aim-3"), ("q-aim-2", "h-aim-1"), ("q-aim-3", "h-aim-4"))),
+    RR: _spec("rr", "h-rr-h1", (("link-ts", TS), ("nav-2", AE)), card="dana"),
 }
 LANDINGS = {
-    US_TRACK: _spec("us", "us-meta-title", inline=("h-us-6", "the Treasury Suite", TS), footer_link=("link-fed", FEDERAL)),
+    US_TRACK: _spec("us", "h-us-h1", inline=("h-us-6", "the Treasury Suite", TS), footer_link=("link-fed", FEDERAL)),
     EU_TRACK: _spec("eu", "t-eu"),
-    FEDERAL: _spec("fed", "t-fed", (("aud-us", US_TRACK), ("link-ts", TS), ("link-aim", AIM))),
+    FEDERAL: _spec("fed", "t-fed", (("aud-us", US_TRACK), ("link-ts", TS), ("link-aim", AIM), ("link-meet-ai", SCOREBOARD)),
+                   inline=("h-fed-2", "enterprise AI model management", SCOREBOARD)),
 }
 US_NAV = {path: spec["nav"] for path, spec in US_PAGES.items() if spec["nav"]}
 EIL, EAE, EDEP = "/eu-banks/intraday-liquidity", "/eu-banks/audit-evidence", "/eu-banks/deployment"
 # The EU feature pages' 28 Nov copy (CODY_ASK_WEBSITE_EU_FEATURE_PAGES_2026-11-28.md), with the links it asks for.
 EU_FEATURES = {
-    EIL: _spec("eil", "t-eil", (("aud-eu", EU_TRACK), ("nav-2", EAE)), nav="nav-1"),
-    EAE: _spec("eae", "t-eae", (("nav-1", EIL), ("aud-eu", EU_TRACK)), nav="nav-2"),
-    EDEP: _spec("edep", "t-edep", (("aud-eu", EU_TRACK), ("nav-1", EIL)), nav="nav-3"),
+    EIL: _spec("eil", "t-eil", (("aud-eu", EU_TRACK), ("nav-2", EAE)), nav="nav-1", footer_link=_PROOF),
+    EAE: _spec("eae", "t-eae", (("nav-1", EIL), ("aud-eu", EU_TRACK)), nav="nav-2", footer_link=_PROOF),
+    EDEP: _spec("edep", "t-edep", (("aud-eu", EU_TRACK), ("nav-1", EIL)), nav="nav-3", footer_link=_PROOF),
 }
 EU_NAV = {path: nav_id for path, (_, nav_id) in PAGES.items()}
 
@@ -370,6 +390,7 @@ MOVED = {
     "/intraday-liquidity": "/eu-banks/intraday-liquidity",
     "/audit-evidence": "/eu-banks/audit-evidence",
     "/deployment": "/eu-banks/deployment",
+    "/demo/ai-scoreboard": SCOREBOARD,  # public from 30 Nov 2026
 }
 
 
@@ -425,7 +446,8 @@ def _demo_attrs(path: str, where: str) -> str:
 # Ask 187 (Cowork's Round 274): the audience links in the header, and every link a page's copy or cards carry to another
 # page, so a click into Federal or from a landing into a use page is an event and not only the next page view. One label
 # per destination, named from the destination's own page label; `placement` says which kind of link it was.
-AUDIENCES = (("aud-us", US_TRACK, "us"), ("aud-eu", EU_TRACK, "eu"), ("aud-fed", FEDERAL, "federal"))
+AUDIENCES = (("aud-us", US_TRACK, "us"), ("aud-eu", EU_TRACK, "eu"), ("aud-fed", FEDERAL, "federal"),
+             ("link-meet-ai", SCOREBOARD, "meet-ai"))  # Task 3 of the 30 Nov ask: the fourth entry, in this order
 
 
 def _audience_attrs(key: str, path: str, current: str) -> str:
@@ -434,7 +456,16 @@ def _audience_attrs(key: str, path: str, current: str) -> str:
 
 # The demo pages a marketing page links to. They are the product's pages, not this site's: they carry the product's
 # rule and no label of their own, so the link names them here.
-DEMO_LABELS = {SCOREBOARD: "ai-scoreboard"}
+# The AIs the Scoreboard shows, read from the page itself: an AI without results is not on it (Antwain, 29 Nov 2026), so
+# it has no address either. Each focus links back to its use page where one is published, and to the Treasury Suite hub.
+def scoreboard_ais() -> tuple[str, ...]:
+    return tuple(re.findall(r'<input class="pick-in" type="radio" name="ai" id="ai-(\w+)"',
+                            SCOREBOARD_ASSET.read_text(encoding="utf-8")))
+
+
+SB_USE = {"faye": ("link-dp", DP), "cole": ("link-irr", IRR), "dana": ("link-rr", RR), "grace": ("link-aim", AIM)}
+SB_TITLE = {"cole": "t-sb-cole", "dana": "t-sb-dana", "grace": "t-sb-grace"}
+DEMO_LABELS = {SCOREBOARD: "scoreboard", **{f"{SCOREBOARD}/{ai}": f"scoreboard-{ai}" for ai in scoreboard_ais()}}
 
 
 def _to_attrs(path: str, current: str, placement: str) -> str:
@@ -492,8 +523,11 @@ def _nav(current: str | None, pages: dict[str, str]) -> str:
 
 
 def _audiences(current: str | None) -> str:
-    """US banks, EU banks, Federal: the three audiences, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI)."""
+    """US banks, EU banks, Federal, Meet our AI, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI; the fourth from
+    CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO, 30 Nov 2026)."""
     here = {"us": US_TRACK, "eu": EU_TRACK}.get(region_of(current), current)
+    if current and current.startswith(SCOREBOARD):
+        here = SCOREBOARD
     links = []
     for nav_id, path, key in AUDIENCES:
         mark = ' aria-current="true"' if path == here else ""
@@ -576,7 +610,7 @@ def _footer() -> str:
       </footer>"""
 
 
-def render_structured_data(description: str = "meta-description") -> str:
+def render_structured_data(description: str = "meta-description", extra: tuple = ()) -> str:
     """JSON-LD saying what Galinstan is and who publishes it, for search and AI answers.
 
     "Galinstan" is also a gallium alloy, and a model asked about the name answers about the
@@ -597,6 +631,7 @@ def render_structured_data(description: str = "meta-description") -> str:
             {"@type": "SoftwareApplication", "@id": f"{SITE_URL}/#software", "name": t("wordmark"),
              "url": f"{SITE_URL}/", "description": t(description), "applicationCategory": "BusinessApplication",
              "publisher": {"@id": publisher["@id"]}},
+            *extra,
         ],
     }
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -656,6 +691,51 @@ def _links(links: tuple, current: str) -> str:
     return f'      <div class="cards">\n{items}\n      </div>\n'
 
 
+def _breadcrumb(*crumbs: tuple[str, str]) -> dict:
+    """Task 7's BreadcrumbList: the hub and spoke path, each step a page's label and its declared address."""
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": page_copy.text(label), "item": f"{SITE_URL}{path}"}
+        for n, (label, path) in enumerate(crumbs, 1)]}
+
+
+def _ld_extra(path: str) -> tuple:
+    spec = spec_of(path)
+    out = []
+    if path in US_PAGES and path != TS:
+        out.append(_breadcrumb(("aud-us", US_TRACK), ("link-ts", TS), (spec["title"], path)))
+    elif path == TS:
+        out.append(_breadcrumb(("aud-us", US_TRACK), ("link-ts", TS)))
+    if spec.get("questions") and path == AIM:
+        t = page_copy.text
+        out.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": t(q), "acceptedAnswer": {"@type": "Answer", "text": t(a)}}
+            for q, a in spec["questions"]]})
+    return tuple(out)
+
+
+def _card(ai: str | None, path: str) -> str:
+    """Task 5's card, below the headline and above the copy: the AI, its purpose line and its Scoreboard focus. No
+    figure: the correction of 30 Nov 2026 holds FAYE's, and no card states a result until its gate passes. On the AI
+    measurement page it opens with Task 6's line and links the Scoreboard as well."""
+    if not ai:
+        return ""
+    t = page_copy.text
+    focus = f"{SCOREBOARD}/{ai}"
+    links = [("link-sb-" + ai, focus)] + ([("link-sb", SCOREBOARD)] if path == AIM else [])
+    lead = f"        <p><strong>{_markup(t('sb-see-measurement'))}</strong></p>\n" if path == AIM else ""
+    anchors = " ".join(f'<a href="{href}"{_to_attrs(href, path, "proof-card")}>{_markup(t(label))}</a>' for label, href in links)
+    return (f'      <aside class="proof">\n{lead}        <p>{_markup(t("sb-purpose-" + ai))}</p>\n'
+            f'        <p class="proof-links">{anchors}</p>\n      </aside>\n')
+
+
+def _questions(spec: dict) -> str:
+    if not spec.get("questions"):
+        return ""
+    t = page_copy.text
+    items = "\n".join(f"      <h3>{_markup(t(q))}</h3>\n      <p>{_markup(t(a))}</p>" for q, a in spec["questions"])
+    return f"      <h2>{_markup(t('q-h2'))}</h2>\n{items}\n"
+
+
 def spec_of(path: str) -> dict:
     return LANDINGS.get(path) or US_PAGES.get(path) or EU_FEATURES[path]
 
@@ -667,7 +747,7 @@ def render_page(path: str) -> str:
     body = "\n".join(_linked(k, spec.get("inline"), path) for k in spec["body"])
     landing = path in (US_TRACK, EU_TRACK)
     extra = ((HREFLANG if landing else "") + render_social(t(spec["title"]), path, t(spec["description"]))
-             + render_structured_data(spec["description"]))
+             + render_structured_data(spec["description"], _ld_extra(path)))
     cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV, path)) if landing else ""
     foot = ""
     if spec.get("footer_link"):
@@ -678,9 +758,9 @@ def render_page(path: str) -> str:
 {_bar(path)}
     <main>
       <h1>{_markup(t(spec["h1"]))}</h1>
-{HERO_IMG if landing else ""}      <div class="prose">
+{HERO_IMG if landing else ""}{_card(spec.get("card"), path)}      <div class="prose">
 {body}
-      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
+{_questions(spec)}      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
       </div>
 {_links(spec["links"], path)}{cards}{_brief_link(path)}{foot}{_footer()}
     </main>
@@ -949,6 +1029,45 @@ def _content_date(render) -> str | None:
     return max(dates) if dates else None
 
 
+_SB_CSS = (".site{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:0 0 22px;padding-bottom:12px;"
+           "border-bottom:1px solid var(--rule);font-size:.92em}.site a{color:var(--muted);text-decoration:none}"
+           ".site a:hover,.site a[aria-current]{color:var(--fg)}.site a[aria-current]{font-weight:600}"
+           ".site .home{color:var(--fg);font-weight:600;margin-right:12px}"
+           ".uses{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px}.uses a{color:var(--accent)}")
+
+
+def render_scoreboard(ai: str | None = None) -> str:
+    """The product's Scoreboard page as a public page (Tasks 1 to 3 and 7 of the 30 Nov ask). The product writes the
+    page; this adds only what a public address needs, each from the register: its title, description, canonical and
+    social tags, the BreadcrumbList, the site's four header entries, and, under each AI's purpose line, its use page and
+    the Treasury Suite hub. `ai` moves the radio group's `checked` to that AI, so a shared address opens on it."""
+    t = page_copy.text
+    page = SCOREBOARD_ASSET.read_text(encoding="utf-8")
+    path = SCOREBOARD if ai is None else f"{SCOREBOARD}/{ai}"
+    if ai is not None:
+        page = page.replace(" checked>", ">", 1)
+        page = page.replace(f'id="ai-{ai}" value="{ai}">', f'id="ai-{ai}" value="{ai}" checked>', 1)
+    title = t("t-sb") if ai is None else t(SB_TITLE.get(ai, f"t-sb-{ai}"))
+    desc = t("sb-intro") if ai is None else t(f"sb-purpose-{ai}")
+    crumbs = [("link-sb", SCOREBOARD)] + ([(f"link-sb-{ai}", path)] if ai else [])
+    head = (f'<title>{html.escape(title)}</title>\n<meta name="description" content="{html.escape(desc, quote=True)}">'
+            f'\n<link rel="canonical" href="{SITE_URL}{path}">\n<meta name="robots" content="index, follow">'
+            + render_social(title, path, desc) + render_structured_data("sb-intro", (_breadcrumb(*crumbs),)))
+    page = page.replace("<title>AI Scoreboard</title>", head, 1).replace("</style>", _SB_CSS + "</style>", 1)
+    links = "".join(f'<a href="{p}"{" aria-current=\"page\"" if p == SCOREBOARD else ""}>{_markup(t(label))}</a>'
+                    for label, p, _ in AUDIENCES)
+    nav = f'<nav class="site"><a class="home" href="{US_TRACK}">{_markup(t("wordmark"))}</a>{links}</nav>'
+    page = page.replace("<main>", "<main>" + nav, 1)
+    for a in scoreboard_ais():
+        uses = ([SB_USE[a]] if a in SB_USE else []) + [("link-ts", TS)]
+        row = '<p class="uses">' + "".join(f'<a href="{p}">{_markup(t(label))}</a>' for label, p in uses) + "</p>"
+        marker = f'<section class="panel" id="p-{a}">'
+        start = page.index(marker)
+        end = page.index("</p>", page.index('<p class="purpose">', start)) + len("</p>")
+        page = page[:end] + row + page[end:]
+    return page
+
+
 # What each declared URL is built from. The sitemap dates an address by the copy served
 # at it, so the two have to be named together.
 # The addresses this site declares. Not the filenames it builds: Cloudflare Pages serves
@@ -961,6 +1080,8 @@ SITEMAP = {
     **{path: (lambda p=path: render_page(p)) for path in EU_FEATURES},
     FEDERAL: lambda: render_page(FEDERAL),
     "/privacy": lambda: render_privacy(),
+    SCOREBOARD: lambda: render_scoreboard(),
+    **{f"{SCOREBOARD}/{ai}": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
     BRIEF_PATH: lambda: render_brief_source(),
     US_BRIEF_PATH: lambda: render_brief_source("usbrief"),
 }
@@ -989,7 +1110,8 @@ def render_sitemap() -> str:
 # carry the product's rule, nothing fetched and no exception, so every response under `/demo` says it.
 # `tools/verify_live.py` checks the served page, since this file is a request to the edge and not a proof.
 def render_headers() -> str:
-    return "/demo/*\n  Cache-Control: no-transform\n"
+    return (f"{SCOREBOARD}\n  Cache-Control: no-transform\n{SCOREBOARD}/*\n  Cache-Control: no-transform\n"
+            "/demo/*\n  Cache-Control: no-transform\n")
 
 
 # The allowlist. A file reaches galinstan.ai if and only if it is named here.
@@ -1006,7 +1128,8 @@ ALLOWLIST = {
     "galinstan-us-brief.pdf": render_us_brief_pdf,
     **{name: (lambda n=name: (ASSETS / n).read_bytes()) for name in HERO},
     **{name: (lambda n=name: (FONTS_DIR / n).read_bytes()) for name in FONTS},
-    f"{SCOREBOARD[1:]}.html": lambda: (ASSETS / "ai-scoreboard.html").read_bytes(),
+    f"{SCOREBOARD[1:]}.html": render_scoreboard,
+    **{f"{SCOREBOARD[1:]}/{ai}.html": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
 }
 
 
