@@ -2,6 +2,14 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.13] — the Scoreboard's buyer view, FAYE against holding last month's rate
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.157.0 (D204), on Antwain's "release and publish", 30 Nov 2026: each panel
+  opens with its headline result, the framing line, one chart and the largest miss. FAYE is refitted each quarter and
+  set against holding last month's rate, on a history whose market rate follows the actual federal funds path (interim,
+  until the H.15 series is filed). The proof cards and the home strip still carry no figure.
+
 ## [site-2026.11.12] — the AI Scoreboard public at /scoreboard
 
 ### Added
