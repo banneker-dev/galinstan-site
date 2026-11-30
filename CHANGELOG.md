@@ -2,6 +2,20 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.14] — error charts and what the bank would have done, on the AI Scoreboard
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.158.0 (D205), per Spot's P-27 to P-31 at Antwain's direction, 30 Nov 2026:
+  FAYE, COLE, STELLA and FLORA chart their error around a zero line, every panel ends on what the bank would have done
+  with the AI's help, and DANA shows its time saved and the parametric basis for its value. FAYE's market rate is now
+  the H.15 series. Proof cards and the home strip unchanged, no figure.
+- **Treasury Suite**: "One ALCO bundle" is "one treasury package", headline and body (Spot's P-34). No other page had it.
+
+### Removed
+- **Federal**: the FedRAMP and TXRAMP status paragraph and "We work as a subcontractor to a prime." (Spot's P-32 and
+  P-33, at Antwain's direction: these belong in proposals, not public copy). No replacement line. A test now fails if
+  any page carries them again.
+
 ## [site-2026.11.13] — the Scoreboard's buyer view, FAYE against holding last month's rate
 
 ### Changed
