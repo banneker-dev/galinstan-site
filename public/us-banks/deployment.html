@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Galinstan Deployment For US Banks">
     <meta name="twitter:description" content="Your data stays where you put it. The pilot runs where you choose.">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Your data stays where you put it. The pilot runs where you choose.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Your data stays where you put it. The pilot runs where you choose.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"US banks","item":"https://galinstan.ai/us-banks"},{"@type":"ListItem","position":2,"name":"Treasury Suite","item":"https://galinstan.ai/us-banks/treasury-suite"},{"@type":"ListItem","position":3,"name":"Galinstan Deployment For US Banks","item":"https://galinstan.ai/us-banks/deployment"}]}]}</script>
     <style>
 @font-face {
   font-family: "Source Serif 4"; font-weight: 600; font-style: normal; font-display: swap;
@@ -201,6 +201,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   transition: transform 0.2s ease;
 }
 .brief:hover::after { transform: translateY(2px); }
+.proof {
+  max-width: var(--measure); margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--hair); border-left: 3px solid var(--teal2);
+}
+.proof p { margin: 0 0 0.75rem; }
+.proof p:last-child { margin: 0; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -236,6 +245,7 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
           <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks/deployment">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks/deployment">EU banks</a>
           <a href="/federal" data-asset="audience-federal" data-event="audience_click" data-destination-page="/federal" data-source-page="/us-banks/deployment">Federal</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/deployment">Meet our AI</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -259,6 +269,7 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/deployment">Request a demo</a></p>
       </div>
       <a class="brief reveal" href="/galinstan-us-brief.pdf">How Galinstan works: US product brief (PDF)</a>
+      <p class="foot-link"><a href="/scoreboard" data-asset="to-scoreboard" data-event="page_link_click" data-destination-page="/scoreboard" data-source-page="/us-banks/deployment" data-placement="footer">See how our AI performs</a></p>
       <footer>
         <p>Find the yield your liquidity is leaving behind.</p>
         <p>Galinstan is a product of Banneker.</p>

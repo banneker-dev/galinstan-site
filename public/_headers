@@ -1,2 +1,6 @@
+/scoreboard
+  Cache-Control: no-transform
+/scoreboard/*
+  Cache-Control: no-transform
 /demo/*
   Cache-Control: no-transform

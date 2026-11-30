@@ -178,6 +178,8 @@ def verify_brief(url: str) -> list[str]:
 def verify(url: str) -> list[str]:
     if _path_of(url) in BINARY:
         return verify_brief(url)
+    if _path_of(url) in build.DEMO_LABELS:
+        return verify_scoreboard(url)
     try:
         body = fetch(url)
     except Redirected as exc:
@@ -293,17 +295,28 @@ def verify_routing(origin: str) -> list[str]:
     return failures
 
 
-def verify_demo(origin: str) -> list[str]:
-    """The demo pages, served under `/demo`: present, and nothing fetched, the beacon included (rule 3)."""
-    failures = []
-    for path in build.DEMO_LABELS:
-        url = origin + path
+def verify_scoreboard(url: str) -> list[str]:
+    """A public Scoreboard address: served, not redirected, nothing fetched, the beacon included (rule 3), and open on
+    its own AI."""
+    path = _path_of(url)
+    try:
         body = fetch(url)
-        failures += guards.live_response_has_only_permitted_fetches(url, body)
-        failures += [f"{url}: {f}" for f in guards.demo_pages_fetch_nothing([(path, body)])]
-        if "<h1>AI Scoreboard</h1>" not in body:
-            failures.append(f"{url}: the AI Scoreboard title is not in the body")
+    except Redirected as exc:
+        return [f"{url}: answered {exc.status} to {exc.location}; a declared address is served, not redirected"]
+    failures = guards.live_response_has_only_permitted_fetches(url, body)
+    failures += [f"{url}: {f}" for f in guards.demo_pages_fetch_nothing([(path, body)])]
+    if "<h1>AI Scoreboard</h1>" not in body:
+        failures.append(f"{url}: the AI Scoreboard title is not in the body")
+    ai = path.rsplit("/", 1)[1] if path != build.SCOREBOARD else "faye"
+    if f'id="ai-{ai}" value="{ai}" checked>' not in body:
+        failures.append(f"{url}: does not open on {ai.upper()}")
     return failures
+
+
+def verify_demo(origin: str) -> list[str]:
+    """Nothing is served under `/demo` since 30 Nov 2026: the Scoreboard's old address answers 301 (`verify_routing`),
+    and every Scoreboard address is verified with the declared addresses (`verify_scoreboard`)."""
+    return []
 
 
 def main() -> int:
