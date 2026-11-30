@@ -836,3 +836,16 @@ class DemoPages(unittest.TestCase):
         for bad in ('<img src="x.png">', "<script>1</script>", "background:url(x)", "https://x.test"):
             self.assertTrue(guards.demo_pages_fetch_nothing([("demo/x.html", bad)]), bad)
         self.assertEqual(guards.demo_pages_fetch_nothing([("demo/x.html", "<main><svg></svg></main>")]), [])
+
+
+class RemovedFromPublicCopy(unittest.TestCase):
+    """Spot's P-32 to P-34, at Antwain's direction, 30 Nov 2026: authorization status and timeline, and how we work with
+    a prime, belong in proposals, not public copy; "One ALCO bundle" became "one treasury package". None may come back."""
+
+    def test_no_page_carries_them(self):
+        gone = ("FedRAMP Class C", "322 controls", "TXRAMP", "409 controls", "Authority to Operate",
+                "subcontractor", "ALCO bundle", "no FedRAMP authorization", "prime award")
+        for page in sorted((ROOT / "public").rglob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            for phrase in gone:
+                self.assertNotIn(phrase, text, f"{page.name}: {phrase}")
