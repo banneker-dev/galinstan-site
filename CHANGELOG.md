@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.15] — DANA's value at JPMorgan Chase
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.159.0 (D206): DANA's example is Antwain's approved scenario, "At JPMorgan
+  Chase, a Tier 1 GSIB, assume 1,000 packs a year, DANA saves $76,640 a year.", in place of 100 packs.
+
 ## [site-2026.11.14] — error charts and what the bank would have done, on the AI Scoreboard
 
 ### Changed
