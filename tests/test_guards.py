@@ -819,7 +819,9 @@ class DemoPages(unittest.TestCase):
                 self.assertIn(f'href="{build.SB_USE[ai][1]}"', panel, ai)
 
     def test_use_pages_carry_their_ai_card_and_no_figure(self):
-        for path, ai in ((build.IL, "faye"), (build.IRR, "cole"), (build.DP, "faye"), (build.RR, "dana"), (build.AIM, "grace")):
+        # D211 in the product: COLE is off the Scoreboard, so the interest rate risk page carries no card.
+        self.assertNotIn('<aside class="proof">', build.render_page(build.IRR))
+        for path, ai in ((build.IL, "faye"), (build.DP, "faye"), (build.RR, "dana"), (build.AIM, "grace")):
             page = build.render_page(path)
             card = page.split('<aside class="proof">', 1)[1].split("</aside>", 1)[0]
             self.assertIn(f'href="/scoreboard/{ai}"', card)
@@ -867,7 +869,8 @@ class Ask188LinesStayOff(unittest.TestCase):
             for phrase in ("Call Report", "Texas"):
                 self.assertNotIn(phrase, page.read_text(encoding="utf-8"), f"{page.name}: {phrase}")
         board = (ROOT / "public" / "scoreboard.html").read_text(encoding="utf-8")
-        for line in ("FAYE saved $5.9 million a year per product, against holding last quarter&#x27;s rate.",
-                     "COLE saved $1.92 million on average, against the baseline.",
-                     "STELLA saved $0.94 million on average, against the baseline."):
-            self.assertIn(line, board)
+        # D211 in the product: FAYE's saving from the next run on lake-v3; COLE and STELLA did not pass its gate and
+        # are off the page.
+        self.assertIn("FAYE saved $49.3 million a year per product, against holding last quarter&#x27;s rate.", board)
+        for gone in ('id="p-cole"', 'id="p-stella"', "COLE saved", "STELLA saved"):
+            self.assertNotIn(gone, board)
