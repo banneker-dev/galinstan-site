@@ -2,6 +2,17 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.18] — ask 188's saving lines; website lines 1 to 3
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.163.0 (D210). FAYE, COLE and STELLA each state one saving, as Antwain
+  approved it (Spot's `ASK_188_TAKEAWAYS_2026-11-30.md`). None of the eight ask 188 lines is published, and no bank count
+  or region is named.
+- **Deposit pricing** gains line 1: "The AI proposes the deposit rate. The calculation follows the rule. You approve the
+  change."
+- **AI measurement** gains lines 2 and 3 (Spot's Sync update 17), as written. Line 4, DANA's JPMorgan Chase example, has
+  been live since site-2026.11.15.
+
 ## [site-2026.11.17] — DANA's JPMorgan Chase example only
 
 ### Changed

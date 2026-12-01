@@ -849,3 +849,25 @@ class RemovedFromPublicCopy(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             for phrase in gone:
                 self.assertNotIn(phrase, text, f"{page.name}: {phrase}")
+
+
+class Ask188LinesStayOff(unittest.TestCase):
+    """Spot's Sync updates 17 and 18, at Antwain's direction, 30 Nov 2026: none of the eight ask 188 lines is published,
+    and the public page names no bank count and no region for FAYE's actual data run. The three savings are live."""
+
+    def test_rejected_lines_are_absent_and_savings_present(self):
+        gone = ("Four Texas banks", "four Texas banks", "twelve deposit products", "22.24 basis points",
+                "35.00 basis points", "FAYE's error by held back quarter", "In the first quarter of 2023",
+                "occupancy fell 0.2 points", "COLE flagged the turn sooner")
+        for page in sorted((ROOT / "public").rglob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            for phrase in gone:
+                self.assertNotIn(phrase, text, f"{page.name}: {phrase}")
+        for page in [ROOT / "public" / "scoreboard.html", *sorted((ROOT / "public" / "scoreboard").glob("*.html"))]:
+            for phrase in ("Call Report", "Texas"):
+                self.assertNotIn(phrase, page.read_text(encoding="utf-8"), f"{page.name}: {phrase}")
+        board = (ROOT / "public" / "scoreboard.html").read_text(encoding="utf-8")
+        for line in ("FAYE saved $5.9 million a year per product, against holding last quarter&#x27;s rate.",
+                     "COLE saved $1.92 million on average, against the baseline.",
+                     "STELLA saved $0.94 million on average, against the baseline."):
+            self.assertIn(line, board)
