@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.16] — DANA's examples under the aligned tiers
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.160.0 (D207): beside JPMorgan Chase, DANA shows "Community, assume 50 packs a
+  year. DANA saves $3,832 a year." and "Regional, assume 100 packs a year. DANA saves $7,664 a year."
+
 ## [site-2026.11.15] — DANA's value at JPMorgan Chase
 
 ### Changed
