@@ -717,7 +717,7 @@ def _card(ai: str | None, path: str) -> str:
     """Task 5's card, below the headline and above the copy: the AI, its purpose line and its Scoreboard focus. No
     figure: the correction of 30 Nov 2026 holds FAYE's, and no card states a result until its gate passes. On the AI
     measurement page it opens with Task 6's line and links the Scoreboard as well."""
-    if not ai:
+    if not ai or ai not in scoreboard_ais():  # an AI off the Scoreboard has no focus to link (D211 in the product)
         return ""
     t = page_copy.text
     focus = f"{SCOREBOARD}/{ai}"
