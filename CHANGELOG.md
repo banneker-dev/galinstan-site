@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.11.17] — DANA's JPMorgan Chase example only
+
+### Changed
+- **The AI Scoreboard** carries galinstan 1.161.0 (D208): DANA's Community and Regional examples are removed; JPMorgan
+  Chase is the only example.
+
 ## [site-2026.11.16] — DANA's examples under the aligned tiers
 
 ### Changed
