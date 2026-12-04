@@ -455,6 +455,15 @@ class RegionFunnels(unittest.TestCase):
         self.assertEqual(paras, sorted(paras))
         self.assertTrue(page_copy.text("h-fed-3").startswith("The same calculation serves both sides of the examination."))
 
+    def test_the_4_dec_search_titles_and_regulators_description(self):
+        """CODY_ASK_SEO_TITLES_2026-12-04.md, lines 1 to 3, approved by Antwain 2026-12-04, verbatim."""
+        sb = (ROOT / "public" / "scoreboard.html").read_text(encoding="utf-8")
+        faye = (ROOT / "public" / "scoreboard" / "faye.html").read_text(encoding="utf-8")
+        self.assertIn("<title>AI Scoreboard: dollars saved, tested on unseen data | Galinstan</title>", sb)
+        self.assertIn("<title>FAYE predicts deposit rates and cost | Galinstan AI Scoreboard</title>", faye)
+        self.assertIn('name="description" content="Evidence a supervisor can repeat. One calculation for the bank and the '
+                      'supervisor, so the examination starts from one set of numbers."', build.render_page("/regulators"))
+
     def test_cole_and_stella_are_retired_to_the_scoreboard(self):
         redirects = build.render_redirects()
         for ai in ("cole", "stella"):

@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.5] — search titles and the Regulators description
+
+### Changed
+- Spot's `CODY_ASK_SEO_TITLES_2026-12-04.md`, lines 1 to 3, approved by Antwain 2026-12-04, verbatim: the Scoreboard's
+  title, FAYE's focus page title, and the Regulators page description. No other title or description changes.
+
 ## [site-2026.12.4] — Federal becomes Regulators
 
 ### Changed
