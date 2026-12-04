@@ -391,6 +391,10 @@ MOVED = {
     "/audit-evidence": "/eu-banks/audit-evidence",
     "/deployment": "/eu-banks/deployment",
     "/demo/ai-scoreboard": SCOREBOARD,  # public from 30 Nov 2026
+    # COLE and STELLA failed the gate on the next run (D211) and stay internal. Their pages left the build then, but the
+    # 1.163.0 copies were still served; retired here, Antwain 2026-12-04 (CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES).
+    "/scoreboard/cole": SCOREBOARD,
+    "/scoreboard/stella": SCOREBOARD,
 }
 
 

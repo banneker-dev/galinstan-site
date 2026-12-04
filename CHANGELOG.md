@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.3] — COLE's and STELLA's stale pages retired
+
+### Removed
+- **`/scoreboard/cole` and `/scoreboard/stella`** left the build in D211, but their galinstan 1.163.0 copies were still
+  served. Each now redirects permanently to `/scoreboard` (Spot's `CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES_2026-12-04.md`,
+  approved by Antwain 2026-12-04). Neither is in the sitemap or linked from any page. No copy changes.
+
 ## [site-2026.11.18] — ask 188's saving lines; website lines 1 to 3
 
 ### Changed
