@@ -438,6 +438,18 @@ class RegionFunnels(unittest.TestCase):
             self.assertIn(f"{old}.html {new} 301", served)
             self.assertNotIn(old, build.SITEMAP)
 
+    def test_cole_and_stella_are_retired_to_the_scoreboard(self):
+        redirects = build.render_redirects()
+        for ai in ("cole", "stella"):
+            self.assertIn(f"/scoreboard/{ai} /scoreboard 301", redirects)
+            self.assertNotIn(ai, build.scoreboard_ais())
+            self.assertNotIn(f"scoreboard/{ai}.html", build.ALLOWLIST)
+            self.assertNotIn(f"/scoreboard/{ai}", build.SITEMAP)
+
+    def test_no_redirect_shadows_a_served_page(self):
+        served = {"/" + name.removesuffix(".html") for name in build.ALLOWLIST if name.endswith(".html")}
+        self.assertFalse(served & set(build.MOVED))
+
     def test_hreflang_is_between_the_two_landings(self):
         for path in (build.US_TRACK, build.EU_TRACK):
             page = self._page(path)
