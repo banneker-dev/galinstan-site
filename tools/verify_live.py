@@ -115,7 +115,7 @@ EXPECTED = {
     "/us-banks/deposit-pricing": ("h-dp-h1", "Price deposits by their full cost"),
     "/us-banks/ai-measurement": ("h-aim-5", "Our Trustworthy AI Advisor leads validation"),
     "/us-banks/regulatory-reporting": ("h-rr-h1", "One set of positions. Every schedule. No manual rebuild."),
-    "/federal": ("h-fed-3", "We build on FedRAMP authorized cloud services only"),
+    "/regulators": ("h-fed-4", "We build on FedRAMP authorized cloud services only"),
     "/eu-banks/intraday-liquidity": ("h-eil-5", "Our first EU build is interest rate risk in the banking book"),
     "/eu-banks/audit-evidence": ("h-eae-7", "Data stays in the EU and EEA under GDPR"),
     "/eu-banks/deployment": ("h-edep-4", "What you buy. Galinstan is built to run on hardware you already know how to procure"),

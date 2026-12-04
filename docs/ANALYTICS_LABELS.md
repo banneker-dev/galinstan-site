@@ -25,7 +25,7 @@ neither funnel and has no `data-region-served`.
 | `eu-audit-evidence` | `eu` | https://galinstan.ai/eu-banks/audit-evidence |
 | `eu-deployment` | `eu` | https://galinstan.ai/eu-banks/deployment |
 | `privacy` | none | https://galinstan.ai/privacy |
-| `federal` | none | https://galinstan.ai/federal |
+| `regulators` | none | https://galinstan.ai/regulators (was `federal` at /federal until 2026-12-04) |
 | `us-treasury-suite` | `us` | https://galinstan.ai/us-banks/treasury-suite |
 | `us-interest-rate-risk` | `us` | https://galinstan.ai/us-banks/interest-rate-risk |
 | `us-deposit-pricing` | `us` | https://galinstan.ai/us-banks/deposit-pricing |
@@ -63,10 +63,10 @@ the funnel's own nav, the wordmark, the brief and the footer's privacy link, whi
 
 | Label | Event | Parameters | Where |
 |---|---|---|---|
-| `audience-us`, `audience-eu`, `audience-federal` | `audience_click` | `destination_page=<its landing>`, `source_page=<this page's path>` | the three audience entries in every page's header |
+| `audience-us`, `audience-eu`, `audience-regulators` | `audience_click` | `destination_page=<its landing>`, `source_page=<this page's path>` | the three audience entries in every page's header |
 | `to-<destination's page label>` | `page_link_click` | `destination_page=<its path>`, `source_page=<this page's path>`, `placement` | every card, inline link and footer link to another page |
 
-`to-` is followed by the destination's label from the Pages table, so the "Galinstan Federal" link is `to-federal` and
+`to-` is followed by the destination's label from the Pages table, so the "Galinstan for Regulators" link is `to-regulators` and
 every Treasury Suite link is `to-us-treasury-suite`. `placement` is one fixed word:
 
 | Value | Where |
@@ -74,10 +74,10 @@ every Treasury Suite link is `to-us-treasury-suite`. `placement` is one fixed wo
 | `landing-card` | the feature cards on a landing page |
 | `page-link` | the row of links a page's copy asks for, below the demo request |
 | `inline` | a phrase in a paragraph, the US landing's "the Treasury Suite" |
-| `footer` | the US landing's "Galinstan Federal" |
+| `footer` | the US landing's "Galinstan for Regulators" |
 
 If the Zaraz form again takes no event parameters, one event name per label keeps the destination:
-`audience_click_us`, `audience_click_eu`, `audience_click_federal`, and `page_link_click` read with GA's
+`audience_click_us`, `audience_click_eu`, `audience_click_regulators`, and `page_link_click` read with GA's
 `page_location` for the source, as `region_switch` is today.
 
 **What the tags send (Cowork's Round 264).** The Zaraz action form takes no event parameters, so the live tags differ from

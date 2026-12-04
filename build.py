@@ -323,7 +323,7 @@ PAGES = {
 # words is the EU page's approved line, not a copy of it. Each idea appears on one page per funnel.
 US_TRACK = "/us-banks"
 EU_TRACK = "/eu-banks"
-FEDERAL = "/federal"
+FEDERAL = "/regulators"  # was /federal until 2026-12-04 (CODY_ASK_REGULATORS_TAB_AND_PAGE)
 TS, IRR, DP, AIM, RR = ("/us-banks/treasury-suite", "/us-banks/interest-rate-risk", "/us-banks/deposit-pricing",
                         "/us-banks/ai-measurement", "/us-banks/regulatory-reporting")
 IL, AE, DEP = "/us-banks/intraday-liquidity", "/us-banks/audit-evidence", "/us-banks/deployment"
@@ -391,6 +391,7 @@ MOVED = {
     "/audit-evidence": "/eu-banks/audit-evidence",
     "/deployment": "/eu-banks/deployment",
     "/demo/ai-scoreboard": SCOREBOARD,  # public from 30 Nov 2026
+    "/federal": FEDERAL,  # Regulators from 4 Dec 2026, Antwain (CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md)
     # COLE and STELLA failed the gate on the next run (D211) and stay internal. Their pages left the build then, but the
     # 1.163.0 copies were still served; retired here, Antwain 2026-12-04 (CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES).
     "/scoreboard/cole": SCOREBOARD,
@@ -419,7 +420,7 @@ PAGE_LABELS = {
     "/eu-banks/audit-evidence": ("eu-audit-evidence", "eu"),
     "/eu-banks/deployment": ("eu-deployment", "eu"),
     "/privacy": ("privacy", "shared"),
-    "/federal": ("federal", "shared"),  # in neither funnel, like /privacy
+    FEDERAL: ("regulators", "shared"),  # in neither funnel, like /privacy
     "/us-banks/treasury-suite": ("us-treasury-suite", "us"),
     "/us-banks/interest-rate-risk": ("us-interest-rate-risk", "us"),
     "/us-banks/deposit-pricing": ("us-deposit-pricing", "us"),
@@ -450,7 +451,7 @@ def _demo_attrs(path: str, where: str) -> str:
 # Ask 187 (Cowork's Round 274): the audience links in the header, and every link a page's copy or cards carry to another
 # page, so a click into Federal or from a landing into a use page is an event and not only the next page view. One label
 # per destination, named from the destination's own page label; `placement` says which kind of link it was.
-AUDIENCES = (("aud-us", US_TRACK, "us"), ("aud-eu", EU_TRACK, "eu"), ("aud-fed", FEDERAL, "federal"),
+AUDIENCES = (("aud-us", US_TRACK, "us"), ("aud-eu", EU_TRACK, "eu"), ("aud-fed", FEDERAL, "regulators"),
              ("link-meet-ai", SCOREBOARD, "meet-ai"))  # Task 3 of the 30 Nov ask: the fourth entry, in this order
 
 
@@ -527,7 +528,7 @@ def _nav(current: str | None, pages: dict[str, str]) -> str:
 
 
 def _audiences(current: str | None) -> str:
-    """US banks, EU banks, Federal, Meet our AI, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI; the fourth from
+    """US banks, EU banks, Regulators, Meet our AI, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI; the fourth from
     CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO, 30 Nov 2026)."""
     here = {"us": US_TRACK, "eu": EU_TRACK}.get(region_of(current), current)
     if current and current.startswith(SCOREBOARD):

@@ -411,7 +411,7 @@ class RegionFunnels(unittest.TestCase):
         self.assertNotIn("/", build.SITEMAP)
 
     def test_a_funnel_links_to_itself_and_to_the_other_landing_twice(self):
-        """The switcher and, since 28 Nov 2026, the audience entries (US banks, EU banks, Federal) on every page."""
+        """The switcher and, since 28 Nov 2026, the audience entries (US banks, EU banks, Regulators) on every page."""
         for path in build.PAGE_LABELS:
             region = build.region_of(path)
             if region is None:
@@ -437,6 +437,23 @@ class RegionFunnels(unittest.TestCase):
             self.assertIn(f"{old} {new} 301", served)
             self.assertIn(f"{old}.html {new} 301", served)
             self.assertNotIn(old, build.SITEMAP)
+
+    def test_federal_is_regulators_on_every_page(self):
+        """CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md, approved by Antwain 2026-12-04: no page carries the navigation
+        label Federal or an internal link to /federal; /federal redirects permanently to /regulators."""
+        for path in build.PAGE_LABELS:
+            page = self._page(path) if hasattr(self, "_page") else build.render_page(path)
+            self.assertNotRegex(page, r'<a [^>]*>\s*Federal\s*</a>', path)
+            self.assertNotRegex(page, r'href="/federal(?:\.html)?["#?]', path)
+        self.assertIn("/federal /regulators 301", build.render_redirects())
+        self.assertIn("/regulators", build.SITEMAP)
+        self.assertNotIn("/federal", build.SITEMAP)
+        page = build.render_page("/regulators")
+        self.assertIn("<title>Galinstan for Regulators", page)
+        self.assertIn("<h1>Evidence a supervisor can repeat.</h1>", page)
+        paras = [page.index(page_copy.text(f"h-fed-{n}")[:40]) for n in (1, 2, 3, 4)]
+        self.assertEqual(paras, sorted(paras))
+        self.assertTrue(page_copy.text("h-fed-3").startswith("The same calculation serves both sides of the examination."))
 
     def test_cole_and_stella_are_retired_to_the_scoreboard(self):
         redirects = build.render_redirects()
@@ -466,12 +483,12 @@ class RegionFunnels(unittest.TestCase):
 
     def test_the_us_landing_is_the_28_nov_copy(self):
         """Spot's Hormozi copy, approved 2026-11-28: the pilot sentence as the headline, the illustration with no label (Antwain, 2026-11-28),
-        the Treasury Suite linked from its own sentence, Federal linked from the footer, and the US paper, not the EU's."""
+        the Treasury Suite linked from its own sentence, Regulators linked from the footer, and the US paper, not the EU's."""
         page = self._page("/us-banks")
         self.assertIn(f"<h1>{page_copy.text('h-us-h1')}</h1>", page)
         self.assertNotIn("Illustration, not a client result.", page)  # removed: Antwain, 2026-11-28
         self.assertRegex(page, r'See <a href="/us-banks/treasury-suite"[^>]*>the Treasury Suite</a>\.')  # labels: ask 187
-        self.assertRegex(page, r'<p class="foot-link"><a href="/federal"[^>]*>Galinstan Federal</a></p>')
+        self.assertRegex(page, r'<p class="foot-link"><a href="/regulators"[^>]*>Galinstan for Regulators</a></p>')
         self.assertNotIn(build.BRIEF_PATH, page)  # the EU brief is DORA-framed
         self.assertIn(f'href="{build.US_BRIEF_PATH}"', page)
 
@@ -479,7 +496,7 @@ class RegionFunnels(unittest.TestCase):
         # Meet our AI is the fourth (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO_2026-11-30.md, Task 3).
         for path in build.PAGE_LABELS:
             nav = re.search(r'<nav class="aud">(.*?)</nav>', self._page(path), re.S).group(1)
-            self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/federal", "/scoreboard"], path)
+            self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/regulators", "/scoreboard"], path)
             self.assertIn('class="change"', self._page(path)) if build.region_of(path) else None
 
     def test_the_us_brief_is_its_own_paper_with_no_dora_in_it(self):
@@ -770,7 +787,7 @@ class AssetLabels(unittest.TestCase):
         wordmark, the brief and the footer's privacy link, which the page view already tells apart."""
         for path in build.PAGE_LABELS:
             page = self._page(path)
-            for key, target in (("us", "/us-banks"), ("eu", "/eu-banks"), ("federal", "/federal")):
+            for key, target in (("us", "/us-banks"), ("eu", "/eu-banks"), ("regulators", "/regulators")):
                 self.assertEqual(page.count(f'data-asset="audience-{key}" data-event="audience_click" '
                                             f'data-destination-page="{target}" data-source-page="{path}"'), 1, (path, key))
             for card in re.findall(r'<a class="card[^"]*" href="([^"]+)"([^>]*)>', page):
@@ -781,7 +798,7 @@ class AssetLabels(unittest.TestCase):
         us = self._page("/us-banks")
         self.assertIn('data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" '
                       'data-source-page="/us-banks" data-placement="inline"', us)
-        self.assertIn('data-asset="to-federal" data-event="page_link_click" data-destination-page="/federal" '
+        self.assertIn('data-asset="to-regulators" data-event="page_link_click" data-destination-page="/regulators" '
                       'data-source-page="/us-banks" data-placement="footer"', us)
 
     def test_placement_is_a_fixed_word(self):
@@ -803,7 +820,7 @@ class DemoPages(unittest.TestCase):
         self.assertIn("scoreboard.html", build.ALLOWLIST)
         self.assertNotIn("demo/ai-scoreboard.html", build.ALLOWLIST)
         self.assertIn("/demo/ai-scoreboard /scoreboard 301", build.render_redirects())
-        for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement", "/federal"):
+        for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement", "/regulators"):
             self.assertIn('href="/scoreboard"', build.render_page(path))
         self.assertIn("Meet our AI", build.render_page("/us-banks/treasury-suite"))
 

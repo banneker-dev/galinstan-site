@@ -2,6 +2,16 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.4] — Federal becomes Regulators
+
+### Changed
+- **The Federal tab and page are Regulators** (Spot's `CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md`, lines 1 to 5
+  approved by Antwain 2026-12-04, published verbatim): the header entry reads Regulators on every page; the page moves to
+  `/regulators`, with a 301 from `/federal`; its title is "Galinstan for Regulators"; its headline is "Evidence a
+  supervisor can repeat."; and one new paragraph follows "We build for the work regulators actually buy". The other three
+  paragraphs are unchanged. The analytics label `federal` is now `regulators`.
+- A test fails the build if any page carries the label Federal or a link to `/federal`.
+
 ## [site-2026.12.3] — COLE's and STELLA's stale pages retired
 
 ### Removed
