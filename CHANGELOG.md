@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.8] — CLARA's value against testing by hand
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.174.0` (D221): CLARA's panel drops the carry forward card; its local
+  and Claude Opus 5.5 cards carry exceptions caught, occurrences sent back, days of fieldwork and the saving against
+  testing by hand at an audit firm's $250 an hour. ELENA's lead drops "each". Lines approved by Antwain on 2026-12-09.
+
 ## [site-2026.12.7] — ELENA's value against answering by hand
 
 ### Changed
