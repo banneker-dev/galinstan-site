@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.9] — GRACE's value against checking every answer by hand
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.175.0` (D222): GRACE's panel drops the citation present rule; its
+  local and Claude Opus 5.5 cards carry unbacked answers caught, answers sent to the reviewer, hours for 240 answers
+  and the saving at $55.40 an hour. Lines approved by Antwain on 2026-12-09.
+
 ## [site-2026.12.8] — CLARA's value against testing by hand
 
 ### Changed
