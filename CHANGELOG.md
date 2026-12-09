@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.7] — ELENA's value against answering by hand
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.173.0` (D220): ELENA's panel drops the keyword search card; its local
+  and Claude Opus 5.5 cards carry right of 124, hours an exam file with a person's check, and the saving against
+  answering by hand, with the assumptions under the cards. Lines approved by Antwain on 2026-12-09.
+
 ## [site-2026.12.6] — the Claude Opus 5.5 card on the AI Scoreboard
 
 ### Changed
