@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.6] — the Claude Opus 5.5 card on the AI Scoreboard
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.172.0` (D219): ELENA, GRACE and CLARA each show the same AI on Claude
+  Opus 5.5 beside the local one, with the cost of each run and the note, five lines approved by Antwain on 2026-12-08.
+
 ## [site-2026.12.5] — search titles and the Regulators description
 
 ### Changed
