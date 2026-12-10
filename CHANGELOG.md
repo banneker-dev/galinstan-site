@@ -2,7 +2,10 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
-## [site-2026.12.10] — Each Scoreboard tab: five highlights, one chart, a short method
+## [site-2026.12.11] — Each Scoreboard tab: five highlights, one chart, a short method
+
+`site-2026.12.10` was pushed in error on the commit before this merge and carries site-2026.12.9's content; this tag
+releases the change.
 
 ### Changed
 - `assets/ai-scoreboard.html` from galinstan `v1.176.0` (D223, D224): every tab is five highlights, one chart and a
