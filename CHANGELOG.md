@@ -2,6 +2,14 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.12] — No "error" on the Scoreboard
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.179.0` (D227): FAYE's and FLORA's results are told as how much closer
+  to actual each forecast landed; the chart axes and FAYE's method note say "distance from actual". FAYE's rising and
+  falling rate lines are one. Lines approved by Antwain on 2026-12-10.
+- `tests/test_guards.py`: no Scoreboard page carries "error" in its visible text.
+
 ## [site-2026.12.11] — Each Scoreboard tab: five highlights, one chart, a short method
 
 `site-2026.12.10` was pushed in error on the commit before this merge and carries site-2026.12.9's content; this tag
