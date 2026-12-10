@@ -909,6 +909,8 @@ class Ask188LinesStayOff(unittest.TestCase):
         board = (ROOT / "public" / "scoreboard.html").read_text(encoding="utf-8")
         # D211 in the product: FAYE's saving from the next run on lake-v3; COLE and STELLA did not pass its gate and
         # are off the page.
-        self.assertIn("FAYE saved $49.3 million a year per product, against holding last quarter&#x27;s rate.", board)
+        # D224, Antwain 2026-12-09: the saving is FAYE's first highlight.
+        self.assertIn("Against holding last quarter&#x27;s rate, FAYE cut funding cost error by $49.3 million a year "
+                      "per product, 21 percent.", board)
         for gone in ('id="p-cole"', 'id="p-stella"', "COLE saved", "STELLA saved"):
             self.assertNotIn(gone, board)
