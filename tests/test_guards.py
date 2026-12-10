@@ -910,7 +910,12 @@ class Ask188LinesStayOff(unittest.TestCase):
         # D211 in the product: FAYE's saving from the next run on lake-v3; COLE and STELLA did not pass its gate and
         # are off the page.
         # D224, Antwain 2026-12-09: the saving is FAYE's first highlight.
-        self.assertIn("Against holding last quarter&#x27;s rate, FAYE cut funding cost error by $49.3 million a year "
-                      "per product, 21 percent.", board)
+        # D227, Antwain 2026-12-10: no "error" on the public page; performance is closeness to actual.
+        self.assertIn("Against holding last quarter&#x27;s rate, FAYE&#x27;s funding cost forecasts landed 21 percent "
+                      "closer to what banks actually paid: $49.3 million a year per product.", board)
+        for page in [ROOT / "public" / "scoreboard.html", *sorted((ROOT / "public" / "scoreboard").glob("*.html"))]:
+            text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page.read_text(encoding="utf-8"), flags=re.S | re.I)
+            text = re.sub(r"<[^>]+>", " ", text)
+            self.assertIsNone(re.search(r"\berrors?\b", text, re.I), f"{page.name}: \"error\" in visible text (D227)")
         for gone in ('id="p-cole"', 'id="p-stella"', "COLE saved", "STELLA saved"):
             self.assertNotIn(gone, board)
