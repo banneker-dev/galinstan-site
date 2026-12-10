@@ -2,6 +2,12 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.13] — Shorter Scoreboard chart titles
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.179.2` (D227): the FAYE, COLE, STELLA, FLORA and DANA chart titles
+  drop "by held back quarter", "week" or "pack" (Antwain, 2026-12-10). The page also carries v1.179.1's FAYE tier line.
+
 ## [site-2026.12.12] — No "error" on the Scoreboard
 
 ### Changed
