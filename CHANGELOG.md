@@ -2,6 +2,13 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.10] — Each Scoreboard tab: five highlights, one chart, a short method
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.176.0` (D223, D224): every tab is five highlights, one chart and a
+  short method; the cards, the value box and "What to do next" are gone. CLARA, ELENA and GRACE charts show time by
+  where it goes. The biggest error tables are dropped. Lines approved by Antwain on 2026-12-09.
+
 ## [site-2026.12.9] — GRACE's value against checking every answer by hand
 
 ### Changed
