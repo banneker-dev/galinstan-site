@@ -423,6 +423,10 @@ MOVED = {
     # Antwain 2026-12-04 (CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES). STELLA's redirect is gone: its page is served again
     # from galinstan v1.181.0 (D232, Antwain 2026-12-11), for $50 to $100 billion banks.
     "/scoreboard/cole": SCOREBOARD,
+    # The proof sheets (W13) were live from site-2026.12.17 and are retired by Antwain, 2026-12-11: the website is for
+    # marketing, and proof pages are not what bank buyers read. Each address lands on its Scoreboard tab.
+    "/proof/faye": f"{SCOREBOARD}/faye",
+    "/proof/stella": f"{SCOREBOARD}/stella",
 }
 
 
@@ -453,8 +457,6 @@ PAGE_LABELS = {
     "/us-banks/deposit-pricing": ("us-deposit-pricing", "us"),
     "/us-banks/ai-measurement": ("us-ai-measurement", "us"),
     "/us-banks/regulatory-reporting": ("us-regulatory-reporting", "us"),
-    "/proof/faye": ("proof-faye", "shared"),  # the proof sheets (W13, 2026-12-11), in neither funnel
-    "/proof/stella": ("proof-stella", "shared"),
 }
 
 
@@ -1170,8 +1172,6 @@ def render_scoreboard(ai: str | None = None) -> str:
     for a in scoreboard_ais():
         uses = ([SB_USE[a]] if a in SB_USE else []) + [("link-ts", TS)]
         row = '<p class="uses">' + "".join(f'<a href="{p}">{_markup(t(label))}</a>' for label, p in uses) + "</p>"
-        if a in proof_sheets():  # W13, linked from each tab whose result is a sealed run
-            row += f'<p class="uses"><a href="{PROOF_SHEETS}/{a}">{_markup(t("sb-proof-sheet"))}</a></p>'
         marker = f'<section class="panel" id="p-{a}">'
         start = page.index(marker)
         end = page.index("</p>", page.index('<p class="purpose">', start)) + len("</p>")
@@ -1182,89 +1182,6 @@ def render_scoreboard(ai: str | None = None) -> str:
                f'{_markup(t("cta-demo"))}</a></p>')
         page = page[:close] + cta + page[close:]
     return page
-
-
-# The proof sheets (Hormozi item 2, header W13): each written by `tools/proof_sheet.py` in the product repository from its
-# measurement file and carried here as `assets/proof/<ai>.md`, one per Scoreboard tab whose result is a sealed run. They
-# are the product's pages, like the Scoreboard, so the marketing register guard does not read them; every other guard
-# does. FAYE's is the Seal T run; STELLA's is Band 2's, the run its tab describes.
-PROOF_SHEETS = "/proof"
-PROOF_DIR = ASSETS / "proof"
-
-
-def proof_sheets() -> tuple[str, ...]:
-    return tuple(p.stem for p in sorted(PROOF_DIR.glob("*.md")))
-
-
-def _md_inline(text: str) -> str:
-    out = html.escape(text, quote=False)
-    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
-    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
-
-
-def _md(source: str) -> tuple[str, str]:
-    """The sheet's title and its body as HTML: headings, paragraphs, tables and command blocks, which is all a sheet uses."""
-    title, parts, para, table, code = "", [], [], [], None
-    def flush():
-        nonlocal para, table
-        if para:
-            parts.append(f"<p>{_md_inline(' '.join(para))}</p>")
-        if table:
-            head, *rows = table
-            cells = lambda r, tag: "".join(f"<{tag}>{_md_inline(c)}</{tag}>" for c in r)
-            thead = f"<thead><tr>{cells(head, 'th')}</tr></thead>" if any(head) else ""
-            parts.append(f"<table>{thead}<tbody>" + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in rows) + "</tbody></table>")
-        para, table = [], []
-    for line in source.splitlines():
-        if code is not None:
-            if line.startswith("```"):
-                parts.append(f"<pre><code>{html.escape(chr(10).join(code))}</code></pre>")
-                code = None
-            else:
-                code.append(line)
-            continue
-        if line.startswith("```"):
-            flush()
-            code = []
-        elif line.startswith("# "):
-            title = line[2:].strip()
-        elif line.startswith("## "):
-            flush()
-            parts.append(f"<h2>{_md_inline(line[3:].strip())}</h2>")
-        elif line.startswith("|"):
-            if para:
-                flush()
-            row = [c.strip() for c in line.strip().strip("|").split("|")]
-            if not all(re.fullmatch(r":?-+:?", c) for c in row):
-                table.append(row)
-        elif not line.strip():
-            flush()
-        else:
-            if table:
-                flush()
-            para.append(line.strip())
-    flush()
-    return title, "\n".join(parts)
-
-
-def render_proof_sheet(ai: str) -> str:
-    t = page_copy.text
-    title, body = _md((PROOF_DIR / f"{ai}.md").read_text(encoding="utf-8"))
-    path = f"{PROOF_SHEETS}/{ai}"
-    extra = (render_social(branded(title), path, t("sb-proof-sheet"))
-             + render_structured_data("sb-proof-sheet", (_breadcrumb(("link-sb", SCOREBOARD), (f"link-sb-{ai}", f"{SCOREBOARD}/{ai}")),)))
-    return f"""{_head(branded(title), path, t("sb-proof-sheet"), extra=extra)}
-  {_body(path)}
-{_bar(path)}
-    <main class="sheet">
-      <h1>{_md_inline(title)}</h1>
-      <p class="foot-link"><a href="{SCOREBOARD}/{ai}"{_to_attrs(f"{SCOREBOARD}/{ai}", path, "footer")}>{_markup(t(f"link-sb-{ai}"))}</a></p>
-{body}
-{_footer()}
-    </main>
-{REGION_SCRIPT}  </body>
-</html>
-"""
 
 
 # What each declared URL is built from. The sitemap dates an address by the copy served
@@ -1281,7 +1198,6 @@ SITEMAP = {
     "/privacy": lambda: render_privacy(),
     SCOREBOARD: lambda: render_scoreboard(),
     **{f"{SCOREBOARD}/{ai}": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
-    **{f"{PROOF_SHEETS}/{ai}": (lambda a=ai: render_proof_sheet(a)) for ai in proof_sheets()},
     BRIEF_PATH: lambda: render_brief_source(),
     US_BRIEF_PATH: lambda: render_brief_source("usbrief"),
 }
@@ -1331,7 +1247,6 @@ ALLOWLIST = {
     **{name: (lambda n=name: (FONTS_DIR / n).read_bytes()) for name in FONTS},
     f"{SCOREBOARD[1:]}.html": render_scoreboard,
     **{f"{SCOREBOARD[1:]}/{ai}.html": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
-    **{f"{PROOF_SHEETS[1:]}/{ai}.html": (lambda a=ai: render_proof_sheet(a)) for ai in proof_sheets()},
 }
 
 

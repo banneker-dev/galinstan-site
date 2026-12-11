@@ -2,6 +2,11 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.18] — the proof pages retired
+
+- The proof sheets `/proof/faye` and `/proof/stella` and their Scoreboard links (W13) are removed: the website is for
+  marketing (Antwain, 2026-12-11). Each old address answers 301 to its Scoreboard tab, and the sitemap no longer lists them.
+
 ## [site-2026.12.16] — FAYE's 2026 result; STELLA on the Scoreboard
 
 ### Changed
