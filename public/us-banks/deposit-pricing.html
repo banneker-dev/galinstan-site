@@ -221,8 +221,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
 }
 .proof p { margin: 0 0 0.75rem; }
 .proof p:last-child { margin: 0; }
+.offer { max-width: var(--measure); margin: 0 0 2rem; }
+.offer .lede { font-size: 1.1875rem; }
+.proof h2 { margin-top: 0; }
 .proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+.sheet table { border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.875rem; }
+.sheet th, .sheet td { text-align: left; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.sheet pre { overflow-x: auto; background: var(--card); border: 1px solid var(--hair); padding: 0.75rem 1rem; border-radius: 6px; }
+.sheet code { font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
 h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
@@ -278,6 +285,13 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
         <p>FAYE projects deposit beta and retention by segment, and recommends funding allocation and deposit pricing so the bank pays less for the funding it keeps.</p>
         <p class="proof-links"><a href="/scoreboard/faye" data-asset="to-scoreboard-faye" data-event="page_link_click" data-destination-page="/scoreboard/faye" data-source-page="/us-banks/deposit-pricing" data-placement="proof-card">FAYE on the AI Scoreboard</a></p>
       </aside>
+      <section class="proof reading" id="reading">
+        <h2>Your bank, read from its own Call Report</h2>
+        <p>Send us your bank's name. We send back one page: what your cash and securities earned each quarter, and how FAYE's deposit pricing would have done on your own deposit costs.</p>
+        <p>Built from your public Call Report. Nothing to install, and nothing to send us but your name.</p>
+        <p>We reply within two business days.</p>
+        <p class="proof-links"><a href="mailto:partners@galinstan.ai?subject=Galinstan%20Call%20Report%20reading&amp;body=Bank%20name%3A" data-asset="reading-request" data-event="reading_request_click" data-source-page="/us-banks/deposit-pricing">Request your reading</a></p>
+      </section>
       <div class="prose">
       <p>Deposit pricing is the direct profit and loss use in the Treasury Suite, and it starts from the same deposit data as liquidity.</p>
       <p>We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.</p>

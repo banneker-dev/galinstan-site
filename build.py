@@ -253,8 +253,15 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
 }
 .proof p { margin: 0 0 0.75rem; }
 .proof p:last-child { margin: 0; }
+.offer { max-width: var(--measure); margin: 0 0 2rem; }
+.offer .lede { font-size: 1.1875rem; }
+.proof h2 { margin-top: 0; }
 .proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
+.sheet table { border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.875rem; }
+.sheet th, .sheet td { text-align: left; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.sheet pre { overflow-x: auto; background: var(--card); border: 1px solid var(--hair); padding: 0.75rem 1rem; border-radius: 6px; }
+.sheet code { font-family: var(--mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
 h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .todo {
   font-family: var(--mono);
@@ -315,7 +322,8 @@ def mail_href(line_id: str) -> str:
     the build, the build-time guard and the live verifier cannot disagree about it."""
     item = page_copy.line(line_id)
     subject = urllib.parse.quote(item.mail_subject)
-    return f"mailto:{item.text}?subject={subject}"
+    body = f"&body={urllib.parse.quote(item.mail_body)}" if item.mail_body else ""
+    return f"mailto:{item.text}?subject={subject}{body}"
 
 
 def _mail_link(target_id: str, label_id: str | None = None, attrs: str = "") -> str:
@@ -445,6 +453,8 @@ PAGE_LABELS = {
     "/us-banks/deposit-pricing": ("us-deposit-pricing", "us"),
     "/us-banks/ai-measurement": ("us-ai-measurement", "us"),
     "/us-banks/regulatory-reporting": ("us-regulatory-reporting", "us"),
+    "/proof/faye": ("proof-faye", "shared"),  # the proof sheets (W13, 2026-12-11), in neither funnel
+    "/proof/stella": ("proof-stella", "shared"),
 }
 
 
@@ -781,6 +791,48 @@ def _questions(spec: dict) -> str:
     return f"      <h2>{_markup(t('q-h2'))}</h2>\n{items}\n"
 
 
+# The Hormozi web copy of 2026-12-11 (CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md). The home hero's offer (W2 to W6), the
+# reading offer under the proof strip (R1 to R7), and the Treasury Suite's pilot block (W7 to W11).
+READING = "reading"  # the offer block's id, which W6 opens
+
+
+def _offer() -> str:
+    t = page_copy.text
+    lines = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in ("hz-w3", "hz-w4", "hz-w5"))
+    return (f'      <section class="offer">\n        <p class="lede">{_markup(t("hz-w2"))}</p>\n{lines}'
+            f'        <p class="cta"><a href="#{READING}">{_markup(t("hz-w6"))}</a></p>\n      </section>\n')
+
+
+def _reading(path: str) -> str:
+    t = page_copy.text
+    paras = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in ("rd-1", "rd-2", "rd-3"))
+    attrs = asset_attrs("reading-request", "reading_request_click", source_page=path)
+    return (f'      <section class="proof reading" id="{READING}">\n        <h2>{_markup(t("rd-h"))}</h2>\n{paras}'
+            f'        <p class="proof-links">{_mail_link("rd-target", "rd-cta", attrs)}</p>\n      </section>\n')
+
+
+# W10 publishes only while founding slots remain open: set this False when the fifth founding pilot starts. The guard
+# `founding_line_is_current` fails every build from 1 April 2027 while it is still True.
+FOUNDING_SLOTS_OPEN = True
+FOUNDING_CLOSES = "2027-03-31"
+
+
+def _pilot() -> str:
+    t = page_copy.text
+    keys = ("pl-1", "pl-2", *(("pl-3",) if FOUNDING_SLOTS_OPEN else ()), "pl-4")
+    paras = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in keys)
+    return f'      <section class="proof pilot">\n        <h2>{_markup(t("pl-h"))}</h2>\n{paras}      </section>\n'
+
+
+def _hormozi_top(path: str) -> str:
+    """What the 2026-12-11 copy places between a page's headline and its prose."""
+    if path == TS:
+        return _pilot()
+    if path == DP:
+        return _reading(path)
+    return ""
+
+
 def spec_of(path: str) -> dict:
     return LANDINGS.get(path) or US_PAGES.get(path) or EU_FEATURES[path]
 
@@ -803,7 +855,7 @@ def render_page(path: str) -> str:
 {_bar(path)}
     <main>
       <h1>{_markup(t(spec["h1"]))}</h1>
-{HERO_IMG + _proof(path) if landing else ""}{_card(spec.get("card"), path)}      <div class="prose">
+{_offer() if path == US_TRACK else ""}{HERO_IMG + _proof(path) if landing else ""}{_reading(path) if path == US_TRACK else ""}{_card(spec.get("card"), path)}{_hormozi_top(path)}      <div class="prose">
 {body}
 {_questions(spec)}      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
       </div>
@@ -1118,6 +1170,8 @@ def render_scoreboard(ai: str | None = None) -> str:
     for a in scoreboard_ais():
         uses = ([SB_USE[a]] if a in SB_USE else []) + [("link-ts", TS)]
         row = '<p class="uses">' + "".join(f'<a href="{p}">{_markup(t(label))}</a>' for label, p in uses) + "</p>"
+        if a in proof_sheets():  # W13, linked from each tab whose result is a sealed run
+            row += f'<p class="uses"><a href="{PROOF_SHEETS}/{a}">{_markup(t("sb-proof-sheet"))}</a></p>'
         marker = f'<section class="panel" id="p-{a}">'
         start = page.index(marker)
         end = page.index("</p>", page.index('<p class="purpose">', start)) + len("</p>")
@@ -1128,6 +1182,89 @@ def render_scoreboard(ai: str | None = None) -> str:
                f'{_markup(t("cta-demo"))}</a></p>')
         page = page[:close] + cta + page[close:]
     return page
+
+
+# The proof sheets (Hormozi item 2, header W13): each written by `tools/proof_sheet.py` in the product repository from its
+# measurement file and carried here as `assets/proof/<ai>.md`, one per Scoreboard tab whose result is a sealed run. They
+# are the product's pages, like the Scoreboard, so the marketing register guard does not read them; every other guard
+# does. FAYE's is the Seal T run; STELLA's is Band 2's, the run its tab describes.
+PROOF_SHEETS = "/proof"
+PROOF_DIR = ASSETS / "proof"
+
+
+def proof_sheets() -> tuple[str, ...]:
+    return tuple(p.stem for p in sorted(PROOF_DIR.glob("*.md")))
+
+
+def _md_inline(text: str) -> str:
+    out = html.escape(text, quote=False)
+    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+
+
+def _md(source: str) -> tuple[str, str]:
+    """The sheet's title and its body as HTML: headings, paragraphs, tables and command blocks, which is all a sheet uses."""
+    title, parts, para, table, code = "", [], [], [], None
+    def flush():
+        nonlocal para, table
+        if para:
+            parts.append(f"<p>{_md_inline(' '.join(para))}</p>")
+        if table:
+            head, *rows = table
+            cells = lambda r, tag: "".join(f"<{tag}>{_md_inline(c)}</{tag}>" for c in r)
+            thead = f"<thead><tr>{cells(head, 'th')}</tr></thead>" if any(head) else ""
+            parts.append(f"<table>{thead}<tbody>" + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in rows) + "</tbody></table>")
+        para, table = [], []
+    for line in source.splitlines():
+        if code is not None:
+            if line.startswith("```"):
+                parts.append(f"<pre><code>{html.escape(chr(10).join(code))}</code></pre>")
+                code = None
+            else:
+                code.append(line)
+            continue
+        if line.startswith("```"):
+            flush()
+            code = []
+        elif line.startswith("# "):
+            title = line[2:].strip()
+        elif line.startswith("## "):
+            flush()
+            parts.append(f"<h2>{_md_inline(line[3:].strip())}</h2>")
+        elif line.startswith("|"):
+            if para:
+                flush()
+            row = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in row):
+                table.append(row)
+        elif not line.strip():
+            flush()
+        else:
+            if table:
+                flush()
+            para.append(line.strip())
+    flush()
+    return title, "\n".join(parts)
+
+
+def render_proof_sheet(ai: str) -> str:
+    t = page_copy.text
+    title, body = _md((PROOF_DIR / f"{ai}.md").read_text(encoding="utf-8"))
+    path = f"{PROOF_SHEETS}/{ai}"
+    extra = (render_social(branded(title), path, t("sb-proof-sheet"))
+             + render_structured_data("sb-proof-sheet", (_breadcrumb(("link-sb", SCOREBOARD), (f"link-sb-{ai}", f"{SCOREBOARD}/{ai}")),)))
+    return f"""{_head(branded(title), path, t("sb-proof-sheet"), extra=extra)}
+  {_body(path)}
+{_bar(path)}
+    <main class="sheet">
+      <h1>{_md_inline(title)}</h1>
+      <p class="foot-link"><a href="{SCOREBOARD}/{ai}"{_to_attrs(f"{SCOREBOARD}/{ai}", path, "footer")}>{_markup(t(f"link-sb-{ai}"))}</a></p>
+{body}
+{_footer()}
+    </main>
+{REGION_SCRIPT}  </body>
+</html>
+"""
 
 
 # What each declared URL is built from. The sitemap dates an address by the copy served
@@ -1144,6 +1281,7 @@ SITEMAP = {
     "/privacy": lambda: render_privacy(),
     SCOREBOARD: lambda: render_scoreboard(),
     **{f"{SCOREBOARD}/{ai}": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
+    **{f"{PROOF_SHEETS}/{ai}": (lambda a=ai: render_proof_sheet(a)) for ai in proof_sheets()},
     BRIEF_PATH: lambda: render_brief_source(),
     US_BRIEF_PATH: lambda: render_brief_source("usbrief"),
 }
@@ -1193,6 +1331,7 @@ ALLOWLIST = {
     **{name: (lambda n=name: (FONTS_DIR / n).read_bytes()) for name in FONTS},
     f"{SCOREBOARD[1:]}.html": render_scoreboard,
     **{f"{SCOREBOARD[1:]}/{ai}.html": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
+    **{f"{PROOF_SHEETS[1:]}/{ai}.html": (lambda a=ai: render_proof_sheet(a)) for ai in proof_sheets()},
 }
 
 
