@@ -17,10 +17,11 @@ class HormoziDecember(unittest.TestCase):
     def test_the_home_page_carries_w1_to_w6_and_the_reading_offer(self):
         page = build.render_page(build.US_TRACK)
         self.assertIn(f"<h1>{t('h-us-h1')}</h1>", page)
-        for k in ("hz-w2", "hz-w4", "hz-w5", "rd-h", "rd-2", "rd-3"):
+        for k in ("hz-w2", "n3", "n4", "n5", "hz-w4", "hz-w6", "rd-h", "rd-2", "rd-3"):
             self.assertIn(t(k), page, k)
         self.assertIn(build._markup(t("hz-w3")), page)
-        self.assertIn('<a href="#reading">Request your reading</a>', page)
+        self.assertIn(f'<a href="#reading">{t("hz-w6")}</a>', page)
+        self.assertIn(f"<strong>{t('hz-w3')}</strong>", page)  # the figure, bold
         self.assertIn('id="reading"', page)
         # W2 to W6 sit above the hero; the reading offer under the proof strip.
         self.assertLess(page.index(t("hz-w4")), page.index("hero-2000.webp"))
@@ -30,8 +31,19 @@ class HormoziDecember(unittest.TestCase):
         href = build.mail_href("rd-target")
         self.assertEqual(href, "mailto:partners@galinstan.ai?subject=Galinstan%20Call%20Report%20reading&body=Bank%20name%3A")
         for path in (build.US_TRACK, build.DP):
-            self.assertEqual(build.render_page(path).count("Galinstan%20Call%20Report%20reading"), 1, path)
+            self.assertGreaterEqual(build.render_page(path).count("Galinstan%20Call%20Report%20reading"), 1, path)
         self.assertNotIn("Call%20Report%20reading", build.render_page(build.EU_TRACK))
+
+    def test_v2_closes_each_page_at_the_reading(self):
+        for path, close in build.CLOSE.items():
+            page = build.render_page(path)
+            tail = page[page.rindex('<p class="cta">'):]
+            self.assertIn("Galinstan%20Call%20Report%20reading", tail, path)
+            self.assertIn(t(close), tail, path)
+        board = build.render_scoreboard("faye")
+        self.assertIn(t("sb-intro"), board)
+        self.assertNotIn(build.SB_INTRO_PRODUCT, board)
+        self.assertEqual(board.count(t("n15")), len(build.scoreboard_ais()))
 
     def test_the_treasury_suite_carries_the_pilot_block(self):
         page = build.render_page(build.TS)

@@ -452,7 +452,7 @@ class RegionFunnels(unittest.TestCase):
         self.assertNotIn("/federal", build.SITEMAP)
         page = build.render_page("/regulators")
         self.assertIn("<title>For regulators | Galinstan", page)
-        self.assertIn("<h1>Evidence a supervisor can repeat.</h1>", page)
+        self.assertIn("<h1>One calculation. Both sides of the examination.</h1>", page)  # N19, 2026-12-11
         paras = [page.index(page_copy.text(f"h-fed-{n}")[:40]) for n in (1, 2, 3, 4)]
         self.assertEqual(paras, sorted(paras))
         self.assertTrue(page_copy.text("h-fed-3").startswith("The same calculation serves both sides of the examination."))
@@ -786,8 +786,11 @@ class AssetLabels(unittest.TestCase):
     def test_each_landing_labels_its_change_link_and_demo_links(self):
         for path, there in (("/us-banks", "eu"), ("/eu-banks", "us")):
             page = self._page(path)
-            for asset in (f"region-change-to-{there}", "demo-request-header", "demo-request-body"):
+            # Web copy V2 (2026-12-11): the US landing's body ends at the reading, the EU landing's at the demo request.
+            body = "reading-request" if path == "/us-banks" else "demo-request-body"
+            for asset in (f"region-change-to-{there}", "demo-request-header"):
                 self.assertEqual(page.count(f'data-asset="{asset}"'), 1, asset)
+            self.assertGreaterEqual(page.count(f'data-asset="{body}"'), 1, body)
 
     def test_the_retired_labels_are_gone(self):
         for path in build.PAGE_LABELS:

@@ -255,6 +255,9 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
 .proof p:last-child { margin: 0; }
 .offer { max-width: var(--measure); margin: 0 0 2rem; }
 .offer .lede { font-size: 1.1875rem; }
+.insights { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.insights li { margin: 0 0 0.5rem; }
+.figure { font-size: 1.125rem; }
 .proof h2 { margin-top: 0; }
 .proof-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .proof-links a { font-weight: 600; color: var(--teal2); text-decoration: none; border-bottom: 1px solid var(--teal2); }
@@ -800,8 +803,11 @@ READING = "reading"  # the offer block's id, which W6 opens
 
 def _offer() -> str:
     t = page_copy.text
-    lines = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in ("hz-w3", "hz-w4", "hz-w5"))
-    return (f'      <section class="offer">\n        <p class="lede">{_markup(t("hz-w2"))}</p>\n{lines}'
+    # Web copy V2 (N2 to N8): the subline, three insights, the figure in bold, the effort line, and the reading.
+    insights = "".join(f"          <li>{_markup(t(k))}</li>\n" for k in ("n3", "n4", "n5"))
+    return (f'      <section class="offer">\n        <p class="lede">{_markup(t("hz-w2"))}</p>\n'
+            f'        <ul class="insights">\n{insights}        </ul>\n'
+            f'        <p class="figure"><strong>{_markup(t("hz-w3"))}</strong></p>\n        <p>{_markup(t("hz-w4"))}</p>\n'
             f'        <p class="cta"><a href="#{READING}">{_markup(t("hz-w6"))}</a></p>\n      </section>\n')
 
 
@@ -821,7 +827,7 @@ FOUNDING_CLOSES = "2027-03-31"
 
 def _pilot() -> str:
     t = page_copy.text
-    keys = ("pl-1", *(("pl-3",) if FOUNDING_SLOTS_OPEN else ()), "pl-4")
+    keys = ("pl-1", *(("pl-3",) if FOUNDING_SLOTS_OPEN else ()), "pl-4")  # N10, N11, N12
     paras = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in keys)
     return f'      <section class="proof pilot">\n        <h2>{_markup(t("pl-h"))}</h2>\n{paras}      </section>\n'
 
@@ -831,8 +837,19 @@ def _hormozi_top(path: str) -> str:
     if path == TS:
         return _pilot()
     if path == DP:
-        return _reading(path)
+        return f'      <p class="lede">{_markup(page_copy.text("n17"))}</p>\n' + _reading(path)
     return ""
+
+
+# Web copy V2: every US page with a close of its own ends at the reading (N8's offer, N13, N18, N21). The rest keep
+# the demo request.
+CLOSE = {US_TRACK: "rd-cta", TS: "n13", DP: "n18", FEDERAL: "n21"}
+
+
+def _close(path: str) -> str:
+    if path in CLOSE:
+        return _mail_link("rd-target", CLOSE[path], asset_attrs("reading-request", "reading_request_click", source_page=path))
+    return _mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))
 
 
 def spec_of(path: str) -> dict:
@@ -859,7 +876,7 @@ def render_page(path: str) -> str:
       <h1>{_markup(t(spec["h1"]))}</h1>
 {_offer() if path == US_TRACK else ""}{HERO_IMG + _proof(path) if landing else ""}{_reading(path) if path == US_TRACK else ""}{_card(spec.get("card"), path)}{_hormozi_top(path)}      <div class="prose">
 {body}
-{_questions(spec)}      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
+{_questions(spec)}      <p class="cta">{_close(path)}</p>
       </div>
 {_links(spec["links"], path)}{cards}{_brief_link(path)}{foot}{_footer("foot-fed" if path == FEDERAL else "foot-claim")}
     </main>
@@ -1143,6 +1160,10 @@ _SB_CSS = (".site{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;
            ".pill:hover{background:var(--accent);color:#fff}.cta{margin:18px 0 4px}")
 
 
+SB_INTRO_PRODUCT = ("Each AI below learned from one stretch of data and was then tested on a stretch it had never seen. We set it "
+                    "against the simpler method a bank would otherwise use, and we show the result whichever way it falls.")
+
+
 def render_scoreboard(ai: str | None = None) -> str:
     """The product's Scoreboard page as a public page (Tasks 1 to 3 and 7 of the 30 Nov ask). The product writes the
     page; this adds only what a public address needs, each from the register: its title, description, canonical and
@@ -1162,6 +1183,9 @@ def render_scoreboard(ai: str | None = None) -> str:
     head = (f'<title>{html.escape(title)}</title>\n<meta name="description" content="{html.escape(desc, quote=True)}">'
             f'\n<link rel="canonical" href="{SITE_URL}{path}">\n<meta name="robots" content="index, follow">'
             + render_social(title, path, desc, image) + render_structured_data("sb-intro", (_breadcrumb(*crumbs),)))
+    # N14 replaces the product page's intro until the product's own register carries it (its next release).
+    assert page.count(SB_INTRO_PRODUCT) == 1
+    page = page.replace(SB_INTRO_PRODUCT, t("sb-intro"), 1)
     page = page.replace("<title>AI Scoreboard</title>", head, 1).replace("</style>", _SB_CSS + "</style>", 1)
     links = "".join(f'<a href="{p}"{" aria-current=\"page\"" if p == SCOREBOARD else ""}>{_markup(t(label))}</a>'
                     for label, p, _ in AUDIENCES)
@@ -1178,8 +1202,10 @@ def render_scoreboard(ai: str | None = None) -> str:
         page = page[:end] + row + page[end:]
         start = page.index(marker)
         close = page.index("</section>", start)
-        cta = (f'<p class="cta"><a class="pill" href="{demo}"{_demo_attrs(path, "scoreboard-" + a)}>'
-               f'{_markup(t("cta-demo"))}</a></p>')
+        # N15: each tab ends at the reading.
+        reading = html.escape(mail_href("rd-target"))
+        cta = (f'<p class="cta"><a class="pill" href="{reading}"'
+               f'{asset_attrs("reading-request", "reading_request_click", source_page=path)}>{_markup(t("n15"))}</a></p>')
         page = page[:close] + cta + page[close:]
     return page
 

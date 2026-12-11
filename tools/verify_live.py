@@ -112,7 +112,7 @@ EXPECTED = {
     "/us-banks/deployment": ("h-dep-h1", "The pilot runs where you choose."),
     "/us-banks/treasury-suite": ("h-ts-h1", "One treasury package. One set of positions."),
     "/us-banks/interest-rate-risk": ("h-irr-h1", "See NII and EVE together, under the same shocks"),
-    "/us-banks/deposit-pricing": ("h-dp-h1", "Price deposits by their full cost"),
+    "/us-banks/deposit-pricing": ("h-dp-h1", "Stop pricing deposits off last quarter."),
     "/us-banks/ai-measurement": ("h-aim-5", "Our Trustworthy AI Advisor leads validation"),
     "/us-banks/regulatory-reporting": ("h-rr-h1", "One set of positions. Every schedule. No manual rebuild."),
     "/regulators": ("h-fed-4", "We build on FedRAMP authorized cloud services only"),
