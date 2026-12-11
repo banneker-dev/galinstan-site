@@ -120,8 +120,6 @@ EXPECTED = {
     "/eu-banks/audit-evidence": ("h-eae-7", "Data stays in the EU and EEA under GDPR"),
     "/eu-banks/deployment": ("h-edep-4", "What you buy. Galinstan is built to run on hardware you already know how to procure"),
     "/privacy": ("privacy-controller", "The data controller for this site is"),
-    # The proof sheets (W13, 2026-12-11): each opens with the approved header.
-    **{f"{build.PROOF_SHEETS}/{ai}": ("sb-proof-sheet", "Sealed before it was read.") for ai in build.proof_sheets()},
 }
 
 # Declared addresses that are not pages. The product brief is checked by its bytes: the

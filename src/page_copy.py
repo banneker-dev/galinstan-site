@@ -730,8 +730,6 @@ HORMOZI_DEC = [
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W10."),
     Line(id="pl-4", status=APPROVED, approved_on="2026-12-11", text='Deployment runs where you choose: on bank hardware, in your cloud, or in a hosted tenant. Nothing leaves your walls unless you send it.',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W11."),
-    Line(id="sb-proof-sheet", status=APPROVED, approved_on="2026-12-11", text='Sealed before it was read. Repeated from its evidence with one command. Here is how.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W13."),
     Line(id="rd-target", status=APPROVED, approved_on="2026-12-11", text="partners@galinstan.ai",
          mail_subject="Galinstan Call Report reading", mail_body="Bank name:",
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Lines R4 (subject) and R5 (body); the address is cta-demo-target's."),

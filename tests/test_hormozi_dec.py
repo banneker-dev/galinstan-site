@@ -49,17 +49,12 @@ class HormoziDecember(unittest.TestCase):
         finally:
             build.FOUNDING_SLOTS_OPEN = True
 
-    def test_each_sealed_tab_links_its_proof_sheet_under_w13(self):
-        self.assertEqual(build.proof_sheets(), ("faye", "stella"))
-        for ai in build.proof_sheets():
-            sheet = build.render_proof_sheet(ai)
-            self.assertIn(f"<p>{t('sb-proof-sheet')}</p>", sheet)
-            self.assertIn("2026Q1, 2026Q2, 2026Q3", sheet)  # held back quarters
-            self.assertIn("Sealed at", sheet)  # its date
-            self.assertNotIn("re-perform", sheet.lower())
-            board = build.render_scoreboard(ai)
-            self.assertIn(f'<a href="/proof/{ai}">{t("sb-proof-sheet")}</a>', board)
-        self.assertNotIn('href="/proof/elena"', build.render_scoreboard("elena"))
+    def test_no_proof_pages_the_website_is_for_marketing(self):
+        # Antwain, 2026-12-11: the proof sheets are retired; their old addresses land on the Scoreboard tabs.
+        for ai in ("faye", "stella"):
+            self.assertNotIn("/proof/", build.render_scoreboard(ai))
+            self.assertEqual(build.MOVED[f"/proof/{ai}"], f"{build.SCOREBOARD}/{ai}")
+        self.assertFalse((build.ASSETS / "proof").exists())
 
 
 if __name__ == "__main__":

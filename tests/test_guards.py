@@ -473,7 +473,7 @@ class RegionFunnels(unittest.TestCase):
         self.assertNotIn("scoreboard/cole.html", build.ALLOWLIST)
         self.assertNotIn("/scoreboard/cole", build.SITEMAP)
         # D232 (Antwain, 2026-12-11): STELLA is public again, for $50 to $100 billion banks.
-        self.assertNotIn("/scoreboard/stella ", redirects)
+        self.assertFalse(any(ln.startswith("/scoreboard/stella ") for ln in redirects.splitlines()))
         self.assertIn("stella", build.scoreboard_ais())
         self.assertIn("scoreboard/stella.html", build.ALLOWLIST)
 
