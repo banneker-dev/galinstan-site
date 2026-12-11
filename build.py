@@ -1157,7 +1157,11 @@ _SB_CSS = (".site{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;
            "border:1.5px solid var(--fg);border-radius:50%;font-family:Georgia,serif;font-size:14px;color:var(--accent)}"
            ".site .demo{margin-left:auto}.pill{display:inline-block;padding:6px 14px;border:1px solid var(--accent);"
            "border-radius:999px;color:var(--accent);text-decoration:none;font-weight:600}"
-           ".pill:hover{background:var(--accent);color:#fff}.cta{margin:18px 0 4px}")
+           ".pill:hover{background:var(--accent);color:#fff}.cta{margin:18px 0 4px}"
+           # Antwain, 2026-12-11: the charts' text was too small, and the method is fine print, not body text.
+           ".chart text[font-size=\"11\"]:not([transform]){font-size:14px}.chart text[font-size=\"12\"]:not([transform]){font-size:15px}"
+           "h3:has(+ .method){font-size:13px;margin:22px 0 2px;color:var(--muted)}"
+           ".method{font-size:12px;line-height:1.45}")
 
 
 SB_INTRO_PRODUCT = ("Each AI below learned from one stretch of data and was then tested on a stretch it had never seen. We set it "
