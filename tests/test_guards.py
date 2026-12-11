@@ -99,7 +99,8 @@ class BuildTests(unittest.TestCase):
     def test_the_contact_address_is_a_mail_link_with_the_approved_subject(self):
         """The pre-filled subject is the whole of the site's source attribution."""
         body = (ROOT / "public" / "us-banks.html").read_text("utf-8")
-        self.assertIn("mailto:partners@banneker.net?subject=", body)
+        self.assertIn("mailto:partners@galinstan.ai?subject=", body)
+        self.assertNotIn("partners@banneker.net", body, "the retired address is still served")
         self.assertIn("via%20galinstan.ai", body)
         self.assertNotIn("antwain@banneker.net", body, "the retired address is still served")
 
@@ -588,7 +589,7 @@ class MailTargets(unittest.TestCase):
         self.assertEqual(guards.mail_targets_carry_their_subjects(), [])
 
     def test_a_link_that_lost_its_subject_is_caught(self):
-        pages = [("index.html", '<a href="mailto:partners@banneker.net">partners@banneker.net</a>')]
+        pages = [("index.html", '<a href="mailto:partners@galinstan.ai">partners@galinstan.ai</a>')]
         failures = guards.mail_targets_carry_their_subjects(pages)
         self.assertTrue(any("is not an approved target" in f for f in failures))
         self.assertTrue(any("no page serves" in f for f in failures))

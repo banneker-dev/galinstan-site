@@ -161,17 +161,17 @@ LINES = [
         id="cta-demo-target",
         status=APPROVED,
         approved_on="2026-09-25",
-        text="partners@banneker.net",
+        text="partners@galinstan.ai",
         mail_subject="Galinstan demo request",
-        note='Subject approved 2026-09-25 (Antwain), rejected row r12 closed.',
+        note='Subject approved 2026-09-25 (Antwain), rejected row r12 closed. Address changed 2026-12-10 (ask 204): partners@galinstan.ai replaces partners@banneker.net, as the 2026-09-22 decision set "until a galinstan.ai address exists".',
     ),
     Line(
         id="contact",
         status=APPROVED,
         approved_on="2026-09-25",
         mail_subject="Galinstan enquiry via galinstan.ai",
-        text="partners@banneker.net",
-        note="Rendered as a mail link with the subject pre-filled 'Galinstan enquiry via galinstan.ai', which is free source attribution: every enquiry from the site arrives labelled, with no form and no paid analytics. Subject approved 2026-09-25 (Antwain).",
+        text="partners@galinstan.ai",
+        note="Address changed 2026-12-10 (ask 204), as the 2026-09-22 decision set. Rendered as a mail link with the subject pre-filled 'Galinstan enquiry via galinstan.ai', which is free source attribution: every enquiry from the site arrives labelled, with no form and no paid analytics. Subject approved 2026-09-25 (Antwain).",
     ),
     Line(
         id="legal-footer",
@@ -189,10 +189,10 @@ LINES = [
         status=APPROVED,
         approved_on="2026-09-22",
         text=(
-            "**Data controller.** The data controller for this site is Sherman A. Cross, trading as Banneker. Contact: partners@banneker.net."
+            "**Data controller.** The data controller for this site is Sherman A. Cross, trading as Banneker. Contact: partners@galinstan.ai."
         ),
         note=(
-            "A reviewed legal string. The law asks for the controller's identity here. Revision approved 2026-09-22: partners@ replaces antwain@, an alias onto the same monitored mailbox. Label folded into the string on 2026-09-25 so no page prose sits outside the register. The served bytes are unchanged: the renderer used to emit the same <strong> itself."
+            "A reviewed legal string. The law asks for the controller's identity here. Revision approved 2026-09-22: partners@ replaces antwain@, an alias onto the same monitored mailbox. Address changed 2026-12-10 (ask 204): partners@galinstan.ai, the same mailbox, as the 2026-09-22 decision set \"until a galinstan.ai address exists\". Label folded into the string on 2026-09-25 so no page prose sits outside the register. The served bytes are unchanged: the renderer used to emit the same <strong> itself."
         ),
     ),
     Line(
@@ -421,7 +421,7 @@ BRIEF = [
     _brief("brief-contact-label", "To discuss Galinstan, write to"),
     _brief(
         "brief-contact",
-        "partners@banneker.net",
+        "partners@galinstan.ai",
         mail_subject="Galinstan enquiry via the product brief",
     ),
     _brief("brief-link", "How Galinstan works: product brief (PDF)"),
