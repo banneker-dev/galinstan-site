@@ -86,7 +86,10 @@ def render(svg: str, target: pathlib.Path) -> None:
 
 def main() -> int:
     OUT.mkdir(exist_ok=True)
-    for ai, p in panels(PAGE.read_text(encoding="utf-8")).items():
+    sys.path.insert(0, str(ROOT))
+    from build import unnamed  # the images say no more than the page: no language model named
+
+    for ai, p in panels(unnamed(PAGE.read_text(encoding="utf-8"))).items():
         render(compose(p), OUT / f"{ai}.png")
         print(f"assets/og/{ai}.png  {p['name']}")
     return 0

@@ -544,6 +544,13 @@ def pages_end_at_a_pipeline_step(pages=None) -> list[str]:
     return failures
 
 
+def no_model_names(pages=None) -> list[str]:
+    """Antwain, 2026-12-11: no page names a language model the product runs on."""
+    names = build.MODEL_NAMES + ("granite", "Anthropic", "Claude")
+    return [f"{name}: names {n}" for name, text in (pages if pages is not None else _pages())
+            for n in names if n in _html.unescape(text)]
+
+
 def founding_line_is_current(today: str | None = None) -> list[str]:
     """W10 publishes only while founding slots remain open, and closes on 31 March 2027 at the latest."""
     import datetime
@@ -570,6 +577,7 @@ ALWAYS = {
     "scoreboard pages": scoreboard_pages,
     "founding line is current": founding_line_is_current,
     "pages end at a pipeline step": pages_end_at_a_pipeline_step,
+    "no model names": no_model_names,
 }
 
 PRODUCTION_ONLY = {"publication gate": publication_gate}

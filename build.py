@@ -1164,13 +1164,70 @@ SB_INTRO_PRODUCT = ("Each AI below learned from one stretch of data and was then
                     "against the simpler method a bank would otherwise use, and we show the result whichever way it falls.")
 
 
+# Antwain, 2026-12-11: "On the website remove the name of the models we are using", then "for the website just show
+# the cloud results. we no longer need to distinguish so drop the word cloud." The product's page shows each language
+# model AI on the local model and on Claude Opus 5.5; the site shows the Claude Opus 5.5 result only, naming no model.
+# A customer who prefers a local model is told on the call that one is available. Each line must match the product's
+# page exactly, so a refreshed page that words them differently fails the build instead of leaking a name. The guard
+# `no_model_names` fails the build if a name or a local result reaches any page.
+MODEL_NAMES = ("granite-3.3-8b-instruct", "Claude Opus 5.5", "local model", "cloud model")
+CLOUD_ONLY = (
+    (", granite-3.3-8b-instruct and Claude Opus 5.5, the same instructions and held back set.", "."),
+    (", granite-3.3-8b-instruct and Claude Opus 5.5", ""),
+    ("answered right on Claude Opus 5.5, 115 of 124", "answered right, 115 of 124"),
+    ("Every unbacked answer caught on Claude Opus 5.5, 128 of 128; 125 on the local model.",
+     "Every unbacked answer caught, 128 of 128."),
+    ("89 percent less fieldwork on Claude Opus 5.5: 8 days against 74 by hand, for two cycles; 66 percent on the local "
+     "model, 25 days.", "89 percent less fieldwork: 8 days against 74 by hand, for two cycles."),
+    ("at an audit firm&#x27;s rate; $98,054 on the local model.", "at an audit firm&#x27;s rate."),
+    ("against a known answer key, on Claude Opus 5.5.", "against a known answer key."),
+    ("sent back for retest, on Claude Opus 5.5.", "sent back for retest."),
+)
+_ELEMENT = re.compile(r'<rect[^>]*/>|<rect[^>]*>.*?</rect>|<text[^>]*>.*?</text>|<line[^>]*/>', re.S)
+CLOUD_ROW = "On Claude Opus 5.5"
+
+
+def _cloud_chart(svg: str) -> str:
+    """A three row chart (by hand, the local model, Claude Opus 5.5) as two rows: by hand, and the AI on Claude Opus
+    5.5 under the AI's own name. The local row is dropped and the cloud row moves up into its place."""
+    if f">{CLOUD_ROW}<" not in svg:
+        return svg
+    label = re.search(r'<text x="160" y="118" font-size="12"[^>]*>([^<]+)</text>', svg).group(1)
+    step = 66
+
+    def move(m):
+        el = m.group(0)
+        y = re.search(r' y1?="([\d.]+)"', el)
+        if el.startswith("<line"):
+            return el.replace('y2="236"', f'y2="{236 - step}"')
+        v = float(y.group(1))
+        if 100 <= v < 170:
+            return ""  # the local model's row
+        if v >= 170:
+            el = re.sub(r' y="([\d.]+)"', lambda k: f' y="{float(k.group(1)) - step:g}"', el, count=1)
+        return el.replace(f">{CLOUD_ROW}<", f">{label}<")
+
+    svg = _ELEMENT.sub(move, svg)
+    return svg.replace('viewBox="0 0 680 248"', f'viewBox="0 0 680 {248 - step}"', 1)
+
+
+def unnamed(page: str) -> str:
+    """The product's Scoreboard page with the Claude Opus 5.5 results only and no language model named."""
+    for old, new in CLOUD_ONLY:
+        if old not in page:
+            raise ValueError(f"the Scoreboard page no longer carries {old[:60]!r}: update CLOUD_ONLY")
+        page = page.replace(old, new)
+    page = re.sub(r"<li>On the local model, with nothing leaving the bank:.*?</li>", "", page, flags=re.S)
+    return re.sub(r'<svg class="chart".*?</svg>', lambda m: _cloud_chart(m.group(0)), page, flags=re.S)
+
+
 def render_scoreboard(ai: str | None = None) -> str:
     """The product's Scoreboard page as a public page (Tasks 1 to 3 and 7 of the 30 Nov ask). The product writes the
     page; this adds only what a public address needs, each from the register: its title, description, canonical and
     social tags, the BreadcrumbList, the site's four header entries, and, under each AI's purpose line, its use page and
     the Treasury Suite hub. `ai` moves the radio group's `checked` to that AI, so a shared address opens on it."""
     t = page_copy.text
-    page = SCOREBOARD_ASSET.read_text(encoding="utf-8")
+    page = unnamed(SCOREBOARD_ASSET.read_text(encoding="utf-8"))
     path = SCOREBOARD if ai is None else f"{SCOREBOARD}/{ai}"
     if ai is not None:
         page = page.replace(" checked>", ">", 1)
