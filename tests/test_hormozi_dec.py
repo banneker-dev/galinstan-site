@@ -83,3 +83,11 @@ class SpotScopingReverted(unittest.TestCase):
         self.assertNotIn("repeat", t("pl-1"))
         self.assertNotIn("pl-2", {l.id for l in build.page_copy.LINES})
 
+
+
+class SiteDiscipline(unittest.TestCase):
+    def test_a_page_that_does_not_end_at_the_pipeline_fails(self):
+        bad = '<main><p class="cta"><a href="/privacy">Privacy</a></p><footer></footer></main>'
+        good = '<main><p class="cta"><a href="mailto:partners@galinstan.ai?subject=x">Request</a></p><footer>'
+        self.assertTrue(guards.pages_end_at_a_pipeline_step([("x.html", bad)]))
+        self.assertEqual(guards.pages_end_at_a_pipeline_step([("x.html", good)]), [])

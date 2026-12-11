@@ -527,6 +527,23 @@ def scoreboard_pages(pages=None) -> list[str]:
     return failures
 
 
+def pages_end_at_a_pipeline_step(pages=None) -> list[str]:
+    """Recommendation 20 (Spot, 2026-12-11): every content page ends at a pipeline step, the reading or the demo request,
+    and the home figure line is bold. Fine print stays in Method blocks: that half is a reading check in RELEASE.md."""
+    failures = []
+    for name, text in pages if pages is not None else _pages():
+        if not name.endswith(".html") or name in ("privacy.html", "404.html"):
+            continue
+        main = text.split("<main", 1)[-1].split("<footer>", 1)[0]
+        ctas = re.findall(r'<p class="cta">(.*?)</p>', main, re.S)
+        if not ctas or "mailto:" not in ctas[-1]:
+            failures.append(f"{name}: does not end at the reading or the demo request")
+    home = dict(pages if pages is not None else _pages()).get("us-banks.html", "")
+    if home and f"<strong>{page_copy.text('hz-w3')}</strong>" not in _html.unescape(home):
+        failures.append("us-banks.html: the figure line is not bold")
+    return failures
+
+
 def founding_line_is_current(today: str | None = None) -> list[str]:
     """W10 publishes only while founding slots remain open, and closes on 31 March 2027 at the latest."""
     import datetime
@@ -552,6 +569,7 @@ ALWAYS = {
     "demo pages fetch nothing": demo_pages_fetch_nothing,
     "scoreboard pages": scoreboard_pages,
     "founding line is current": founding_line_is_current,
+    "pages end at a pipeline step": pages_end_at_a_pipeline_step,
 }
 
 PRODUCTION_ONLY = {"publication gate": publication_gate}

@@ -17,6 +17,13 @@ Tags are date based: `site-2026.09.1`, then `.2`, `.3` within the month.
    a build-time guard cannot see what the edge injects afterwards. It also checks the root's
    redirect (`functions/index.js`, which `pages deploy` publishes beside `public/`) and the 301s.
 
+## Site discipline, every release (recommendation 20, 2026-12-11)
+
+- [ ] Figures in bold. The home figure line is checked by the guard `pages end at a pipeline step`.
+- [ ] Fine print only in the Scoreboard's Method blocks: no methodology, disclaimer or test scoping in marketing copy.
+  Read the diff of `src/page_copy.py` for it; a line that needs fine print to be true goes back to Antwain.
+- [ ] Every page ends at a pipeline step, the reading or the demo request. Checked by the same guard.
+
 ## Before the first release can happen
 
 | # | Outstanding | Whose |
