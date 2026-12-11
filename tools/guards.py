@@ -189,6 +189,8 @@ def page_prose_comes_from_the_register(pages=None) -> list[str]:
 
     failures = []
     for name, text in pages if pages is not None else _pages():
+        if name.startswith("proof/"):  # the product's proof sheets (build.PROOF_SHEETS); every other guard reads them
+            continue
         parser = _Prose()
         parser.feed(text)
         for node in parser.found:
@@ -525,6 +527,16 @@ def scoreboard_pages(pages=None) -> list[str]:
     return failures
 
 
+def founding_line_is_current(today: str | None = None) -> list[str]:
+    """W10 publishes only while founding slots remain open, and closes on 31 March 2027 at the latest."""
+    import datetime
+
+    today = today or datetime.date.today().isoformat()
+    if build.FOUNDING_SLOTS_OPEN and today > build.FOUNDING_CLOSES:
+        return [f"W10 (pl-3) is still published after {build.FOUNDING_CLOSES}: set build.FOUNDING_SLOTS_OPEN = False"]
+    return []
+
+
 ALWAYS = {
     "no external references": no_external_references,
     "no dashes as punctuation": no_dashes_as_punctuation,
@@ -539,6 +551,7 @@ ALWAYS = {
     "no method terms": no_method_terms,
     "demo pages fetch nothing": demo_pages_fetch_nothing,
     "scoreboard pages": scoreboard_pages,
+    "founding line is current": founding_line_is_current,
 }
 
 PRODUCTION_ONLY = {"publication gate": publication_gate}
