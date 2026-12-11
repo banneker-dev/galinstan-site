@@ -931,10 +931,11 @@ class Ask188LinesStayOff(unittest.TestCase):
         # are off the page.
         # D224, Antwain 2026-12-09: the saving is FAYE's first highlight.
         # D227, Antwain 2026-12-10: no "error" on the public page; performance is closeness to actual.
-        # D232, Antwain 2026-12-11: FAYE leads with its 2026 result; the 2023 to 2025 result stays, dated.
-        self.assertIn("On 2026 quarters it had never seen, FAYE&#x27;s refined form landed 13.8 percent closer to what "
-                      "banks actually paid than holding last quarter&#x27;s rate: $16.8 million a year per product.", board)
-        self.assertIn("From 2023 to 2025, FAYE&#x27;s funding cost forecasts landed 21 percent closer", board)
+        # D238, Antwain 2026-12-11: Spot's scoping reverted; FAYE shows its 10 Dec lines again, undated.
+        self.assertIn("Against holding last quarter&#x27;s rate, FAYE&#x27;s funding cost forecasts landed 21 percent closer "
+                      "to what banks actually paid: $49.3 million a year per product.", board)
+        self.assertIn("FAYE came in closer at every bank tier, from GSIBs to regional banks.", board)
+        self.assertNotIn("On 2026 quarters", board)
         for page in [ROOT / "public" / "scoreboard.html", *sorted((ROOT / "public" / "scoreboard").glob("*.html"))]:
             text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page.read_text(encoding="utf-8"), flags=re.S | re.I)
             text = re.sub(r"<[^>]+>", " ", text)
