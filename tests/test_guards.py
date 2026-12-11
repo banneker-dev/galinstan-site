@@ -466,13 +466,16 @@ class RegionFunnels(unittest.TestCase):
         self.assertIn('name="description" content="Evidence a supervisor can repeat. One calculation for the bank and the '
                       'supervisor, so the examination starts from one set of numbers."', build.render_page("/regulators"))
 
-    def test_cole_and_stella_are_retired_to_the_scoreboard(self):
+    def test_cole_is_retired_and_stella_is_served_again(self):
         redirects = build.render_redirects()
-        for ai in ("cole", "stella"):
-            self.assertIn(f"/scoreboard/{ai} /scoreboard 301", redirects)
-            self.assertNotIn(ai, build.scoreboard_ais())
-            self.assertNotIn(f"scoreboard/{ai}.html", build.ALLOWLIST)
-            self.assertNotIn(f"/scoreboard/{ai}", build.SITEMAP)
+        self.assertIn("/scoreboard/cole /scoreboard 301", redirects)
+        self.assertNotIn("cole", build.scoreboard_ais())
+        self.assertNotIn("scoreboard/cole.html", build.ALLOWLIST)
+        self.assertNotIn("/scoreboard/cole", build.SITEMAP)
+        # D232 (Antwain, 2026-12-11): STELLA is public again, for $50 to $100 billion banks.
+        self.assertNotIn("/scoreboard/stella ", redirects)
+        self.assertIn("stella", build.scoreboard_ais())
+        self.assertIn("scoreboard/stella.html", build.ALLOWLIST)
 
     def test_no_redirect_shadows_a_served_page(self):
         served = {"/" + name.removesuffix(".html") for name in build.ALLOWLIST if name.endswith(".html")}
@@ -928,11 +931,13 @@ class Ask188LinesStayOff(unittest.TestCase):
         # are off the page.
         # D224, Antwain 2026-12-09: the saving is FAYE's first highlight.
         # D227, Antwain 2026-12-10: no "error" on the public page; performance is closeness to actual.
-        self.assertIn("Against holding last quarter&#x27;s rate, FAYE&#x27;s funding cost forecasts landed 21 percent "
-                      "closer to what banks actually paid: $49.3 million a year per product.", board)
+        # D232, Antwain 2026-12-11: FAYE leads with its 2026 result; the 2023 to 2025 result stays, dated.
+        self.assertIn("On 2026 quarters it had never seen, FAYE&#x27;s refined form landed 13.8 percent closer to what "
+                      "banks actually paid than holding last quarter&#x27;s rate: $16.8 million a year per product.", board)
+        self.assertIn("From 2023 to 2025, FAYE&#x27;s funding cost forecasts landed 21 percent closer", board)
         for page in [ROOT / "public" / "scoreboard.html", *sorted((ROOT / "public" / "scoreboard").glob("*.html"))]:
             text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page.read_text(encoding="utf-8"), flags=re.S | re.I)
             text = re.sub(r"<[^>]+>", " ", text)
             self.assertIsNone(re.search(r"\berrors?\b", text, re.I), f"{page.name}: \"error\" in visible text (D227)")
-        for gone in ('id="p-cole"', 'id="p-stella"', "COLE saved", "STELLA saved"):
+        for gone in ('id="p-cole"', "COLE saved", "STELLA saved"):
             self.assertNotIn(gone, board)
