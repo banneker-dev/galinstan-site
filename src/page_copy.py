@@ -700,10 +700,10 @@ LINES += HORMOZI_EU
 # The Hormozi web copy of 2026-12-11 (W1 to W14, R1 to R7). W1 is `h-us-h1`; W12 and W14 are `sb-intro` and the
 # Regulators line, kept as live.
 HORMOZI_DEC = [
-    Line(id="hz-w2", status=APPROVED, approved_on="2026-12-11", text='Galinstan reads your liquidity position from your own data, prices what the buffer leaves behind, and shows the evidence an examiner can repeat.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W2."),
-    Line(id="hz-w3", status=APPROVED, approved_on="2026-12-11", text="From 2023 to 2025, on 25 banks' public filings, quarters the model never saw, FAYE's funding cost forecasts landed $49.3 million a year per product closer to what banks actually paid.",
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W3."),
+    Line(id="hz-w2", status=APPROVED, approved_on="2026-12-11", text='Galinstan reads your liquidity position from your own data, prices what the buffer leaves behind.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W2. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
+    Line(id="hz-w3", status=APPROVED, approved_on="2026-12-11", text="FAYE's funding cost forecasts landed $49.3 million a year per product closer to what banks actually paid.",
+         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W3. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
     Line(id="hz-w4", status=APPROVED, approved_on="2026-12-11", text='You send two files. We pull everything public.',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W4."),
     Line(id="hz-w5", status=APPROVED, approved_on="2026-12-11", text='First results in week 1. The full answer in 90 days.',
@@ -722,10 +722,8 @@ HORMOZI_DEC = [
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line R3."),
     Line(id="pl-h", status=APPROVED, approved_on="2026-12-11", text='The 90 Day Yield Finder for Community Banks',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W7."),
-    Line(id="pl-1", status=APPROVED, approved_on="2026-12-11", text='A 90 day pilot on your own data. Week 1: your holdings tied to your Call Report and your liquidity read from public filings. Day 45: deposit pricing on your own deposit costs. Day 90: the yield found, with the evidence to repeat every figure.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W8."),
-    Line(id="pl-2", status=APPROVED, approved_on="2026-12-11", text='Every figure in the pilot pack carries its evidence. Your team, or your examiner, can repeat the run with one command.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W9."),
+    Line(id="pl-1", status=APPROVED, approved_on="2026-12-11", text='A 90 day pilot on your own data. Week 1: your holdings tied to your Call Report and your liquidity read from public filings. Day 45: deposit pricing on your own deposit costs. Day 90: the yield found.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W8. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
     Line(id="pl-3", status=APPROVED, approved_on="2026-12-11", text='Five founding pilots. Each one is delivered by the founder, so five is the cap.',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W10."),
     Line(id="pl-4", status=APPROVED, approved_on="2026-12-11", text='Deployment runs where you choose: on bank hardware, in your cloud, or in a hosted tenant. Nothing leaves your walls unless you send it.',

@@ -821,7 +821,7 @@ FOUNDING_CLOSES = "2027-03-31"
 
 def _pilot() -> str:
     t = page_copy.text
-    keys = ("pl-1", "pl-2", *(("pl-3",) if FOUNDING_SLOTS_OPEN else ()), "pl-4")
+    keys = ("pl-1", *(("pl-3",) if FOUNDING_SLOTS_OPEN else ()), "pl-4")
     paras = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in keys)
     return f'      <section class="proof pilot">\n        <h2>{_markup(t("pl-h"))}</h2>\n{paras}      </section>\n'
 

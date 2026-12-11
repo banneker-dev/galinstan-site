@@ -2,6 +2,10 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.19] — Key insights restored (galinstan v1.183.0, D238)
+
+- Spot's scoping feedback reverted at Antwain's word: FAYE's tab shows his 10 Dec lines (21 percent and $49.3 million closer, most when rates moved, closer at every bank tier); STELLA's lead drops its test period; the home proof line W3 drops its period; W2 and W8 drop their repeat-the-evidence clauses; W9 is removed.
+
 ## [site-2026.12.18] — the proof pages retired
 
 - The proof sheets `/proof/faye` and `/proof/stella` and their Scoreboard links (W13) are removed: the website is for
