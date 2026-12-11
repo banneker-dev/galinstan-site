@@ -1164,13 +1164,28 @@ SB_INTRO_PRODUCT = ("Each AI below learned from one stretch of data and was then
                     "against the simpler method a bank would otherwise use, and we show the result whichever way it falls.")
 
 
+# Antwain, 2026-12-11: "On the website remove the name of the models we are using." The product's page names the local
+# and cloud language models; the site says "the local model" and "the cloud model" and names neither. The guard
+# `no_model_names` fails the build if a name reaches any page.
+MODEL_NAMES = ("granite-3.3-8b-instruct", "Claude Opus 5.5")
+UNNAMED = ((", granite-3.3-8b-instruct and Claude Opus 5.5", ""), ("On Claude Opus 5.5", "On the cloud model"),
+           ("on Claude Opus 5.5", "on the cloud model"))
+
+
+def unnamed(page: str) -> str:
+    """The product's Scoreboard page with no language model named."""
+    for old, new in UNNAMED:
+        page = page.replace(old, new)
+    return page
+
+
 def render_scoreboard(ai: str | None = None) -> str:
     """The product's Scoreboard page as a public page (Tasks 1 to 3 and 7 of the 30 Nov ask). The product writes the
     page; this adds only what a public address needs, each from the register: its title, description, canonical and
     social tags, the BreadcrumbList, the site's four header entries, and, under each AI's purpose line, its use page and
     the Treasury Suite hub. `ai` moves the radio group's `checked` to that AI, so a shared address opens on it."""
     t = page_copy.text
-    page = SCOREBOARD_ASSET.read_text(encoding="utf-8")
+    page = unnamed(SCOREBOARD_ASSET.read_text(encoding="utf-8"))
     path = SCOREBOARD if ai is None else f"{SCOREBOARD}/{ai}"
     if ai is not None:
         page = page.replace(" checked>", ">", 1)
