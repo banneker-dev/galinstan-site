@@ -35,7 +35,7 @@ class HormoziDecember(unittest.TestCase):
 
     def test_the_treasury_suite_carries_the_pilot_block(self):
         page = build.render_page(build.TS)
-        for k in ("pl-h", "pl-1", "pl-2", "pl-3", "pl-4"):
+        for k in ("pl-h", "pl-1", "pl-3", "pl-4"):
             self.assertIn(t(k), page, k)
         self.assertNotIn("$", page.split("<main>")[1].split("<footer>")[0])  # no price on the site
 
@@ -59,3 +59,15 @@ class HormoziDecember(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SpotScopingReverted(unittest.TestCase):
+    """D238: the site shows insight, not statements. No test period on W3; no repeat-the-evidence clauses."""
+
+    def test_no_scoping_on_the_home_and_pilot_lines(self):
+        t = build.page_copy.text
+        self.assertFalse(t("hz-w3").startswith("From 2023"))
+        self.assertNotIn("examiner", t("hz-w2"))
+        self.assertNotIn("repeat", t("pl-1"))
+        self.assertNotIn("pl-2", {l.id for l in build.page_copy.LINES})
+
