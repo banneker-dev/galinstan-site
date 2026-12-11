@@ -2,6 +2,15 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.15] — partners@galinstan.ai
+
+Cowork's ask 204 (Round 290): galinstan.ai is now a mail domain of the Workspace, with SPF, DKIM and DMARC passing, so the
+address Antwain set on 2026-09-22 "until a galinstan.ai address exists" moves to it.
+
+### Changed
+- `partners@galinstan.ai` replaces `partners@banneker.net` in the demo links, the footer contact, the privacy page's
+  data controller line and both product brief PDFs. The same mailbox. Subjects and every other string are unchanged.
+
 ## [site-2026.12.14] — Nine website improvements
 
 Antwain approved items 1 to 6 and 8 to 10 of `CODY_PROPOSAL_WEBSITE_TEN_IMPROVEMENTS_2026-12-10.md` on 2026-12-10, and
