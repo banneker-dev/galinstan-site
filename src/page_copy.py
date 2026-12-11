@@ -491,7 +491,8 @@ REGION = [
 # --------------------------------------------------------------------------------------
 
 HORMOZI = [
-    Line(id="h-us-h1", status=APPROVED, approved_on="2026-12-11", text="Find the yield your liquidity is leaving behind.", note="Line W1, approved by Antwain 2026-12-11 (CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md), verbatim. Was the 28 Nov headline, which h-us-desc keeps."),
+    Line(id="h-us-h1", status=APPROVED, approved_on="2026-12-11", text='Your liquidity is earning less than it should.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N1."),
     Line(id="h-us-desc", status=APPROVED, approved_on="2026-11-28", text="Find the yield your liquidity is leaving behind, in 90 days, on your own data.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 1, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md). Its Description line."),
     Line(id="h-us-1", status=APPROVED, approved_on="2026-11-28", text="We find the yield your liquidity is leaving behind. Galinstan is built for treasury and resilience teams at US banks subject to a liquidity coverage requirement, including institutions in scope of the Federal Reserve LCR rule, Regulation WW. We choose the position, not only report it: which assets to hold, which to release, and what the surplus is costing.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 1, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-us-2", status=APPROVED, approved_on="2026-11-28", text="We prove it on your data, in 90 days. A pilot runs beside your current process, on your own positions, against success criteria we agree before it starts. The bar is set before day one, and the pilot converts only if the bar is met.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 1, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
@@ -529,8 +530,10 @@ HORMOZI = [
     Line(id="h-dep-5", status=APPROVED, approved_on="2026-11-28", text="Escrow and exit. Every release is built to be deposited: source, bundle, and checksums as one versioned artefact. We agree escrow and exit terms in the contract, not by pointing at a policy page.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 5, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-dep-6", status=APPROVED, approved_on="2026-11-28", text="Who does what. We follow a shared responsibility model, as cloud providers do. We are responsible for the correctness of the evidence: the regulatory parameters read from the primary text, the calculations, the reconciliations to what you report, and the signed software that produces them, each with evidence your reviewer can repeat. You are responsible for the perimeter it runs in, the data you give it, and the decisions and submissions you make on it. Calibration and updates are shared: we supply them, and you approve and install them. Together, the two complete the steps each regulation asks for.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 5, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-fed-desc", status=APPROVED, approved_on="2026-12-04", text="Evidence a supervisor can repeat. One calculation for the bank and the supervisor, so the examination starts from one set of numbers.", note="Spot's CODY_ASK_SEO_TITLES_2026-12-04.md, line 3, verbatim. Antwain, 2026-12-04: lines 1 to 3 approved."),
-    Line(id="h-fed-h1", status=APPROVED, approved_on="2026-12-04", text="Evidence a supervisor can repeat.", note="Spot's CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md, line 4, verbatim. Antwain, 2026-12-04: lines 1 to 5 approved as proposed."),
-    Line(id="h-fed-1", status=APPROVED, approved_on="2026-12-10", text="We build rules-based software for supervision. The supervisory calculation uses no AI: every figure traces to its source, and a reviewer can repeat the run from the evidence. Where AI helps, in reading examination documents, it is measured on the AI Scoreboard before anyone relies on it.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 6, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
+    Line(id="h-fed-h1", status=APPROVED, approved_on="2026-12-11", text='One calculation. Both sides of the examination.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N19."),
+    Line(id="h-fed-1", status=APPROVED, approved_on="2026-12-11", text="The bank produces the evidence. The supervisor repeats the run. Same numbers, no argument about whose spreadsheet is right.",
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N20, the lead line it replaces."),
     Line(id="h-fed-2", status=APPROVED, approved_on="2026-11-28", text="We build for the work regulators actually buy: supervision data, examination document intelligence, enterprise AI model management, and program management, with an audit trail at the end.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 6, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-fed-3", status=APPROVED, approved_on="2026-12-04", text="The same calculation serves both sides of the examination. A bank produces the evidence from its positions, and a supervisor repeats the run from that evidence, so both sides work from one set of numbers, not two.", note="Spot's CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md, line 5, verbatim. Antwain, 2026-12-04: lines 1 to 5 approved as proposed."),
     Line(id="h-fed-4", status=APPROVED, approved_on="2026-11-28", text="We build on FedRAMP authorized cloud services only, in the agency cloud, with data held in the United States and encrypted with FIPS validated modules.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 6, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
@@ -549,7 +552,8 @@ HORMOZI = [
     Line(id="h-irr-4", status=APPROVED, approved_on="2026-12-10", text="We name the assumptions: deposit beta, decay, and prepayment, each version recorded, with a rationale per row, and tested against the bank's own history.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 8, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-irr-5", status=APPROVED, approved_on="2026-11-28", text="We benchmark against the OCC Interest Rate Risk Statistics Report peer bands, so a board limit is set against peers, not in isolation.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 8, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-irr-6", status=APPROVED, approved_on="2026-11-28", text="Pilot proof is measured, not promised: time to net interest income and economic value under shocks, breaches against board limits, and staff time per ALCO cycle.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 8, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
-    Line(id="h-dp-h1", status=APPROVED, approved_on="2026-11-28", text="Price deposits by their full cost, and keep the yield the difference buys.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 9, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
+    Line(id="h-dp-h1", status=APPROVED, approved_on="2026-12-11", text='Stop pricing deposits off last quarter. Price them off your customers.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N16."),
     Line(id="h-dp-1", status=APPROVED, approved_on="2026-12-10", text="Deposit pricing is the direct profit and loss use in the Treasury Suite, and it starts from the same deposit data as liquidity.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 9, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-dp-2", status=APPROVED, approved_on="2026-11-28", text="We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 9, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
     Line(id="h-dp-3", status=APPROVED, approved_on="2026-11-28", text="We show uninsured concentration and large depositor exposure, so a funding decision does not hide a concentration risk.", note="Spot's GALINSTAN_WEBSITE_HORMOZI_EVALUATION_2026-11-28.md, page 9, verbatim. Antwain, 2026-11-28: 'Approve Hormozi website copy, send to Cody' (CODY_SYNC_UPDATE_4_2026-11-28.md)."),
@@ -660,7 +664,8 @@ SCOREBOARD = [
     Line(id="sb-purpose-elena", status=APPROVED, approved_on="2026-11-29", note=_SBP, text="ELENA answers questions over exam documents, with the passages it cites, so each answer can be checked against the document itself."),
     Line(id="sb-purpose-grace", status=APPROVED, approved_on="2026-11-29", note=_SBP, text="GRACE checks that drafted text is backed by its citations, with a human sample review, and keeps the inventory of every AI projection model in the suite."),
     Line(id="sb-purpose-clara", status=APPROVED, approved_on="2026-12-10", note=_SBP, text="CLARA tests controls from the RCSA library, the bank's own list of risks and controls, defines test procedures, scopes evidence, tracks remediation, and reports control health on a routine cycle."),
-    Line(id="sb-intro", status=APPROVED, approved_on="2026-11-29", note="The product's sbv-intro line, the page's opening (D203), approved on Antwain's word 2026-11-29; the Scoreboard's description.", text="Each AI below learned from one stretch of data and was then tested on a stretch it had never seen. We set it against the simpler method a bank would otherwise use, and we show the result whichever way it falls."),
+    Line(id="sb-intro", status=APPROVED, approved_on="2026-12-11", text='What we measured, on data the models had never seen.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N14."),
     Line(id="sb-see-measurement", status=APPROVED, approved_on="2026-11-30", note=_SB + " Task 6.", text="See the measurement in practice"),
     Line(id="sb-see-our-ai", status=APPROVED, approved_on="2026-11-30", note=_SB + " Task 6.", text="See how our AI performs"),
     # Task 7's focus titles, verbatim. FAYE's ("measured against the static model") and the Scoreboard's ("and the cloud
@@ -700,16 +705,16 @@ LINES += HORMOZI_EU
 # The Hormozi web copy of 2026-12-11 (W1 to W14, R1 to R7). W1 is `h-us-h1`; W12 and W14 are `sb-intro` and the
 # Regulators line, kept as live.
 HORMOZI_DEC = [
-    Line(id="hz-w2", status=APPROVED, approved_on="2026-12-11", text='Galinstan reads your liquidity position from your own data, prices what the buffer leaves behind.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W2. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
-    Line(id="hz-w3", status=APPROVED, approved_on="2026-12-11", text="FAYE's funding cost forecasts landed $49.3 million a year per product closer to what banks actually paid.",
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W3. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
-    Line(id="hz-w4", status=APPROVED, approved_on="2026-12-11", text='You send two files. We pull everything public.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W4."),
+    Line(id="hz-w2", status=APPROVED, approved_on="2026-12-11", text='Galinstan shows you the number, on your own data, in 90 days.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N2."),
+    Line(id="hz-w3", status=APPROVED, approved_on="2026-12-11", text='FAYE landed $49.3 million a year per product closer to what banks actually paid.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N6 (as amended by Antwain)."),
+    Line(id="hz-w4", status=APPROVED, approved_on="2026-12-11", text='Two files from you. First results in week 1.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N7."),
     Line(id="hz-w5", status=APPROVED, approved_on="2026-12-11", text='First results in week 1. The full answer in 90 days.',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W5."),
-    Line(id="hz-w6", status=APPROVED, approved_on="2026-12-11", text='Request your reading',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W6."),
+    Line(id="hz-w6", status=APPROVED, approved_on="2026-12-11", text='Request your reading. Your bank, read from its own Call Report, back within two business days.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N8."),
     Line(id="rd-h", status=APPROVED, approved_on="2026-12-11", text='Your bank, read from its own Call Report',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line R1."),
     Line(id="rd-1", status=APPROVED, approved_on="2026-12-11", text="Send us your bank's name. We send back one page: what your cash and securities earned each quarter, and how FAYE's deposit pricing would have done on your own deposit costs.",
@@ -722,17 +727,38 @@ HORMOZI_DEC = [
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line R3."),
     Line(id="pl-h", status=APPROVED, approved_on="2026-12-11", text='The 90 Day Yield Finder for Community Banks',
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W7."),
-    Line(id="pl-1", status=APPROVED, approved_on="2026-12-11", text='A 90 day pilot on your own data. Week 1: your holdings tied to your Call Report and your liquidity read from public filings. Day 45: deposit pricing on your own deposit costs. Day 90: the yield found.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W8. Reverted by Antwain 2026-12-11 (D238 in the product repo): Spot's scoping feedback removed; results are highlights, not statements."),
-    Line(id="pl-3", status=APPROVED, approved_on="2026-12-11", text='Five founding pilots. Each one is delivered by the founder, so five is the cap.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W10."),
-    Line(id="pl-4", status=APPROVED, approved_on="2026-12-11", text='Deployment runs where you choose: on bank hardware, in your cloud, or in a hosted tenant. Nothing leaves your walls unless you send it.',
-         note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Line W11."),
+    Line(id="pl-1", status=APPROVED, approved_on="2026-12-11", text='Week 1, your liquidity read. Day 45, your deposit pricing. Day 90, the yield found, and the evidence to keep it.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N10."),
+    Line(id="pl-3", status=APPROVED, approved_on="2026-12-11", text='Five founding pilots. Each one delivered by the founder, so five is the cap.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N11."),
+    Line(id="pl-4", status=APPROVED, approved_on="2026-12-11", text='Runs on your hardware, your cloud, or a hosted tenant. Your data stays where you put it.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N12."),
     Line(id="rd-target", status=APPROVED, approved_on="2026-12-11", text="partners@galinstan.ai",
          mail_subject="Galinstan Call Report reading", mail_body="Bank name:",
          note="Approved by Antwain 2026-12-11, CODY_ASK_HORMOZI_WEB_COPY_2026-12-11.md (from HORMOZI_ROADMAP_FEEDBACK_AND_WEB_COPY_2026-12-11.md, amended), verbatim. Lines R4 (subject) and R5 (body); the address is cta-demo-target's."),
 ]
 LINES += HORMOZI_DEC
+
+# Web copy V2 (2026-12-11, N1 to N21). N1, N2, N6 to N8, N10 to N12, N14, N16 and N19 replace the text of existing ids.
+V2 = [
+    Line(id="n3", status=APPROVED, approved_on="2026-12-11", text='See what your buffer earns today, and what it could earn inside your own limits.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N3."),
+    Line(id="n4", status=APPROVED, approved_on="2026-12-11", text="Price deposits against what your customers actually do, not last quarter's rate.",
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N4."),
+    Line(id="n5", status=APPROVED, approved_on="2026-12-11", text='Walk into your exam with evidence your examiner can repeat.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N5."),
+    Line(id="n13", status=APPROVED, approved_on="2026-12-11", text='Start with your own numbers. Request your reading.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N13."),
+    Line(id="n15", status=APPROVED, approved_on="2026-12-11", text='Want this measurement run on your own data? Request your reading.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N15."),
+    Line(id="n17", status=APPROVED, approved_on="2026-12-11", text='FAYE projects what each deposit segment does when rates move, so you pay for the funding you keep.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N17."),
+    Line(id="n18", status=APPROVED, approved_on="2026-12-11", text='See it on your own deposit costs. Request your reading.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N18."),
+    Line(id="n21", status=APPROVED, approved_on="2026-12-11", text='Banks: start with your own numbers. Request your reading.',
+         note="Approved by Antwain 2026-12-11, CODY_ASK_WEB_COPY_V2_2026-12-11.md (from WEB_COPY_RECOMMENDATIONS_V2_2026-12-11.md), verbatim. Line N21."),
+]
+LINES += V2
 
 # Part of the approved `contact` string, kept separate because it is an attribute rather
 # than page text: the pre-filled subject that makes every enquiry self-attributing.
