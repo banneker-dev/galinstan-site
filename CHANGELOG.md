@@ -2,6 +2,29 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.14] — Nine website improvements
+
+Antwain approved items 1 to 6 and 8 to 10 of `CODY_PROPOSAL_WEBSITE_TEN_IMPROVEMENTS_2026-12-10.md` on 2026-12-10, and
+the new lines in session as written. Item 7 (an About page) was declined.
+
+### Added
+- The US and EU home pages: "Measured on data each AI never saw", FAYE, ELENA and CLARA results each linking to its
+  Scoreboard tab. A test fails the build if the Scoreboard stops showing those figures (item 1).
+- "Request a demo" on the Scoreboard pages, in the header and after each tab's method, and the site's G mark there (2).
+- Each Scoreboard tab's link preview is its own chart and first finding, made by `tools/make_og.py` (8).
+- On a phone the menu folds behind one Menu button and the hero is shorter, so the headline and first claim sit in the
+  first screen (10).
+
+### Changed
+- "the bank own" reads "the bank's own" on every page, the Scoreboard's CLARA line included (3).
+- The AI measurement page carries the Scoreboard's FAYE line in place of its exact dollar cost line (4).
+- The Regulators page says where AI is used and how it is checked, and has its own footer line (5).
+- The menu item is "AI Scoreboard" and the header reads "Galinstan" (6).
+- Every page title names the site and the title labels are in sentence case (8).
+- The Deposit pricing and AI measurement Questions ask what a buyer asks before a pilot; the four use pages no longer
+  open by repeating the home headline (9).
+- `assets/ai-scoreboard.html` regenerated from galinstan main plus banneker-dev/galinstan#252; both briefs reprinted.
+
 ## [site-2026.12.13] — Shorter Scoreboard chart titles
 
 ### Changed

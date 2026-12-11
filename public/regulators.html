@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Galinstan for Regulators</title>
+    <title>For regulators | Galinstan</title>
     <meta name="description" content="Evidence a supervisor can repeat. One calculation for the bank and the supervisor, so the examination starts from one set of numbers.">
     <link rel="canonical" href="https://galinstan.ai/regulators">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Galinstan">
-    <meta property="og:title" content="Galinstan for Regulators">
+    <meta property="og:title" content="For regulators | Galinstan">
     <meta property="og:description" content="Evidence a supervisor can repeat. One calculation for the bank and the supervisor, so the examination starts from one set of numbers.">
     <meta property="og:url" content="https://galinstan.ai/regulators">
     <meta property="og:image" content="https://galinstan.ai/hero-800.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="343">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Galinstan for Regulators">
+    <meta name="twitter:title" content="For regulators | Galinstan">
     <meta name="twitter:description" content="Evidence a supervisor can repeat. One calculation for the bank and the supervisor, so the examination starts from one set of numbers.">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Evidence a supervisor can repeat. One calculation for the bank and the supervisor, so the examination starts from one set of numbers.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}}]}</script>
     <style>
@@ -112,7 +112,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -162,11 +173,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -239,13 +253,14 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
   <body data-asset="regulators" data-asset-region="shared" data-page="/regulators">
     <header class="bar">
       <div class="bar-in">
-        <p class="wordmark"><a href="/"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
+        <p class="wordmark"><a href="/"><span class="wm">Galinstan</span></a></p>
+        <input type="checkbox" id="menu" class="menu-t"><label for="menu" class="menu-l">Menu</label>
         <div class="mid">
         <nav class="aud">
           <a href="/us-banks" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/regulators">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/regulators">EU banks</a>
           <a href="/regulators" aria-current="true" data-asset="audience-regulators" data-event="audience_click" data-destination-page="/regulators" data-source-page="/regulators">Regulators</a>
-          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/regulators">Meet our AI</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/regulators">AI Scoreboard</a>
         </nav>
 
         </div>
@@ -255,7 +270,7 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
     <main>
       <h1>Evidence a supervisor can repeat.</h1>
       <div class="prose">
-      <p>We build rules-based software for supervision. The calculation uses no AI. Every figure traces to its source, and a reviewer can repeat the run from the evidence.</p>
+      <p>We build rules-based software for supervision. The supervisory calculation uses no AI: every figure traces to its source, and a reviewer can repeat the run from the evidence. Where AI helps, in reading examination documents, it is measured on the AI Scoreboard before anyone relies on it.</p>
       <p>We build for the work regulators actually buy: supervision data, examination document intelligence, <a href="/scoreboard" data-asset="to-scoreboard" data-event="page_link_click" data-destination-page="/scoreboard" data-source-page="/regulators" data-placement="inline">enterprise AI model management</a>, and program management, with an audit trail at the end.</p>
       <p>The same calculation serves both sides of the examination. A bank produces the evidence from its positions, and a supervisor repeats the run from that evidence, so both sides work from one set of numbers, not two.</p>
       <p>We build on FedRAMP authorized cloud services only, in the agency cloud, with data held in the United States and encrypted with FIPS validated modules.</p>
@@ -265,10 +280,10 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
         <a class="card" href="/us-banks" data-asset="to-us-track" data-event="page_link_click" data-destination-page="/us-banks" data-source-page="/regulators" data-placement="page-link">US banks</a>
         <a class="card" href="/us-banks/treasury-suite" data-asset="to-us-treasury-suite" data-event="page_link_click" data-destination-page="/us-banks/treasury-suite" data-source-page="/regulators" data-placement="page-link">Treasury Suite</a>
         <a class="card" href="/us-banks/ai-measurement" data-asset="to-us-ai-measurement" data-event="page_link_click" data-destination-page="/us-banks/ai-measurement" data-source-page="/regulators" data-placement="page-link">AI measurement</a>
-        <a class="card" href="/scoreboard" data-asset="to-scoreboard" data-event="page_link_click" data-destination-page="/scoreboard" data-source-page="/regulators" data-placement="page-link">Meet our AI</a>
+        <a class="card" href="/scoreboard" data-asset="to-scoreboard" data-event="page_link_click" data-destination-page="/scoreboard" data-source-page="/regulators" data-placement="page-link">AI Scoreboard</a>
       </div>
       <footer>
-        <p>Find the yield your liquidity is leaving behind.</p>
+        <p>Evidence a supervisor can repeat.</p>
         <p>Galinstan is a product of Banneker.</p>
         <p><a href="mailto:partners@banneker.net?subject=Galinstan%20enquiry%20via%20galinstan.ai">partners@banneker.net</a></p>
         <p><a href="/privacy">Privacy</a></p>

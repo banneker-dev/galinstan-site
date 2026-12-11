@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>See NII and EVE together, under the same shocks, from the same positions.</title>
+    <title>See NII and EVE together, under the same shocks, from the same positions. | Galinstan</title>
     <meta name="description" content="See NII and EVE together, under the same shocks, from the same positions.">
     <link rel="canonical" href="https://galinstan.ai/us-banks/interest-rate-risk">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Galinstan">
-    <meta property="og:title" content="See NII and EVE together, under the same shocks, from the same positions.">
+    <meta property="og:title" content="See NII and EVE together, under the same shocks, from the same positions. | Galinstan">
     <meta property="og:description" content="See NII and EVE together, under the same shocks, from the same positions.">
     <meta property="og:url" content="https://galinstan.ai/us-banks/interest-rate-risk">
     <meta property="og:image" content="https://galinstan.ai/hero-800.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="343">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="See NII and EVE together, under the same shocks, from the same positions.">
+    <meta name="twitter:title" content="See NII and EVE together, under the same shocks, from the same positions. | Galinstan">
     <meta name="twitter:description" content="See NII and EVE together, under the same shocks, from the same positions.">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"See NII and EVE together, under the same shocks, from the same positions.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"US banks","item":"https://galinstan.ai/us-banks"},{"@type":"ListItem","position":2,"name":"Treasury Suite","item":"https://galinstan.ai/us-banks/treasury-suite"},{"@type":"ListItem","position":3,"name":"See NII and EVE together, under the same shocks, from the same positions.","item":"https://galinstan.ai/us-banks/interest-rate-risk"}]}]}</script>
     <style>
@@ -112,7 +112,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -162,11 +173,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -239,13 +253,14 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
   <body data-asset="us-interest-rate-risk" data-asset-region="us" data-page="/us-banks/interest-rate-risk" data-region-served="us">
     <header class="bar">
       <div class="bar-in">
-        <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
+        <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan</span></a></p>
+        <input type="checkbox" id="menu" class="menu-t"><label for="menu" class="menu-l">Menu</label>
         <div class="mid">
         <nav class="aud">
           <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks/interest-rate-risk">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks/interest-rate-risk">EU banks</a>
           <a href="/regulators" data-asset="audience-regulators" data-event="audience_click" data-destination-page="/regulators" data-source-page="/us-banks/interest-rate-risk">Regulators</a>
-          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/interest-rate-risk">Meet our AI</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/interest-rate-risk">AI Scoreboard</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -260,10 +275,10 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
     <main>
       <h1>See NII and EVE together, under the same shocks, from the same positions.</h1>
       <div class="prose">
-      <p>Find the yield your liquidity is leaving behind, in 90 days, on your own data. Interest rate risk is the first Treasury Suite add on, and it starts from the same positions as liquidity.</p>
+      <p>Interest rate risk is the first Treasury Suite add on, and it starts from the same positions as liquidity.</p>
       <p>We simulate net interest income under shocks from minus 400 to plus 400 basis points, and economic value of equity under the same shocks, from the same positions.</p>
       <p>We optimize securities, funding mix, and hedges subject to both net interest income and economic value limits, so ALCO sees the trade off, not one limit at a time.</p>
-      <p>We name the assumptions: deposit beta, decay, and prepayment, each version recorded, with a rationale per row, and tested against the bank own history.</p>
+      <p>We name the assumptions: deposit beta, decay, and prepayment, each version recorded, with a rationale per row, and tested against the bank's own history.</p>
       <p>We benchmark against the OCC Interest Rate Risk Statistics Report peer bands, so a board limit is set against peers, not in isolation.</p>
       <p>Pilot proof is measured, not promised: time to net interest income and economic value under shocks, breaches against board limits, and staff time per ALCO cycle.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/interest-rate-risk">Request a demo</a></p>

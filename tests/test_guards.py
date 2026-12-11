@@ -10,6 +10,7 @@ ran."*
 """
 
 import dataclasses
+import html
 import pathlib
 import re
 import sys
@@ -449,7 +450,7 @@ class RegionFunnels(unittest.TestCase):
         self.assertIn("/regulators", build.SITEMAP)
         self.assertNotIn("/federal", build.SITEMAP)
         page = build.render_page("/regulators")
-        self.assertIn("<title>Galinstan for Regulators", page)
+        self.assertIn("<title>For regulators | Galinstan", page)
         self.assertIn("<h1>Evidence a supervisor can repeat.</h1>", page)
         paras = [page.index(page_copy.text(f"h-fed-{n}")[:40]) for n in (1, 2, 3, 4)]
         self.assertEqual(paras, sorted(paras))
@@ -502,7 +503,7 @@ class RegionFunnels(unittest.TestCase):
         self.assertIn(f'href="{build.US_BRIEF_PATH}"', page)
 
     def test_every_page_lists_the_four_header_entries_in_order(self):
-        # Meet our AI is the fourth (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO_2026-11-30.md, Task 3).
+        # AI Scoreboard (was Meet our AI) is the fourth (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO_2026-11-30.md, Task 3).
         for path in build.PAGE_LABELS:
             nav = re.search(r'<nav class="aud">(.*?)</nav>', self._page(path), re.S).group(1)
             self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/us-banks", "/eu-banks", "/regulators", "/scoreboard"], path)
@@ -712,7 +713,10 @@ class SocialAndStructuredDataOnEveryPage(unittest.TestCase):
             title = _html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
             self.assertEqual(_html.unescape(meta["og:title"]), title, path)
             self.assertEqual(meta["og:url"], f"{build.SITE_URL}{path}", path)
-            self.assertEqual(meta["og:image"], f"{build.SITE_URL}{build.OG_IMAGE[0]}", path)
+            # A Scoreboard tab's preview is its own chart (improvement 8, 2026-12-10); every other page shares the hero.
+            tab = re.fullmatch(r"/scoreboard/(\w+)", path)
+            image = f"/og/{tab.group(1)}.png" if tab else build.OG_IMAGE[0]
+            self.assertEqual(meta["og:image"], f"{build.SITE_URL}{image}", path)
             self.assertEqual(meta["twitter:card"], "summary_large_image", path)
             desc = re.search(r'<meta name="description" content="([^"]*)">', page)
             if desc:
@@ -814,7 +818,19 @@ class AssetLabels(unittest.TestCase):
         values = set()
         for path in build.PAGE_LABELS:
             values |= set(re.findall(r'data-placement="([^"]*)"', self._page(path)))
-        self.assertEqual(values, {"landing-card", "inline", "page-link", "footer", "proof-card"})
+        self.assertEqual(values, {"landing-card", "inline", "page-link", "footer", "proof-card", "scoreboard-proof"})
+
+    def test_the_landing_proof_matches_the_scoreboard(self):
+        # Website improvement 1 (2026-12-10): each figure on a landing's proof strip is one the Scoreboard shows. If a
+        # new run moves a figure, this fails until the line is approved again with the new figure.
+        board = html.unescape(re.sub(r"<[^>]+>", " ", (build.ASSETS / "ai-scoreboard.html").read_text(encoding="utf-8")))
+        board = re.sub(r"\s+", " ", board)
+        for ai, figures in {"faye": ("21 percent",), "elena": ("14 hours", "120 hours"),
+                            "clara": ("25 days", "74 days")}.items():
+            for figure in figures:
+                self.assertIn(figure, board, ai)
+            self.assertIn(f'href="/scoreboard/{ai}"', build.render_page(build.US_TRACK))
+            self.assertIn(f'href="/scoreboard/{ai}"', build.render_page(build.EU_TRACK))
 
     def test_parameters_name_addresses_and_tracks_only(self):
         values = set()
@@ -831,7 +847,7 @@ class DemoPages(unittest.TestCase):
         self.assertIn("/demo/ai-scoreboard /scoreboard 301", build.render_redirects())
         for path in ("/us-banks/treasury-suite", "/us-banks/ai-measurement", "/regulators"):
             self.assertIn('href="/scoreboard"', build.render_page(path))
-        self.assertIn("Meet our AI", build.render_page("/us-banks/treasury-suite"))
+        self.assertIn("AI Scoreboard", build.render_page("/us-banks/treasury-suite"))
 
     def test_one_address_per_ai_with_results_each_open_on_its_ai(self):
         ais = build.scoreboard_ais()
@@ -844,7 +860,7 @@ class DemoPages(unittest.TestCase):
             self.assertEqual(page.count(" checked>"), 1)
             self.assertIn(f'id="ai-{ai}" value="{ai}" checked>', page)
             self.assertIn(f'<link rel="canonical" href="https://galinstan.ai/scoreboard/{ai}">', page)
-            self.assertIn(page_copy.text(f"sb-purpose-{ai}"), page)
+            self.assertIn(html.escape(page_copy.text(f"sb-purpose-{ai}")), page)
         self.assertEqual(guards.scoreboard_pages(), [])
         self.assertEqual(guards.demo_pages_fetch_nothing(), [])
 

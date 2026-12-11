@@ -144,7 +144,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -194,11 +205,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -330,7 +344,7 @@ IL, AE, DEP = "/us-banks/intraday-liquidity", "/us-banks/audit-evidence", "/us-b
 # The AI Scoreboard (D196 in the product; Spot's ask of 29 Nov 2026, CODY_ASK_SCOREBOARD_PER_AI_RADIO_FOCUS): the product's
 # own page, written by `tools/scoreboard_suite.py` in the product repository and carried here as `assets/ai-scoreboard.html`.
 # Public since 30 Nov 2026 (CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO): served at /scoreboard and at one address per AI that
-# has results, each the same page focused on that AI, and reached from every page's header as Meet our AI. It keeps the
+# has results, each the same page focused on that AI, and reached from every page's header as AI Scoreboard. It keeps the
 # product's rule: nothing fetched, no exception, no script (`render_headers`, `guards.scoreboard_pages_fetch_nothing`).
 SCOREBOARD = "/scoreboard"
 SCOREBOARD_ASSET = ROOT / "assets" / "ai-scoreboard.html"
@@ -345,6 +359,11 @@ def _paras(key: str) -> tuple[str, ...]:
 # The 28 Nov 2026 pages (Spot's Hormozi copy, approved by Antwain; CODY_ASK_WEBSITE_HORMOZI_2026-11-28.md): each
 # names its headline, its paragraphs in order, the links its copy asks for (each a label and an address), and, where
 # the copy gives none, the headline as its description, as the US landing's description was until now.
+# Website improvement 9 (Antwain, 2026-12-10): the questions a buyer asks before a pilot, answered with what the
+# paragraphs above do not already say. They were the paragraphs again, word for word.
+BUYER_QUESTIONS = (("q-buy-1", "a-buy-1"), ("q-buy-2", "a-buy-2"), ("q-buy-3", "a-buy-3"))
+
+
 def _spec(key: str, title: str, links: tuple = (), nav: str | None = None, **extra) -> dict:
     desc = f"h-{key}-desc" if f"h-{key}-desc" in page_copy.BY_ID else f"h-{key}-h1"
     return {"key": key, "title": title, "h1": f"h-{key}-h1", "description": desc, "body": _paras(key), "links": links,
@@ -364,9 +383,9 @@ US_PAGES = {
     TS: _spec("ts", "h-ts-h1", (("link-meet-ai", SCOREBOARD), ("nav-1", IL), ("link-irr", IRR), ("link-dp", DP), ("link-rr", RR))),
     IRR: _spec("irr", "h-irr-h1", (("link-ts", TS), ("link-dp", DP)), card="cole"),
     DP: _spec("dp", "h-dp-h1", (("link-ts", TS), ("link-irr", IRR), ("link-rr", RR)), card="faye",
-              questions=(("q-dp-1", "h-dp-5"), ("q-dp-2", "h-dp-2"), ("q-dp-3", "h-dp-6"))),
+              questions=BUYER_QUESTIONS),
     AIM: _spec("aim", "h-aim-h1", (("link-meet-ai", SCOREBOARD), ("link-fed", FEDERAL), ("link-ts", TS)), card="grace",
-               questions=(("q-aim-1", "h-aim-3"), ("q-aim-2", "h-aim-1"), ("q-aim-3", "h-aim-4"))),
+               questions=BUYER_QUESTIONS),
     RR: _spec("rr", "h-rr-h1", (("link-ts", TS), ("nav-2", AE)), card="dana"),
 }
 LANDINGS = {
@@ -528,7 +547,7 @@ def _nav(current: str | None, pages: dict[str, str]) -> str:
 
 
 def _audiences(current: str | None) -> str:
-    """US banks, EU banks, Regulators, Meet our AI, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI; the fourth from
+    """US banks, EU banks, Regulators, AI Scoreboard, in that order, on every page (CODY_ASK_WEBSITE_HORMOZI; the fourth from
     CODY_ASK_SCOREBOARD_PUBLIC_LAYOUT_SEO, 30 Nov 2026)."""
     here = {"us": US_TRACK, "eu": EU_TRACK}.get(region_of(current), current)
     if current and current.startswith(SCOREBOARD):
@@ -543,8 +562,10 @@ def _audiences(current: str | None) -> str:
 def _wordmark() -> str:
     """The demo's masthead: the product name, then its product line in the accent. The ringed
     G before it is drawn by the stylesheet and hidden from screen readers (Antwain, 2026-10-22)."""
+    # Antwain, 2026-12-10, website improvement 6: "Galinstan" alone. "Liquidity" undersold a suite whose Scoreboard
+    # shows six AIs, most of them beyond liquidity. `wordmark-product` stays in the register for the briefs.
     t = page_copy.text
-    return f'<span class="wm">{_markup(t("wordmark"))} <span>{_markup(t("wordmark-product"))}</span></span>'
+    return f'<span class="wm">{_markup(t("wordmark"))}</span>'
 
 
 def _bar(current: str | None) -> str:
@@ -558,6 +579,7 @@ def _bar(current: str | None) -> str:
     return f"""    <header class="bar">
       <div class="bar-in">
         <p class="wordmark"><a href="{home}">{_wordmark()}</a></p>
+        <input type="checkbox" id="menu" class="menu-t"><label for="menu" class="menu-l">{_markup(page_copy.text("menu"))}</label>
         <div class="mid">
 {_audiences(current)}{_nav(current, pages)}{_region_change(current)}
         </div>
@@ -568,6 +590,18 @@ def _bar(current: str | None) -> str:
 
 # Section divider: a hairline with a cross at each end and the middle, like the marks on a
 # drawing. Drawn by the stylesheet, so it carries no text and fetches nothing.
+# Website improvement 1 (Antwain, 2026-12-10): the proof under each landing's opening, three Scoreboard results, each
+# linking to its tab. tests/test_guards.py fails the build if the Scoreboard stops showing these figures.
+PROOF = ("faye", "elena", "clara")
+
+
+def _proof(current: str) -> str:
+    t = page_copy.text
+    cards = "\n".join(f'        <a class="card proof" href="{SCOREBOARD}/{ai}"{_to_attrs(f"{SCOREBOARD}/{ai}", current, "scoreboard-proof")}>'
+                      f'{_markup(t(f"proof-{ai}"))}</a>' for ai in PROOF)
+    return f'      <h2 class="proof-h">{_markup(t("proof-h"))}</h2>\n      <nav class="cards">\n{cards}\n      </nav>\n'
+
+
 TICKS = '      <div class="ticks" aria-hidden="true"></div>\n'
 
 
@@ -585,8 +619,8 @@ def _cards(pages: dict[str, str], current: str) -> str:
 # The hero image, served from this site rather than an image host: it is two files in
 # the allowlist, like the brief, so it adds no third party. Two widths so a phone does not
 # download the desktop one: the 2000 is Antwain's WebP as he supplied it, the 800 a JPEG
-# made from it. Below 44rem the frame is 4:3 and the image is cropped to its height, so it
-# is drawn at about 1.75 times the frame's width, which is what `sizes` says. `alt=""` marks it decorative: a description a screen reader
+# made from it. Below 44rem the frame is 2:1 (improvement 10, 2026-12-10; it was 4:3) and the image is cropped to its height, so it
+# is drawn at about 1.2 times the frame's width, which is what `sizes` says. `alt=""` marks it decorative: a description a screen reader
 # reads aloud is copy, and none has been approved, so it says nothing rather than
 # something unapproved. Width and height are set so the page does not jump as it loads.
 HERO = ("hero-800.jpg", "hero-2000.webp")
@@ -599,15 +633,15 @@ FONTS = ("source-serif-4-600.woff2", "ibm-plex-mono-400.woff2")
 FONTS_DIR = pathlib.Path(__file__).resolve().parent / "assets" / "fonts"
 HERO_IMG = """\
       <figure class="art">
-        <img src="/hero-2000.webp" srcset="/hero-800.jpg 800w, /hero-2000.webp 2000w" sizes="(max-width: 44rem) 175vw, (max-width: 67rem) 100vw, 64rem" width="2000" height="857" alt="" fetchpriority="high">
+        <img src="/hero-2000.webp" srcset="/hero-800.jpg 800w, /hero-2000.webp 2000w" sizes="(max-width: 44rem) 120vw, (max-width: 67rem) 100vw, 64rem" width="2000" height="857" alt="" fetchpriority="high">
       </figure>
 """
 
 
-def _footer() -> str:
+def _footer(claim: str = "foot-claim") -> str:
     t = page_copy.text
     return f"""      <footer>
-        <p>{_markup(t("foot-claim"))}</p>
+        <p>{_markup(t(claim))}</p>
         <p>{_markup(t("entity"))}</p>
         <p>{_contact_link()}</p>
         <p><a href="/privacy">Privacy</a></p>
@@ -649,8 +683,14 @@ def render_structured_data(description: str = "meta-description", extra: tuple =
 OG_IMAGE = ("/hero-800.jpg", 800, 343)
 
 
-def render_social(title: str, canonical: str, description: str | None) -> str:
-    image, width, height = OG_IMAGE
+def branded(title: str) -> str:
+    """Every page title names the site (website improvement 8, Antwain, 2026-12-10): a headline used as a title gets
+    "| Galinstan" after it, so a browser tab or a search result says whose page it is."""
+    return title if "Galinstan" in title else f"{title} | Galinstan"
+
+
+def render_social(title: str, canonical: str, description: str | None, image: tuple = OG_IMAGE) -> str:
+    image, width, height = image
     tags = [("property", "og:type", "website"), ("property", "og:site_name", page_copy.text("wordmark")),
             ("property", "og:title", title), ("property", "og:url", f"{SITE_URL}{canonical}"),
             ("property", "og:image", f"{SITE_URL}{image}"),
@@ -751,23 +791,23 @@ def render_page(path: str) -> str:
     t = page_copy.text
     body = "\n".join(_linked(k, spec.get("inline"), path) for k in spec["body"])
     landing = path in (US_TRACK, EU_TRACK)
-    extra = ((HREFLANG if landing else "") + render_social(t(spec["title"]), path, t(spec["description"]))
+    extra = ((HREFLANG if landing else "") + render_social(branded(t(spec["title"])), path, t(spec["description"]))
              + render_structured_data(spec["description"], _ld_extra(path)))
     cards = (TICKS + _cards(US_NAV if path == US_TRACK else EU_NAV, path)) if landing else ""
     foot = ""
     if spec.get("footer_link"):
         nav_id, target = spec["footer_link"]
         foot = f'      <p class="foot-link"><a href="{target}"{_to_attrs(target, path, "footer")}>{_markup(t(nav_id))}</a></p>\n'
-    return f"""{_head(t(spec["title"]), path, t(spec["description"]), extra=extra)}
+    return f"""{_head(branded(t(spec["title"])), path, t(spec["description"]), extra=extra)}
   {_body(path)}
 {_bar(path)}
     <main>
       <h1>{_markup(t(spec["h1"]))}</h1>
-{HERO_IMG if landing else ""}{_card(spec.get("card"), path)}      <div class="prose">
+{HERO_IMG + _proof(path) if landing else ""}{_card(spec.get("card"), path)}      <div class="prose">
 {body}
 {_questions(spec)}      <p class="cta">{_mail_link("cta-demo-target", "cta-demo", _demo_attrs(path, "body"))}</p>
       </div>
-{_links(spec["links"], path)}{cards}{_brief_link(path)}{foot}{_footer()}
+{_links(spec["links"], path)}{cards}{_brief_link(path)}{foot}{_footer("foot-fed" if path == FEDERAL else "foot-claim")}
     </main>
 {REGION_SCRIPT}  </body>
 </html>
@@ -1038,7 +1078,15 @@ _SB_CSS = (".site{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;
            "border-bottom:1px solid var(--rule);font-size:.92em}.site a{color:var(--muted);text-decoration:none}"
            ".site a:hover,.site a[aria-current]{color:var(--fg)}.site a[aria-current]{font-weight:600}"
            ".site .home{color:var(--fg);font-weight:600;margin-right:12px}"
-           ".uses{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px}.uses a{color:var(--accent)}")
+           ".uses{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px}.uses a{color:var(--accent)}"
+           # Antwain, 2026-12-10, website improvement 2: the demo request on the Scoreboard, in the header and after each
+           # tab's method, as every other page carries it.
+           ".site .home{display:inline-flex;align-items:center;gap:8px}.site .home::before{content:\"G\" / \"\";"
+           "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;"
+           "border:1.5px solid var(--fg);border-radius:50%;font-family:Georgia,serif;font-size:14px;color:var(--accent)}"
+           ".site .demo{margin-left:auto}.pill{display:inline-block;padding:6px 14px;border:1px solid var(--accent);"
+           "border-radius:999px;color:var(--accent);text-decoration:none;font-weight:600}"
+           ".pill:hover{background:var(--accent);color:#fff}.cta{margin:18px 0 4px}")
 
 
 def render_scoreboard(ai: str | None = None) -> str:
@@ -1052,16 +1100,20 @@ def render_scoreboard(ai: str | None = None) -> str:
     if ai is not None:
         page = page.replace(" checked>", ">", 1)
         page = page.replace(f'id="ai-{ai}" value="{ai}">', f'id="ai-{ai}" value="{ai}" checked>', 1)
-    title = t("t-sb") if ai is None else t(SB_TITLE.get(ai, f"t-sb-{ai}"))
+    title = branded(t("t-sb") if ai is None else t(SB_TITLE.get(ai, f"t-sb-{ai}")))
+    # Each tab's link preview is its own chart and first finding (improvement 8), made by tools/make_og.py.
+    image = OG_IMAGE if ai is None or not (ASSETS / "og" / f"{ai}.png").exists() else (f"/og/{ai}.png", 1200, 630)
     desc = t("sb-intro") if ai is None else t(f"sb-purpose-{ai}")
     crumbs = [("link-sb", SCOREBOARD)] + ([(f"link-sb-{ai}", path)] if ai else [])
     head = (f'<title>{html.escape(title)}</title>\n<meta name="description" content="{html.escape(desc, quote=True)}">'
             f'\n<link rel="canonical" href="{SITE_URL}{path}">\n<meta name="robots" content="index, follow">'
-            + render_social(title, path, desc) + render_structured_data("sb-intro", (_breadcrumb(*crumbs),)))
+            + render_social(title, path, desc, image) + render_structured_data("sb-intro", (_breadcrumb(*crumbs),)))
     page = page.replace("<title>AI Scoreboard</title>", head, 1).replace("</style>", _SB_CSS + "</style>", 1)
     links = "".join(f'<a href="{p}"{" aria-current=\"page\"" if p == SCOREBOARD else ""}>{_markup(t(label))}</a>'
                     for label, p, _ in AUDIENCES)
-    nav = f'<nav class="site"><a class="home" href="{US_TRACK}">{_markup(t("wordmark"))}</a>{links}</nav>'
+    demo = html.escape(mail_href("cta-demo-target"))
+    pill = f'<a class="pill demo" href="{demo}"{_demo_attrs(path, "header")}>{_markup(t("cta-demo"))}</a>'
+    nav = f'<nav class="site"><a class="home" href="{US_TRACK}">{_markup(t("wordmark"))}</a>{links}{pill}</nav>'
     page = page.replace("<main>", "<main>" + nav, 1)
     for a in scoreboard_ais():
         uses = ([SB_USE[a]] if a in SB_USE else []) + [("link-ts", TS)]
@@ -1070,6 +1122,11 @@ def render_scoreboard(ai: str | None = None) -> str:
         start = page.index(marker)
         end = page.index("</p>", page.index('<p class="purpose">', start)) + len("</p>")
         page = page[:end] + row + page[end:]
+        start = page.index(marker)
+        close = page.index("</section>", start)
+        cta = (f'<p class="cta"><a class="pill" href="{demo}"{_demo_attrs(path, "scoreboard-" + a)}>'
+               f'{_markup(t("cta-demo"))}</a></p>')
+        page = page[:close] + cta + page[close:]
     return page
 
 
@@ -1132,6 +1189,7 @@ ALLOWLIST = {
     "galinstan-brief.pdf": render_brief_pdf,
     "galinstan-us-brief.pdf": render_us_brief_pdf,
     **{name: (lambda n=name: (ASSETS / n).read_bytes()) for name in HERO},
+    **{f"og/{p.name}": (lambda q=p: q.read_bytes()) for p in sorted((ASSETS / "og").glob("*.png"))},
     **{name: (lambda n=name: (FONTS_DIR / n).read_bytes()) for name in FONTS},
     f"{SCOREBOARD[1:]}.html": render_scoreboard,
     **{f"{SCOREBOARD[1:]}/{ai}.html": (lambda a=ai: render_scoreboard(a)) for ai in scoreboard_ais()},
