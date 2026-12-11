@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Price deposits by their full cost, and keep the yield the difference buys.</title>
+    <title>Price deposits by their full cost, and keep the yield the difference buys. | Galinstan</title>
     <meta name="description" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <link rel="canonical" href="https://galinstan.ai/us-banks/deposit-pricing">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Galinstan">
-    <meta property="og:title" content="Price deposits by their full cost, and keep the yield the difference buys.">
+    <meta property="og:title" content="Price deposits by their full cost, and keep the yield the difference buys. | Galinstan">
     <meta property="og:description" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <meta property="og:url" content="https://galinstan.ai/us-banks/deposit-pricing">
     <meta property="og:image" content="https://galinstan.ai/hero-800.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="343">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Price deposits by their full cost, and keep the yield the difference buys.">
+    <meta name="twitter:title" content="Price deposits by their full cost, and keep the yield the difference buys. | Galinstan">
     <meta name="twitter:description" content="Price deposits by their full cost, and keep the yield the difference buys.">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Price deposits by their full cost, and keep the yield the difference buys.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"US banks","item":"https://galinstan.ai/us-banks"},{"@type":"ListItem","position":2,"name":"Treasury Suite","item":"https://galinstan.ai/us-banks/treasury-suite"},{"@type":"ListItem","position":3,"name":"Price deposits by their full cost, and keep the yield the difference buys.","item":"https://galinstan.ai/us-banks/deposit-pricing"}]}]}</script>
     <style>
@@ -112,7 +112,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -162,11 +173,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -239,13 +253,14 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
   <body data-asset="us-deposit-pricing" data-asset-region="us" data-page="/us-banks/deposit-pricing" data-region-served="us">
     <header class="bar">
       <div class="bar-in">
-        <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
+        <p class="wordmark"><a href="/us-banks"><span class="wm">Galinstan</span></a></p>
+        <input type="checkbox" id="menu" class="menu-t"><label for="menu" class="menu-l">Menu</label>
         <div class="mid">
         <nav class="aud">
           <a href="/us-banks" aria-current="true" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/us-banks/deposit-pricing">US banks</a>
           <a href="/eu-banks" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/us-banks/deposit-pricing">EU banks</a>
           <a href="/regulators" data-asset="audience-regulators" data-event="audience_click" data-destination-page="/regulators" data-source-page="/us-banks/deposit-pricing">Regulators</a>
-          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/deposit-pricing">Meet our AI</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/us-banks/deposit-pricing">AI Scoreboard</a>
         </nav>
         <nav>
           <a href="/us-banks/intraday-liquidity">Intraday liquidity</a>
@@ -264,20 +279,20 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
         <p class="proof-links"><a href="/scoreboard/faye" data-asset="to-scoreboard-faye" data-event="page_link_click" data-destination-page="/scoreboard/faye" data-source-page="/us-banks/deposit-pricing" data-placement="proof-card">FAYE on the AI Scoreboard</a></p>
       </aside>
       <div class="prose">
-      <p>Find the yield your liquidity is leaving behind, in 90 days, on your own data. Deposit pricing is the direct profit and loss use in the Treasury Suite, and it starts from the same deposit data as liquidity.</p>
+      <p>Deposit pricing is the direct profit and loss use in the Treasury Suite, and it starts from the same deposit data as liquidity.</p>
       <p>We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.</p>
       <p>We show uninsured concentration and large depositor exposure, so a funding decision does not hide a concentration risk.</p>
       <p>We use the same deposit data as the liquidity calculation, so the funding mix and the liquidity position cannot drift apart.</p>
       <p>We leave the rate decision with the bank. We show the cost of each choice. We do not set the rate.</p>
-      <p>Pilot proof is measured, not promised: funding cost on the same test period against the bank own baseline, retention and runoff observed.</p>
+      <p>Pilot proof is measured, not promised: funding cost on the same test period against the bank's own baseline, retention and runoff observed.</p>
       <p>The AI proposes the deposit rate. The calculation follows the rule. You approve the change.</p>
       <h2>Questions</h2>
-      <h3>Who sets the rate?</h3>
-      <p>We leave the rate decision with the bank. We show the cost of each choice. We do not set the rate.</p>
-      <h3>What does full cost include?</h3>
-      <p>We optimize the rate by segment, beta, and retention risk, across core, money market, CD, brokered, and FHLB funding, so each choice carries its funding cost and its liquidity consequence together.</p>
-      <h3>What proof does the pilot measure?</h3>
-      <p>Pilot proof is measured, not promised: funding cost on the same test period against the bank own baseline, retention and runoff observed.</p>
+      <h3>What data does a pilot need?</h3>
+      <p>The files your teams already produce. A pilot starts from those extracts: no new feed, no live integration, and nothing leaves the bank.</p>
+      <h3>Where does it run?</h3>
+      <p>Where you choose: your own cloud account, your own servers, offline on bank hardware, or a hosted tenant. The choice is made in the pilot, with the reason recorded.</p>
+      <h3>What happens if we stop?</h3>
+      <p>Every release is built to be deposited in escrow: source, bundle and checksums as one versioned artefact. Escrow and exit terms are agreed in the contract.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/us-banks/deposit-pricing">Request a demo</a></p>
       </div>
       <div class="cards">

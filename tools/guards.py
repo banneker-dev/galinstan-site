@@ -193,6 +193,9 @@ def page_prose_comes_from_the_register(pages=None) -> list[str]:
         parser.feed(text)
         for node in parser.found:
             flat = _flat(node)
+            # A headline used as a page title carries the site's name after it (build.branded, 2026-12-10).
+            if flat.endswith(" | Galinstan"):
+                flat = flat[: -len(" | Galinstan")]
             if not any(flat in candidate for candidate in approved):
                 failures.append(f"{name}: prose not in the copy register: {node!r}")
     return failures

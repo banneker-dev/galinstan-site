@@ -98,7 +98,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -148,11 +159,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -224,7 +238,7 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
   </head>
   <body>
     <main>
-      <p class="wordmark"><span class="wm">Galinstan <span>Liquidity</span></span></p>
+      <p class="wordmark"><span class="wm">Galinstan</span></p>
       <h1>That page does not exist.</h1>
       <p><a href="/">Return to the front page.</a></p>
     </main>

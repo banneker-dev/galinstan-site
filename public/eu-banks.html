@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Galinstan For EU And EEA Banks</title>
+    <title>For EU and EEA banks | Galinstan</title>
     <meta name="description" content="Find the yield your liquidity is leaving behind, in 90 days, on your own data, for EU and EEA banks under the CRR and DORA.">
     <link rel="canonical" href="https://galinstan.ai/eu-banks">
     <meta name="robots" content="index, follow">
@@ -12,14 +12,14 @@
     <link rel="alternate" hreflang="x-default" href="https://galinstan.ai/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Galinstan">
-    <meta property="og:title" content="Galinstan For EU And EEA Banks">
+    <meta property="og:title" content="For EU and EEA banks | Galinstan">
     <meta property="og:description" content="Find the yield your liquidity is leaving behind, in 90 days, on your own data, for EU and EEA banks under the CRR and DORA.">
     <meta property="og:url" content="https://galinstan.ai/eu-banks">
     <meta property="og:image" content="https://galinstan.ai/hero-800.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="343">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Galinstan For EU And EEA Banks">
+    <meta name="twitter:title" content="For EU and EEA banks | Galinstan">
     <meta name="twitter:description" content="Find the yield your liquidity is leaving behind, in 90 days, on your own data, for EU and EEA banks under the CRR and DORA.">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://banneker.net/#organization","name":"Banneker","url":"https://banneker.net"},{"@type":"SoftwareApplication","@id":"https://galinstan.ai/#software","name":"Galinstan","url":"https://galinstan.ai/","description":"Find the yield your liquidity is leaving behind, in 90 days, on your own data, for EU and EEA banks under the CRR and DORA.","applicationCategory":"BusinessApplication","publisher":{"@id":"https://banneker.net/#organization"}}]}</script>
     <style>
@@ -115,7 +115,18 @@ nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-
   .bar .wordmark { font-size: 1rem; gap: 0.5rem; }
   .bar .wordmark::before { width: 1.75rem; height: 1.75rem; font-size: 0.9375rem; }
   .pill { padding: 0.4375rem 0.75rem; font-size: 0.8125rem; }
+  /* Antwain, 2026-12-10, website improvement 10: on a phone the menu folds behind one button, so the headline and the
+     first claim sit in the first screen. No script: a checkbox and its label open it. */
+  .bar-in { grid-template-columns: 1fr auto auto; }
+  .bar .menu-l { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 0.4375rem 0.5rem;
+                 font-size: 0.8125rem; color: var(--ink); cursor: pointer; }
+  .bar .pill { grid-column: 3; grid-row: 1; }
+  .bar .mid { display: none; }
+  .bar .menu-t:checked ~ .mid { display: flex; }
+  .bar .menu-t:focus-visible + .menu-l { outline: 2px solid var(--teal2); outline-offset: 2px; }
 }
+.menu-l { display: none; }
+.menu-t { position: absolute; opacity: 0; width: 1px; height: 1px; }
 h1 {
   font-family: var(--serif);
   font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.25rem);
@@ -165,11 +176,14 @@ a:focus-visible { outline: 2px solid var(--teal2); outline-offset: 3px; }
   aspect-ratio: 16 / 7;
 }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-@media (max-width: 44rem) { .art { aspect-ratio: 4 / 3; } .card { min-height: 5.5rem; } }
+@media (max-width: 44rem) { .art { aspect-ratio: 2 / 1; } .card { min-height: 5.5rem; } }
 .cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;
   margin: 0 0 1rem;
 }
+.proof-h { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--muted); font-weight: 600; }
+.card.proof { display: block; min-height: 0; font-family: inherit; font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.card.proof strong { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.25rem; }
 .card {
   position: relative; display: flex; align-items: flex-end;
   min-height: 9rem; padding: 1.25rem; border-radius: 8px;
@@ -242,13 +256,14 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
   <body data-asset="eu-track" data-asset-region="eu" data-page="/eu-banks" data-region-served="eu">
     <header class="bar">
       <div class="bar-in">
-        <p class="wordmark"><a href="/eu-banks"><span class="wm">Galinstan <span>Liquidity</span></span></a></p>
+        <p class="wordmark"><a href="/eu-banks"><span class="wm">Galinstan</span></a></p>
+        <input type="checkbox" id="menu" class="menu-t"><label for="menu" class="menu-l">Menu</label>
         <div class="mid">
         <nav class="aud">
           <a href="/us-banks" data-asset="audience-us" data-event="audience_click" data-destination-page="/us-banks" data-source-page="/eu-banks">US banks</a>
           <a href="/eu-banks" aria-current="true" data-asset="audience-eu" data-event="audience_click" data-destination-page="/eu-banks" data-source-page="/eu-banks">EU banks</a>
           <a href="/regulators" data-asset="audience-regulators" data-event="audience_click" data-destination-page="/regulators" data-source-page="/eu-banks">Regulators</a>
-          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/eu-banks">Meet our AI</a>
+          <a href="/scoreboard" data-asset="audience-meet-ai" data-event="audience_click" data-destination-page="/scoreboard" data-source-page="/eu-banks">AI Scoreboard</a>
         </nav>
         <nav>
           <a href="/eu-banks/intraday-liquidity">Intraday liquidity</a>
@@ -263,14 +278,20 @@ h3 { font-family: var(--serif); font-size: 1.0625rem; font-weight: 600; margin: 
     <main>
       <h1>Find the yield your liquidity is leaving behind, in 90 days, on your own data.</h1>
       <figure class="art">
-        <img src="/hero-2000.webp" srcset="/hero-800.jpg 800w, /hero-2000.webp 2000w" sizes="(max-width: 44rem) 175vw, (max-width: 67rem) 100vw, 64rem" width="2000" height="857" alt="" fetchpriority="high">
+        <img src="/hero-2000.webp" srcset="/hero-800.jpg 800w, /hero-2000.webp 2000w" sizes="(max-width: 44rem) 120vw, (max-width: 67rem) 100vw, 64rem" width="2000" height="857" alt="" fetchpriority="high">
       </figure>
+      <h2 class="proof-h">Measured on data each AI never saw</h2>
+      <nav class="cards">
+        <a class="card proof" href="/scoreboard/faye" data-asset="to-scoreboard-faye" data-event="page_link_click" data-destination-page="/scoreboard/faye" data-source-page="/eu-banks" data-placement="scoreboard-proof"><strong>FAYE</strong> Funding cost forecasts 21 percent closer to what banks actually paid.</a>
+        <a class="card proof" href="/scoreboard/elena" data-asset="to-scoreboard-elena" data-event="page_link_click" data-destination-page="/scoreboard/elena" data-source-page="/eu-banks" data-placement="scoreboard-proof"><strong>ELENA</strong> An exam file answered in 14 hours, against 120 by hand.</a>
+        <a class="card proof" href="/scoreboard/clara" data-asset="to-scoreboard-clara" data-event="page_link_click" data-destination-page="/scoreboard/clara" data-source-page="/eu-banks" data-placement="scoreboard-proof"><strong>CLARA</strong> A control testing cycle in 25 days, against 74 by hand.</a>
+      </nav>
       <div class="prose">
       <p>We find the yield your liquidity is leaving behind. Galinstan is built for treasury and resilience teams at EU and EEA banks bound by a liquidity coverage requirement, under the CRR, with LCR and NSFR at 100 percent. We choose the position, not only report it: which assets to hold, which to release, and what the surplus is costing.</p>
       <p>We prove it on your data, in 90 days. A pilot runs beside your current process, on your own positions, against success criteria we agree before it starts. The bar is set before day one, and the pilot converts only if the bar is met.</p>
       <p>Our first EU build is interest rate risk in the banking book, IRRBB, with COREP and FINREP reporting as the evidence layer. NII and EVE under the six Basel shock scenarios, with the EBA supervisory outlier tests, EVE decline of more than 15 percent of Tier 1 capital, and NII decline of 5 percent of Tier 1 capital, from the same positions as liquidity.</p>
       <p>We build for the committee that buys it. Group treasury and ALM, which assets to hold, which to release, and what the surplus is costing. DORA programme and third party risk, what the software connects to, what leaves the perimeter, and what happens at exit, under DORA, Regulation (EU) 2022/2554, and the EBA outsourcing guidelines. CISO and infrastructure, every version installs from a signed release with a software bill of materials. Internal and external audit, control testing and gap analysis evidence, with each finding citing where it came from.</p>
-      <p>Deployment is a pilot input, not a default. Offline on bank hardware, the bank own cloud, or a hosted tenant, each a choice the buyer makes in the pilot, with the reason recorded. In the EU, DORA may make offline a real option for a bank, and that is the bank choice to make in the pilot.</p>
+      <p>Deployment is a pilot input, not a default. Offline on bank hardware, the bank's own cloud, or a hosted tenant, each a choice the buyer makes in the pilot, with the reason recorded. In the EU, DORA may make offline a real option for a bank, and that is the bank's choice to make in the pilot.</p>
       <p>We want to hear from group treasurers, heads of ALM, and DORA programme leads about how this work gets done today, and what it costs. If that is your remit, write to us.</p>
       <p class="cta"><a href="mailto:partners@banneker.net?subject=Galinstan%20demo%20request" data-asset="demo-request-body" data-event="demo_request_click" data-landing-page="/eu-banks">Request a demo</a></p>
       </div>
