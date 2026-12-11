@@ -411,10 +411,10 @@ MOVED = {
     "/deployment": "/eu-banks/deployment",
     "/demo/ai-scoreboard": SCOREBOARD,  # public from 30 Nov 2026
     "/federal": FEDERAL,  # Regulators from 4 Dec 2026, Antwain (CODY_ASK_REGULATORS_TAB_AND_PAGE_2026-12-04.md)
-    # COLE and STELLA failed the gate on the next run (D211) and stay internal. Their pages left the build then, but the
-    # 1.163.0 copies were still served; retired here, Antwain 2026-12-04 (CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES).
+    # COLE failed the gate on the next run (D211) and stays internal; its 1.163.0 page was still served, retired here,
+    # Antwain 2026-12-04 (CODY_ASK_RETIRE_STALE_SCOREBOARD_PAGES). STELLA's redirect is gone: its page is served again
+    # from galinstan v1.181.0 (D232, Antwain 2026-12-11), for $50 to $100 billion banks.
     "/scoreboard/cole": SCOREBOARD,
-    "/scoreboard/stella": SCOREBOARD,
 }
 
 

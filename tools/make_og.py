@@ -68,7 +68,7 @@ def compose(p: dict) -> str:
             f'font-family="Helvetica, Arial, sans-serif"><rect width="1200" height="1200" fill="{BG}"/>'
             f'<g transform="translate(0 {top})">'
             f'<text x="60" y="62" font-size="22" fill="{COLOURS["muted"]}">Galinstan AI Scoreboard</text>'
-            f'<text x="60" y="112" font-size="38" font-weight="bold" fill="{COLOURS["fg"]}">{html.escape(p["name"])}</text>'
+            f'<text x="60" y="112" font-size="{min(38, int(1080 / (len(p["name"]) * 0.58)))}" font-weight="bold" fill="{COLOURS["fg"]}">{html.escape(p["name"])}</text>'
             f'<text x="60" y="164" font-size="28" fill="{COLOURS["fg"]}">{finding}</text>'
             + _legend(p["legend"]) +
             f'<g transform="translate(60 {H - 30 - vb[3] * scale:.1f}) scale({scale:.4f})" font-family="Helvetica, Arial, sans-serif">'

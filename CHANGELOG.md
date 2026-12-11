@@ -2,6 +2,15 @@
 
 Keep a Changelog format. Site releases are date tagged: `site-YYYY.MM.N`.
 
+## [site-2026.12.16] — FAYE's 2026 result; STELLA on the Scoreboard
+
+### Changed
+- `assets/ai-scoreboard.html` from galinstan `v1.181.0` (D232, Antwain 2026-12-11, approved in session as written):
+  FAYE's tab leads with its 2026 result, 13.8 percent closer, and keeps 2023 to 2025, dated. STELLA has a tab for
+  $50 to $100 billion banks, 26 percent closer to actual than carrying last quarter forward.
+- `/scoreboard/stella` is served again, with its own link preview; its redirect to `/scoreboard` is gone.
+- `tools/make_og.py`: a long AI name shrinks to fit the preview's width.
+
 ## [site-2026.12.15] — partners@galinstan.ai
 
 Cowork's ask 204 (Round 290): galinstan.ai is now a mail domain of the Workspace, with SPF, DKIM and DMARC passing, so the
