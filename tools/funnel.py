@@ -10,7 +10,8 @@ The tracker, `galinstan-funnel/1`, a CSV whose first line is `# galinstan-funnel
     date,bank,stage,channel,note
 
 `date` is YYYY-MM-DD; `stage` one of STAGES; `channel` one of CHANNELS. A bank counts once per stage, at the first date
-it reached it.
+it reached it. `request` is a bank asking through the site form (Cowork's K167 reply, ask 205); a reading sent
+unasked starts at `reading_sent`, so the request to reading step counts only the banks that asked.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import sys
 from collections import defaultdict
 
 FORMAT = "galinstan-funnel/1"
-STAGES = ("reading_sent", "reply", "call", "pilot", "converted")
+STAGES = ("request", "reading_sent", "reply", "call", "pilot", "converted")
 OTHER = ("lost",)
 CHANNELS = ("warm", "cold", "content", "referral", "partner", "site")
 

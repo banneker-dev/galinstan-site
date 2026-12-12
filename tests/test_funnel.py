@@ -30,10 +30,19 @@ class FunnelTest(unittest.TestCase):
         f = funnel.build(rows)
         self.assertEqual(f["totals"]["reading_sent"], 2)
         self.assertEqual(f["totals"]["call"], 1)
-        self.assertEqual(f["steps"][0], {"from": "reading_sent", "to": "reply", "banks": 2, "moved": 1, "share": 0.5})
+        self.assertEqual(f["steps"][1], {"from": "reading_sent", "to": "reply", "banks": 2, "moved": 1, "share": 0.5})
         self.assertEqual(f["weeks"]["2026-12-07"]["reading_sent"], 2)
         self.assertEqual(f["weeks"]["2026-12-14"], {"call": 1, "lost": 1})
         self.assertIn("| reading sent | reply | 2 | 1 | 50% |", funnel.render(f, "t.csv"))
+
+    def test_a_site_request_comes_before_the_reading(self):
+        rows, problems = self.run_on("# galinstan-funnel/1\ndate,bank,stage,channel,note\n"
+                                     "2026-12-14,Bank C,request,site,\n2026-12-14,Bank C,reading_sent,site,\n"
+                                     "2026-12-15,Bank D,request,site,\n2026-12-15,Bank E,reading_sent,cold,\n")
+        self.assertEqual(problems, [])
+        f = funnel.build(rows)
+        self.assertEqual(f["steps"][0], {"from": "request", "to": "reading_sent", "banks": 2, "moved": 1, "share": 0.5})
+        self.assertEqual(f["totals"]["reading_sent"], 2)
 
     def test_bad_rows_are_named(self):
         rows, problems = self.run_on("# galinstan-funnel/1\ndate,bank,stage,channel,note\n"
