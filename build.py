@@ -811,6 +811,16 @@ def _offer() -> str:
             f'        <p class="cta"><a href="#{READING}">{_markup(t("hz-w6"))}</a></p>\n      </section>\n')
 
 
+def _lift() -> str:
+    """Where Galinstan adds lift, L2 to L7 (Antwain, 2026-12-17, ask section 7): two headed paragraphs under the offer,
+    ending at the reading."""
+    t = page_copy.text
+    return (f'      <section class="lift">\n        <h2>{_markup(t("lift-h1"))}</h2>\n'
+            f'        <p>{_markup(t("lift-1"))}</p>\n        <p>{_markup(t("lift-2"))}</p>\n'
+            f'        <h2>{_markup(t("lift-h2"))}</h2>\n        <p>{_markup(t("lift-3"))}</p>\n'
+            f'        <p class="cta"><a href="#{READING}">{_markup(t("lift-cta"))}</a></p>\n      </section>\n')
+
+
 def _reading(path: str) -> str:
     t = page_copy.text
     paras = "".join(f"        <p>{_markup(t(k))}</p>\n" for k in ("rd-1", "rd-2", "rd-3"))
@@ -874,7 +884,7 @@ def render_page(path: str) -> str:
 {_bar(path)}
     <main>
       <h1>{_markup(t(spec["h1"]))}</h1>
-{_offer() if path == US_TRACK else ""}{HERO_IMG + _proof(path) if landing else ""}{_reading(path) if path == US_TRACK else ""}{_card(spec.get("card"), path)}{_hormozi_top(path)}      <div class="prose">
+{_offer() + _lift() if path == US_TRACK else ""}{HERO_IMG + _proof(path) if landing else ""}{_reading(path) if path == US_TRACK else ""}{_card(spec.get("card"), path)}{_hormozi_top(path)}      <div class="prose">
 {body}
 {_questions(spec)}      <p class="cta">{_close(path)}</p>
       </div>
